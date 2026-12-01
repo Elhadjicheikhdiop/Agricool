@@ -32,14 +32,14 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   onGoHome,
 }) => {
   return (
-    <header className="sticky top-0 z-40 flex h-12 shrink-0 items-center justify-between gap-2 border-b border-[#EAECF0] bg-white px-2.5 sm:px-4 text-[#101828]">
+    <header className="sticky top-0 z-30 flex h-[52px] shrink-0 items-center justify-between gap-2 border-b border-[#EAECF0] bg-white px-3 sm:px-5 text-[#101828]">
       {/* Left: mobile drawer toggle + mobile brand mark + current page title */}
-      <div className="flex flex-1 items-center gap-2 min-w-0">
+      <div className="flex flex-1 items-center gap-2.5 min-w-0">
         <button
           type="button"
           onClick={onToggleMobileNav}
           aria-label="Ouvrir le menu de navigation"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#475467] hover:bg-[#F2F4F7] hover:text-[#101828] lg:hidden"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#475467] hover:bg-[#F2F4F7] hover:text-[#101828] lg:hidden"
         >
           <Menu className="h-5 w-5" />
         </button>
@@ -48,12 +48,12 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
           type="button"
           onClick={onGoHome}
           title="AgriStock — Accueil"
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#101828] text-white hover:bg-[#1D2939] transition-colors lg:hidden"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1546C7] text-white hover:bg-[#1139A6] transition-colors lg:hidden"
         >
-          <Box className="h-4 w-4 stroke-[2.1]" />
+          <Box className="h-4 w-4 stroke-[2.2]" />
         </button>
 
-        <span className="font-display text-[14.5px] font-semibold text-[#101828] truncate">
+        <span className="font-display text-[15px] font-semibold tracking-tight text-[#101828] truncate">
           {currentPageTitle || 'AgriStock'}
         </span>
       </div>

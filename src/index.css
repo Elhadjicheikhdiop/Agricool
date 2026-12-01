@@ -71,6 +71,17 @@
   background-color: #9FB0A7;
 }
 
+/* Invisible-by-default ultra-thin scrollbar for navigation sidebar */
+.sidebar-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

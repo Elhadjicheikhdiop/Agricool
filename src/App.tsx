@@ -1370,17 +1370,31 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex min-h-dvh lg:h-dvh flex-col overflow-x-hidden lg:overflow-hidden bg-[#F7F8FA] lg:bg-white text-[#101828]">
-        {/* Crisp Light Top Utility Bar */}
-        <TopUtilityBar
-          db={scopedDb}
-          isDemoData={isDemoData}
+      <div className="flex min-h-dvh lg:h-dvh flex-col lg:flex-row overflow-x-hidden lg:overflow-hidden bg-[#F7F8FA] text-[#101828]">
+        {/* Full-Height Left Sidebar (Desktop) + Mobile Drawer & Bottom Nav */}
+        <NavRailFlyout
+          activeView={activeView}
+          activeTable={activeTable}
+          mobileOpen={mobileNavOpen}
+          pinnedTables={pinnedTables}
+          pendingBatchesCount={pendingBatchesCount}
+          koboFormsCount={scopedKoboForms.length}
+          koboSubmissionsCount={totalKoboSubmissions}
           openAlertsCount={openAlertsCount}
-          currentPageTitle={currentPageTitle}
           session={session}
-          onSignOut={handleSignOut}
-          onSelectRecord={handleOpenDetail}
+          db={scopedDb}
+          canAccessSettings={session.permissions.canAccessSettings}
+          onCloseMobile={() => setMobileNavOpen(false)}
+          onSelectHome={handleGoHome}
+          onSelectAnalytics={handleOpenAnalytics}
+          onSelectCollection={handleOpenCollection}
+          onSelectKobo={handleOpenKobo}
+          onSelectKoboResults={handleOpenKoboResults}
+          onSelectSettings={handleOpenSettings}
           onSelectTable={handleSelectTable}
+          onTogglePin={handleTogglePin}
+          onOpenAlertsDrawer={() => setAlertsDrawerOpen(true)}
+          onSignOut={handleSignOut}
           onQuickCreate={(t) =>
             setCreateModal({
               open: true,
@@ -1388,58 +1402,19 @@ export default function App() {
               presetSiteId: session.assignedSiteId ?? undefined,
             })
           }
-          onOpenAlertsDrawer={() => setAlertsDrawerOpen(true)}
-          onOpenActivityDrawer={() => {
-            setActivityDrawerMode('recent');
-            setActivityDrawerOpen(true);
-          }}
-          onExportAll={() => {
-            exportFullDatabaseXlsx(scopedDb);
-            notify('Classeur AgriStock téléchargé.');
-          }}
-          onRequestBlank={() => {
-            if (!session.permissions.canResetDatabase) {
-              notify('Action réservée au Directeur de projet.');
-              return;
-            }
-            setConfirmState({ kind: 'blank' });
-          }}
-          onRequestResetDemo={() => {
-            if (!session.permissions.canResetDatabase) {
-              notify('Action réservée au Directeur de projet.');
-              return;
-            }
-            setConfirmState({ kind: 'demo' });
-          }}
-          onToggleMobileNav={() => setMobileNavOpen((o) => !o)}
-          onGoHome={handleGoHome}
         />
 
-        {/* Body: Collapsible Light Sidebar + Workspace */}
-        <div className="flex flex-1 min-h-0 flex-col lg:flex-row lg:overflow-hidden">
-          <NavRailFlyout
-            activeView={activeView}
-            activeTable={activeTable}
-            mobileOpen={mobileNavOpen}
-            pinnedTables={pinnedTables}
-            pendingBatchesCount={pendingBatchesCount}
-            koboFormsCount={scopedKoboForms.length}
-            koboSubmissionsCount={totalKoboSubmissions}
-            openAlertsCount={openAlertsCount}
-            session={session}
+        {/* Right Workspace Column: Contextual Top Bar + Active Viewport */}
+        <div className="flex flex-1 min-w-0 min-h-0 flex-col lg:overflow-hidden">
+          <TopUtilityBar
             db={scopedDb}
-            canAccessSettings={session.permissions.canAccessSettings}
-            onCloseMobile={() => setMobileNavOpen(false)}
-            onSelectHome={handleGoHome}
-            onSelectAnalytics={handleOpenAnalytics}
-            onSelectCollection={handleOpenCollection}
-            onSelectKobo={handleOpenKobo}
-            onSelectKoboResults={handleOpenKoboResults}
-            onSelectSettings={handleOpenSettings}
-            onSelectTable={handleSelectTable}
-            onTogglePin={handleTogglePin}
-            onOpenAlertsDrawer={() => setAlertsDrawerOpen(true)}
+            isDemoData={isDemoData}
+            openAlertsCount={openAlertsCount}
+            currentPageTitle={currentPageTitle}
+            session={session}
             onSignOut={handleSignOut}
+            onSelectRecord={handleOpenDetail}
+            onSelectTable={handleSelectTable}
             onQuickCreate={(t) =>
               setCreateModal({
                 open: true,
@@ -1447,9 +1422,34 @@ export default function App() {
                 presetSiteId: session.assignedSiteId ?? undefined,
               })
             }
+            onOpenAlertsDrawer={() => setAlertsDrawerOpen(true)}
+            onOpenActivityDrawer={() => {
+              setActivityDrawerMode('recent');
+              setActivityDrawerOpen(true);
+            }}
+            onExportAll={() => {
+              exportFullDatabaseXlsx(scopedDb);
+              notify('Classeur AgriStock téléchargé.');
+            }}
+            onRequestBlank={() => {
+              if (!session.permissions.canResetDatabase) {
+                notify('Action réservée au Directeur de projet.');
+                return;
+              }
+              setConfirmState({ kind: 'blank' });
+            }}
+            onRequestResetDemo={() => {
+              if (!session.permissions.canResetDatabase) {
+                notify('Action réservée au Directeur de projet.');
+                return;
+              }
+              setConfirmState({ kind: 'demo' });
+            }}
+            onToggleMobileNav={() => setMobileNavOpen((o) => !o)}
+            onGoHome={handleGoHome}
           />
 
-          <main className="flex flex-1 min-w-0 flex-col bg-[#F7F8FA] p-0 pb-[64px] sm:p-2 sm:pb-[72px] lg:p-3 lg:pb-3 lg:overflow-hidden">
+          <main className="flex flex-1 min-w-0 min-h-0 flex-col bg-[#F7F8FA] p-0 pb-[64px] sm:p-2 sm:pb-[72px] lg:p-3 lg:pb-3 lg:overflow-hidden">
             {detailTarget ? (
               <RecordDetailView
                 table={detailTarget.table}
