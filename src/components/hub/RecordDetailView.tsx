@@ -1456,9 +1456,9 @@ export const RecordDetailView: React.FC<RecordDetailViewProps> = ({
 
         {/* ================= CENTER COLUMN: Tabbed Workspace ================= */}
         <section className="flex-1 min-w-0 flex flex-col lg:overflow-hidden">
-          {/* Center Top Tabs (Scrollable horizontally on narrow phones) */}
-          <div className="flex items-center justify-between border-b border-[#E3E8E5] bg-white px-2 sm:px-4">
-            <div className="flex items-center overflow-x-auto crm-scroll">
+          {/* Center Top Tabs (wraps cleanly on mobile & tablet — zero horizontal scroll) */}
+          <div className="flex items-center justify-between gap-2 border-b border-[#DCE3E8] dark:border-[#24302A] bg-white dark:bg-[#18201C] px-2 sm:px-4">
+            <div className="flex flex-wrap items-center gap-x-1">
               {(
                 [
                   { id: 'overview', label: 'Vue d’ensemble' },
@@ -1479,10 +1479,10 @@ export const RecordDetailView: React.FC<RecordDetailViewProps> = ({
                   key={t.id}
                   type="button"
                   onClick={() => setCenterTab(t.id)}
-                  className={`relative px-4 py-3.5 text-[14.5px] font-semibold transition-colors whitespace-nowrap ${
+                  className={`relative px-3 sm:px-4 py-3 text-[13.5px] sm:text-[14px] font-semibold transition-colors duration-100 ${
                     centerTab === t.id
-                      ? 'text-[#1A2620] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2.5px] after:bg-[#0D5C46]'
-                      : 'text-[#5F7067] hover:text-[#1A2620]'
+                      ? 'text-[#1A3D1D] dark:text-[#A3D9A6] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2.5px] after:bg-[#3E7B42] dark:after:bg-[#5CA661]'
+                      : 'text-[#647078] dark:text-[#94A39B] hover:text-[#2A3136] dark:hover:text-[#E6ECE8]'
                   }`}
                 >
                   {t.label}

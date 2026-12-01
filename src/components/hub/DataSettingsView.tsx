@@ -521,9 +521,9 @@ export const DataSettingsView: React.FC<DataSettingsViewProps> = ({
           </div>
         </header>
 
-        {/* 3 Clean Section Tabs */}
-        <nav aria-label="Sections paramètres" className="overflow-x-auto -mx-3.5 px-3.5 sm:mx-0 sm:px-0">
-          <div className="inline-flex sm:flex items-center gap-1.5 pb-1">
+        {/* 3 Clean Section Tabs (wraps cleanly — zero horizontal scroll) */}
+        <nav aria-label="Sections paramètres">
+          <div className="flex flex-wrap items-center gap-1.5 pb-1">
             <button
               type="button"
               onClick={() => setTab('lists')}

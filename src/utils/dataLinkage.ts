@@ -4,7 +4,7 @@ import {
   getDoc as getDocLite,
   getDocs as getDocsLite,
   serverTimestamp as serverTimestampLite,
-  setDoc as setDocLite,
+  writeBatch as writeBatchLite,
 } from 'firebase/firestore/lite';
 import { firestoreLiteDb } from '../firebase';
 import { DatabaseState, SiteRecord } from '../types/database';
@@ -981,7 +981,11 @@ function toPlainDataMap(record: unknown): Record<string, unknown> {
 class HybridWorkspaceRepository implements WorkspaceRepository {
   readonly provider: BackendProviderType = 'firebase';
   private cloudPushTimer: number | null = null;
+  private isPushing = false;
+  private pendingPayload: WorkspacePayload | null = null;
+  private lastPushedSignature = '';
   private lastCanonicalSyncHash = '';
+  private cloudBackoffUntil = 0;
 
   loadSync(): WorkspacePayload | null {
     try {
@@ -1025,7 +1029,7 @@ class HybridWorkspaceRepository implements WorkspaceRepository {
     // 2. Write full payload to IndexedDB (no 5MB limit)
     void writeIdbWorkspace(payload);
 
-    // 3. Debounced background push to Google Cloud Firestore (syncs all tables & forms)
+    // 3. Debounced, coalesced background push to Google Cloud Firestore
     if (typeof window !== 'undefined') {
       if (this.cloudPushTimer !== null) {
         window.clearTimeout(this.cloudPushTimer);
@@ -1033,16 +1037,58 @@ class HybridWorkspaceRepository implements WorkspaceRepository {
       this.cloudPushTimer = window.setTimeout(() => {
         this.cloudPushTimer = null;
         void this.pushToCloud(payload);
-      }, 250);
+      }, 800);
     }
   }
 
-  private async pushToCloud(payload: WorkspacePayload): Promise<void> {
+  private computePayloadSignature(payload: WorkspacePayload): string {
+    const formsSig = (payload.koboForms ?? [])
+      .map(
+        (f) =>
+          `${f.id}:${f.updatedAt ?? f.importedAt}:${f.submissions?.length ?? 0}`
+      )
+      .join('|');
+    const batchesSig = (payload.collectionBatches ?? [])
+      .map((b) => `${b.id}:${b.status}:${b.rows?.length ?? 0}`)
+      .join('|');
+    return [
+      payload.isDemoData ? '1' : '0',
+      payload.db.sites.length,
+      payload.db.productions.length,
+      payload.db.organisations.length,
+      payload.db.pertes.length,
+      payload.db.prix.length,
+      payload.db.formations.length,
+      payload.db.alertes.length,
+      payload.db.journal.length,
+      payload.notes?.length ?? 0,
+      payload.attachments?.length ?? 0,
+      payload.savedViews?.length ?? 0,
+      formsSig,
+      batchesSig,
+    ].join('#');
+  }
+
+  private async pushToCloud(
+    payload: WorkspacePayload,
+    force = false
+  ): Promise<void> {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    if (!force && Date.now() < this.cloudBackoffUntil) return;
+
+    const signature = this.computePayloadSignature(payload);
+    if (!force && signature === this.lastPushedSignature) return;
+
+    // Serialize concurrent pushes so we never flood the network with overlapping RPCs
+    if (this.isPushing) {
+      this.pendingPayload = payload;
+      return;
+    }
+
+    this.isPushing = true;
     try {
       const nowMs = Math.trunc(Date.now());
       let payloadJson = JSON.stringify(payload);
-      // If full payload exceeds Firestore's 900KB safety cap, store forms & tables in sub-collections and keep summary in main doc
       if (payloadJson.length > 850000) {
         const lightPayload: WorkspacePayload = {
           ...payload,
@@ -1069,21 +1115,25 @@ class HybridWorkspaceRepository implements WorkspaceRepository {
         payloadJson = JSON.stringify(ultraLightPayload);
       }
 
+      // Single atomic Firestore batch for main workspace + all 16 tables + all forms
+      const mainBatch = writeBatchLite(firestoreLiteDb);
+      let mainBatchOps = 0;
+
       if (payloadJson.length <= 940000) {
         const mainRef = docLite(
           firestoreLiteDb,
           SHARED_WORKSPACE_COLLECTION,
           SHARED_WORKSPACE_DOC_ID
         );
-        await setDocLite(mainRef, {
+        mainBatch.set(mainRef, {
           id: SHARED_WORKSPACE_DOC_ID,
           updatedAtMs: nowMs,
           payloadJson,
           updatedAt: serverTimestampLite(),
         });
+        mainBatchOps += 1;
       }
 
-      // 2. Save every relational table individually in /shared_workspaces/agristock_main_v1/tables/{tableKey}
       const snapshot = normalizeWorkspaceGraph(payload);
       const tableEntries: Array<{ key: string; rows: unknown[]; count: number }> = [
         { key: 'sites', rows: payload.db.sites, count: payload.db.sites.length },
@@ -1156,64 +1206,75 @@ class HybridWorkspaceRepository implements WorkspaceRepository {
         },
       ];
 
-      await Promise.all(
-        tableEntries.map(async (entry) => {
-          const rowsJson = JSON.stringify(entry.rows);
-          if (rowsJson.length <= 940000) {
-            const tableRef = docLite(
-              firestoreLiteDb,
-              SHARED_WORKSPACE_COLLECTION,
-              SHARED_WORKSPACE_DOC_ID,
-              'tables',
-              entry.key
-            );
-            await setDocLite(tableRef, {
-              id: entry.key,
-              tableKey: entry.key,
-              rowCount: entry.count,
-              updatedAtMs: nowMs,
-              rowsJson,
-              updatedAt: serverTimestampLite(),
-            });
-          }
-        })
-      );
+      for (const entry of tableEntries) {
+        const rowsJson = JSON.stringify(entry.rows);
+        if (rowsJson.length <= 940000) {
+          const tableRef = docLite(
+            firestoreLiteDb,
+            SHARED_WORKSPACE_COLLECTION,
+            SHARED_WORKSPACE_DOC_ID,
+            'tables',
+            entry.key
+          );
+          mainBatch.set(tableRef, {
+            id: entry.key,
+            tableKey: entry.key,
+            rowCount: entry.count,
+            updatedAtMs: nowMs,
+            rowsJson,
+            updatedAt: serverTimestampLite(),
+          });
+          mainBatchOps += 1;
+        }
+      }
 
-      // 3. Persist each imported or active form individually in /shared_workspaces/agristock_main_v1/forms/{formId}
-      await Promise.all(
-        payload.koboForms.map(async (form) => {
-          const docId = sanitizeDocId(form.id);
-          let formJson = JSON.stringify(form);
-          if (formJson.length > 900000) {
-            formJson = JSON.stringify({ ...form, rawSurveyRows: [] });
-          }
-          if (formJson.length <= 940000) {
-            const formRef = docLite(
-              firestoreLiteDb,
-              SHARED_WORKSPACE_COLLECTION,
-              SHARED_WORKSPACE_DOC_ID,
-              'forms',
-              docId
-            );
-            await setDocLite(formRef, {
-              id: docId,
-              updatedAtMs: nowMs,
-              formJson,
-              updatedAt: serverTimestampLite(),
-            });
-          }
-        })
-      );
+      for (const form of payload.koboForms) {
+        const docId = sanitizeDocId(form.id);
+        let formJson = JSON.stringify(form);
+        if (formJson.length > 900000) {
+          formJson = JSON.stringify({ ...form, rawSurveyRows: [] });
+        }
+        if (formJson.length <= 940000 && mainBatchOps < 450) {
+          const formRef = docLite(
+            firestoreLiteDb,
+            SHARED_WORKSPACE_COLLECTION,
+            SHARED_WORKSPACE_DOC_ID,
+            'forms',
+            docId
+          );
+          mainBatch.set(formRef, {
+            id: docId,
+            updatedAtMs: nowMs,
+            formJson,
+            updatedAt: serverTimestampLite(),
+          });
+          mainBatchOps += 1;
+        }
+      }
 
-      // 4. Mirror normalized records into the top-level canonical Google Cloud Firestore collections
-      //    (/sites, /productions, /organisations, /pertes, /prix, /formations, /alertes, /kobo_forms, /kobo_submissions)
+      if (mainBatchOps > 0) {
+        await mainBatch.commit();
+      }
+
+      // Mirror normalized records into the top-level canonical collections in a single batched commit
       const canonicalHash = `${payload.db.sites.length}:${payload.db.productions.length}:${payload.db.organisations.length}:${payload.db.pertes.length}:${payload.db.prix.length}:${payload.db.formations.length}:${snapshot.tables.kobo_forms.length}:${snapshot.tables.kobo_submissions.length}:${(payload.collectionBatches ?? []).length}`;
       if (canonicalHash !== this.lastCanonicalSyncHash) {
-        this.lastCanonicalSyncHash = canonicalHash;
         await this.syncCanonicalCollections(payload, snapshot);
+        this.lastCanonicalSyncHash = canonicalHash;
       }
+
+      this.lastPushedSignature = signature;
+      this.cloudBackoffUntil = 0;
     } catch {
-      // Silent fallback when offline
+      // Back off for 30s on transient network / RPC failures so we never spam requests
+      this.cloudBackoffUntil = Date.now() + 30_000;
+    } finally {
+      this.isPushing = false;
+      const next = this.pendingPayload;
+      this.pendingPayload = null;
+      if (next && Date.now() >= this.cloudBackoffUntil) {
+        void this.pushToCloud(next);
+      }
     }
   }
 
@@ -1222,7 +1283,14 @@ class HybridWorkspaceRepository implements WorkspaceRepository {
     snapshot: LinkedWorkspaceSnapshot
   ): Promise<void> {
     const ownerId = 'agristock_shared';
-    const upsertCanonical = async (
+    interface CanonicalOp {
+      collectionKey: string;
+      docId: string;
+      docData: Record<string, unknown>;
+    }
+
+    const ops: CanonicalOp[] = [];
+    const enqueue = (
       collectionKey: string,
       rawId: string,
       code: string,
@@ -1232,145 +1300,112 @@ class HybridWorkspaceRepository implements WorkspaceRepository {
       recordData: unknown
     ) => {
       const docId = sanitizeDocId(rawId);
-      const ref = docLite(firestoreLiteDb, collectionKey, docId);
-      await setDocLite(ref, {
-        id: docId,
-        ownerId,
+      ops.push({
         collectionKey,
-        code: (code || docId).slice(0, 120),
-        siteId: siteId ? sanitizeDocId(siteId) : '',
-        label: (label || code || docId).slice(0, 200),
-        status: (status || 'actif').slice(0, 60),
-        data: toPlainDataMap(recordData),
-        createdAt: serverTimestampLite(),
-        updatedAt: serverTimestampLite(),
+        docId,
+        docData: {
+          id: docId,
+          ownerId,
+          collectionKey,
+          code: (code || docId).slice(0, 120),
+          siteId: siteId ? sanitizeDocId(siteId) : '',
+          label: (label || code || docId).slice(0, 200),
+          status: (status || 'actif').slice(0, 60),
+          data: toPlainDataMap(recordData),
+          createdAt: serverTimestampLite(),
+          updatedAt: serverTimestampLite(),
+        },
       });
     };
 
-    const tasks: Array<Promise<void>> = [];
-
     for (const s of payload.db.sites) {
-      tasks.push(
-        upsertCanonical('sites', s.id, s.code, s.id, s.nom, s.chambre_froide, s)
-      );
+      enqueue('sites', s.id, s.code, s.id, s.nom, s.chambre_froide, s);
     }
     for (const p of payload.db.productions) {
-      tasks.push(
-        upsertCanonical(
-          'productions',
-          p.id,
-          p.code,
-          p.site_id,
-          `${p.culture} (${p.campagne})`,
-          'valide',
-          p
-        )
+      enqueue(
+        'productions',
+        p.id,
+        p.code,
+        p.site_id,
+        `${p.culture} (${p.campagne})`,
+        'valide',
+        p
       );
     }
     for (const o of payload.db.organisations) {
-      tasks.push(
-        upsertCanonical(
-          'organisations',
-          o.id,
-          o.code,
-          o.site_id,
-          o.nom,
-          o.type,
-          o
-        )
-      );
+      enqueue('organisations', o.id, o.code, o.site_id, o.nom, o.type, o);
     }
     for (const l of payload.db.pertes) {
-      tasks.push(
-        upsertCanonical(
-          'pertes',
-          l.id,
-          l.code,
-          l.site_id,
-          `${l.culture} - ${l.etape}`,
-          'observe',
-          l
-        )
+      enqueue(
+        'pertes',
+        l.id,
+        l.code,
+        l.site_id,
+        `${l.culture} - ${l.etape}`,
+        'observe',
+        l
       );
     }
     for (const pr of payload.db.prix) {
-      tasks.push(
-        upsertCanonical(
-          'prix',
-          pr.id,
-          pr.code,
-          pr.site_id,
-          pr.culture,
-          'releve',
-          pr
-        )
-      );
+      enqueue('prix', pr.id, pr.code, pr.site_id, pr.culture, 'releve', pr);
     }
     for (const f of payload.db.formations) {
-      tasks.push(
-        upsertCanonical(
-          'formations',
-          f.id,
-          f.code,
-          f.site_id,
-          f.theme,
-          f.priorite || 'Haute',
-          f
-        )
+      enqueue(
+        'formations',
+        f.id,
+        f.code,
+        f.site_id,
+        f.theme,
+        f.priorite || 'Haute',
+        f
       );
     }
     for (const kf of snapshot.tables.kobo_forms) {
-      tasks.push(
-        upsertCanonical(
-          'kobo_forms',
-          kf.id,
-          kf.form_id,
-          '',
-          kf.title,
-          kf.version || 'v1',
-          {
-            id: kf.id,
-            form_id: kf.form_id,
-            title: kf.title,
-            description: kf.description,
-            version: kf.version,
-            source_format: kf.source_format,
-            default_language: kf.default_language,
-            imported_at: kf.imported_at,
-            updated_at: kf.updated_at,
-          }
-        )
-      );
+      enqueue('kobo_forms', kf.id, kf.form_id, '', kf.title, kf.version || 'v1', {
+        id: kf.id,
+        form_id: kf.form_id,
+        title: kf.title,
+        description: kf.description,
+        version: kf.version,
+        source_format: kf.source_format,
+        default_language: kf.default_language,
+        imported_at: kf.imported_at,
+        updated_at: kf.updated_at,
+      });
     }
     for (const ks of snapshot.tables.kobo_submissions.slice(0, 120)) {
-      tasks.push(
-        upsertCanonical(
-          'kobo_submissions',
-          ks.id,
-          ks.code,
-          ks.site_id ?? '',
-          ks.instance_name || ks.code,
-          ks.status,
-          {
-            id: ks.id,
-            uuid: ks.uuid,
-            form_id: ks.form_id,
-            code: ks.code,
-            status: ks.status,
-            site_id: ks.site_id,
-            site_nom: ks.site_nom,
-            region: ks.region,
-            culture: ks.culture,
-            submitted_by: ks.submitted_by,
-            submitted_at: ks.submitted_at,
-          }
-        )
+      enqueue(
+        'kobo_submissions',
+        ks.id,
+        ks.code,
+        ks.site_id ?? '',
+        ks.instance_name || ks.code,
+        ks.status,
+        {
+          id: ks.id,
+          uuid: ks.uuid,
+          form_id: ks.form_id,
+          code: ks.code,
+          status: ks.status,
+          site_id: ks.site_id,
+          site_nom: ks.site_nom,
+          region: ks.region,
+          culture: ks.culture,
+          submitted_by: ks.submitted_by,
+          submitted_at: ks.submitted_at,
+        }
       );
     }
 
-    // Execute in batches of 15 to avoid overwhelming connection pool
-    for (let i = 0; i < tasks.length; i += 15) {
-      await Promise.allSettled(tasks.slice(i, i + 15));
+    // Commit in chunks of 350 ops (typically 1 single HTTP request total!)
+    for (let i = 0; i < ops.length; i += 350) {
+      const chunk = ops.slice(i, i + 350);
+      const batch = writeBatchLite(firestoreLiteDb);
+      for (const op of chunk) {
+        const ref = docLite(firestoreLiteDb, op.collectionKey, op.docId);
+        batch.set(ref, op.docData);
+      }
+      await batch.commit();
     }
   }
 
@@ -1380,6 +1415,9 @@ class HybridWorkspaceRepository implements WorkspaceRepository {
     let bestLocal = mergeWorkspaces(idbLocal, syncLocal);
 
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      return bestLocal;
+    }
+    if (Date.now() < this.cloudBackoffUntil) {
       return bestLocal;
     }
 
@@ -1528,20 +1566,27 @@ class HybridWorkspaceRepository implements WorkspaceRepository {
           // ignore
         }
         void writeIdbWorkspace(merged);
-        // Ensure Google Cloud Firestore has all tables & forms populated immediately
-        if (!mainSnap.exists() || cloudTables.size === 0 || bestLocal) {
+        // Only push back to cloud if cloud had no snapshot/tables yet or differed from local
+        const mergedSig = this.computePayloadSignature(merged);
+        const cloudSig = cloudWorkspace
+          ? this.computePayloadSignature(cloudWorkspace)
+          : '';
+        if (!mainSnap.exists() || cloudTables.size === 0 || mergedSig !== cloudSig) {
           void this.pushToCloud(merged);
+        } else {
+          this.lastPushedSignature = mergedSig;
         }
       }
       return merged;
     } catch {
+      this.cloudBackoffUntil = Date.now() + 30_000;
       return bestLocal;
     }
   }
 
   async saveAsync(payload: WorkspacePayload): Promise<void> {
     this.saveSync(payload);
-    await this.pushToCloud(payload);
+    await this.pushToCloud(payload, true);
   }
 
   clear(): void {

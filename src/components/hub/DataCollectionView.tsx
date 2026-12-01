@@ -449,10 +449,10 @@ export const DataCollectionView: React.FC<DataCollectionViewProps> = ({
             Sas & Imports de données
           </h1>
 
-          {/* Inline Section Switcher Strip */}
+          {/* Inline Section Switcher Strip (wraps cleanly — zero horizontal scroll) */}
           <nav
             aria-label="Sections collecte de données"
-            className="flex items-center gap-1 sm:border-l sm:border-[#E4E9E6] sm:pl-4 overflow-x-auto crm-scroll"
+            className="flex flex-wrap items-center gap-1 sm:border-l sm:border-[#DCE3E8] dark:sm:border-[#24302A] sm:pl-4"
           >
             <button
               type="button"

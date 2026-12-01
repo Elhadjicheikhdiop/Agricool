@@ -412,11 +412,8 @@ export const KoboSurveyAnalyticsView: React.FC<KoboSurveyAnalyticsViewProps> = (
             SECTION NAVIGATION TABS (Matches AnalyticsKpiView)
            ================================================================ */}
         {groupedSections.length > 1 && (
-          <nav
-            aria-label="Sections"
-            className="-mx-3.5 px-3.5 sm:mx-0 sm:px-0 overflow-x-auto"
-          >
-            <div className="inline-flex sm:flex sm:flex-wrap items-center gap-1.5 pb-0.5">
+          <nav aria-label="Sections">
+            <div className="flex flex-wrap items-center gap-1.5 pb-0.5">
               <button
                 type="button"
                 onClick={() => setActiveSection('ALL')}

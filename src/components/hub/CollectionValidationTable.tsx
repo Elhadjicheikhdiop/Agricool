@@ -249,7 +249,7 @@ export const CollectionValidationTable: React.FC<
       )}
 
       {/* NATIVE MOBILE VALIDATION CARDS (< 768px) */}
-      <div className="space-y-2.5 md:hidden">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 xl:hidden">
         {visibleRowIndices.length === 0 ? (
           <div className="rounded-xl border border-[#E4E9E6] bg-white px-4 py-8 text-center text-[13.5px] text-[#728279]">
             Aucune ligne ne correspond à ce filtre.
@@ -393,8 +393,8 @@ export const CollectionValidationTable: React.FC<
         )}
       </div>
 
-      {/* Full-Column Framed Data Grid (Desktop >= 768px) */}
-      <div className="hidden md:block overflow-x-auto rounded-xl border border-[#E4E9E6] bg-white crm-scroll">
+      {/* Full-Column Framed Data Grid (Desktop >= 1280px) */}
+      <div className="hidden xl:block overflow-x-auto rounded-xl border border-[#DCE3E8] dark:border-[#24302A] bg-white dark:bg-[#18201C] crm-scroll">
         <table className="w-full min-w-[860px] border-collapse text-left">
           <thead className="bg-[#F7F8F7]">
             <tr className="border-b border-[#E4E9E6] text-[13.5px] font-semibold text-[#56665E]">

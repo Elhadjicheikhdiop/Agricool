@@ -692,7 +692,7 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
   };
 
   return (
-    <div className="relative flex flex-1 flex-col bg-white sm:rounded-2xl sm:border sm:border-[#DCE3DF] lg:h-full lg:min-h-0 lg:overflow-hidden">
+    <div className="relative flex flex-1 flex-col bg-white dark:bg-[#18201C] sm:rounded-2xl sm:border sm:border-[#DCE3E8] dark:sm:border-[#24302A] card-layered md:h-full md:min-h-0 md:overflow-hidden">
       <input
         ref={fileInputRef}
         type="file"
@@ -702,17 +702,17 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
       />
 
       {/* 1. Header Row: Object Switcher + Saved Views Inline + Secondary Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#EAEEEC] px-4 sm:px-6 py-3 sm:py-4 shrink-0">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#EDF1F3] dark:border-[#24302A] px-4 sm:px-6 py-3 sm:py-4 shrink-0">
         <div className="flex flex-wrap items-center gap-3 sm:gap-4 min-w-0">
           {/* Table Switcher */}
           <div ref={objectMenuRef} className="relative">
             <button
               type="button"
               onClick={() => setObjectMenuOpen((o) => !o)}
-              className="inline-flex items-center gap-1.5 sm:gap-2 rounded-lg py-0.5 pr-1 text-left font-display text-[21px] sm:text-[26px] font-bold tracking-tight text-[#1A2620] hover:text-[#0D5C46] transition-colors"
+              className="inline-flex items-center gap-1.5 sm:gap-2 rounded-lg py-0.5 pr-1 text-left font-display text-[21px] sm:text-[25px] font-semibold leading-[1.2] tracking-tight text-[#2A3136] dark:text-[#E6ECE8] hover:text-[#3E7B42] dark:hover:text-[#5CA661] transition-colors duration-100"
             >
               <span>{meta.label}</span>
-              <ChevronDown className="h-5 w-5 text-[#5F7067]" />
+              <ChevronDown className="h-5 w-5 text-[#647078] dark:text-[#94A39B]" />
             </button>
 
             {objectMenuOpen && (
@@ -746,8 +746,8 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
             )}
           </div>
 
-          {/* Saved Views Switcher Strip */}
-          <div className="hidden sm:flex items-center gap-1 border-l border-[#E4E9E6] pl-4 overflow-x-auto crm-scroll">
+          {/* Saved Views Switcher Strip (wraps cleanly, zero horizontal scroll) */}
+          <div className="hidden sm:flex flex-wrap items-center gap-1 border-l border-[#DCE3E8] dark:border-[#24302A] pl-4">
             {tableViews.map((v) => {
               const isActive = v.id === activeViewId;
               return (
@@ -840,7 +840,7 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
             <button
               type="button"
               onClick={() => onOpenCreate(table)}
-              className="inline-flex sm:hidden h-9 items-center gap-1 rounded-lg bg-[#0D5C46] px-3 text-[13px] font-semibold text-white hover:bg-[#0A4A38] whitespace-nowrap"
+              className="inline-flex sm:hidden h-10 items-center gap-1 rounded-lg bg-[#3E7B42] dark:bg-[#5CA661] px-4 text-[13px] font-semibold text-white hover:bg-[#326636] dark:hover:bg-[#4E9653] transition-colors duration-100 whitespace-nowrap"
             >
               <Plus className="h-4 w-4" />
               <span>Ajouter</span>
@@ -923,13 +923,13 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
         </div>
       </div>
 
-      {/* 2. Structured Action Toolbar (Clean single-column search on mobile, full controls on desktop) */}
+      {/* 2. Structured Action Toolbar */}
       <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 px-4 sm:px-6 py-3 shrink-0">
         {/* Left: Search + View mode + Filter + Sort + Stats Toggle */}
         <div className="flex flex-wrap items-center gap-2">
-          {/* Local Search Input (full-width on small phones) */}
+          {/* Local Search Input */}
           <div className="relative w-full sm:w-56">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#728279]" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#647078] dark:text-[#94A39B]" />
             <input
               type="text"
               value={search}
@@ -937,30 +937,31 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              placeholder={`Rechercher dans ${meta.label.toLowerCase()}…`}
-              className="h-9.5 w-full rounded-lg border border-[#D4DCD7] bg-white pl-9 pr-7 text-[14px] text-[#1A2620] placeholder:text-[#84948B] focus:border-[#0D5C46] focus:outline-none"
+              aria-label={`Rechercher dans ${meta.label.toLowerCase()}`}
+              placeholder={`Ex. ${meta.label.toLowerCase()}…`}
+              className="h-9.5 w-full rounded-lg border border-[#DCE3E8] dark:border-[#24302A] bg-white dark:bg-[#131916] pl-9 pr-7 text-[13.5px] text-[#2A3136] dark:text-[#E6ECE8] placeholder:text-[#8C9196] focus:border-[#3E7B42] dark:focus:border-[#5CA661] focus:outline-none transition-colors duration-100"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch('')}
                 aria-label="Effacer la recherche"
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-[#728279] hover:text-[#1A2620]"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-[#647078] hover:text-[#2A3136] dark:hover:text-[#E6ECE8]"
               >
                 <X className="h-4 w-4" />
               </button>
             )}
           </div>
 
-          {/* Table / Cards Segmented Control (Desktop / Tablet >= md) */}
-          <div className="hidden md:inline-flex h-9.5 items-center rounded-lg border border-[#D4DCD7] bg-[#F7F9F8] p-0.5">
+          {/* Table / Cards Segmented Control (Desktop >= xl) */}
+          <div className="hidden xl:inline-flex h-9.5 items-center rounded-lg border border-[#DCE3E8] dark:border-[#24302A] bg-[#F7F9FA] dark:bg-[#131916] p-0.5">
             <button
               type="button"
               onClick={() => setViewMode('table')}
-              className={`inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-[13.5px] font-semibold transition-colors whitespace-nowrap ${
+              className={`inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-[13px] font-semibold transition-colors duration-100 whitespace-nowrap ${
                 viewMode === 'table'
-                  ? 'bg-white text-[#1A2620] shadow-xs'
-                  : 'text-[#5F7067] hover:text-[#1A2620]'
+                  ? 'bg-white dark:bg-[#18201C] text-[#2A3136] dark:text-[#E6ECE8] shadow-xs'
+                  : 'text-[#647078] dark:text-[#94A39B] hover:text-[#2A3136] dark:hover:text-[#E6ECE8]'
               }`}
             >
               <Table2 className="h-3.5 w-3.5" />
@@ -969,10 +970,10 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
             <button
               type="button"
               onClick={() => setViewMode('cards')}
-              className={`inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-[13.5px] font-semibold transition-colors whitespace-nowrap ${
+              className={`inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-[13px] font-semibold transition-colors duration-100 whitespace-nowrap ${
                 viewMode === 'cards'
-                  ? 'bg-white text-[#1A2620] shadow-xs'
-                  : 'text-[#5F7067] hover:text-[#1A2620]'
+                  ? 'bg-white dark:bg-[#18201C] text-[#2A3136] dark:text-[#E6ECE8] shadow-xs'
+                  : 'text-[#647078] dark:text-[#94A39B] hover:text-[#2A3136] dark:hover:text-[#E6ECE8]'
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5" />
@@ -980,19 +981,19 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
             </button>
           </div>
 
-          {/* Filter button */}
+          {/* Filter button (Hick's Law collapsible filters) */}
           <button
             type="button"
             onClick={() => setShowFiltersBar((s) => !s)}
-            className={`inline-flex h-9 sm:h-9.5 items-center gap-1.5 rounded-lg border px-3 sm:px-3.5 text-[13px] sm:text-[13.5px] font-semibold transition-colors whitespace-nowrap ${
+            className={`inline-flex h-9 sm:h-9.5 items-center gap-1.5 rounded-lg border px-3 sm:px-3.5 text-[13px] font-semibold transition-colors duration-100 whitespace-nowrap ${
               showFiltersBar || activeFilterCount > 0
-                ? 'border-[#0D5C46] bg-[#ECF8F3] text-[#0D5C46]'
-                : 'border-[#D4DCD7] bg-white text-[#1A2620] hover:bg-[#F6F8F7]'
+                ? 'border-[#C6E0C8] bg-[#EBF4EC] text-[#1A3D1D] dark:border-[#5CA661]/40 dark:bg-[#5CA661]/15 dark:text-[#A3D9A6]'
+                : 'border-[#DCE3E8] dark:border-[#24302A] bg-white dark:bg-[#18201C] text-[#2A3136] dark:text-[#E6ECE8] hover:bg-[#F7F9FA] dark:hover:bg-[#1F2A24]'
             }`}
           >
             <Filter className="h-3.5 w-3.5" />
             <span>
-              Filtrer{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+              Plus de filtres{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
             </span>
           </button>
 
@@ -1067,7 +1068,7 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
             <button
               type="button"
               onClick={() => setColsMenuOpen((o) => !o)}
-              className="hidden md:inline-flex h-9.5 items-center gap-1.5 rounded-lg border border-[#D4DCD7] bg-white px-3.5 text-[13.5px] font-semibold text-[#1A2620] hover:bg-[#F6F8F7] whitespace-nowrap"
+              className="hidden xl:inline-flex h-9.5 items-center gap-1.5 rounded-lg border border-[#DCE3E8] dark:border-[#24302A] bg-white dark:bg-[#18201C] px-3.5 text-[13.5px] font-semibold text-[#2A3136] dark:text-[#E6ECE8] hover:bg-[#F7F9FA] dark:hover:bg-[#1F2A24] whitespace-nowrap"
             >
               <SlidersHorizontal className="h-3.5 w-3.5 text-[#5F7067]" />
               <span>Colonnes</span>
@@ -1115,7 +1116,7 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
             <button
               type="button"
               onClick={() => onOpenCreate(table)}
-              className="inline-flex h-9.5 items-center gap-1.5 rounded-lg bg-[#1A2620] px-4 text-[13.5px] font-semibold text-white hover:bg-[#0D5C46] transition-colors whitespace-nowrap"
+              className="inline-flex h-9.5 items-center gap-1.5 rounded-lg bg-[#3E7B42] hover:bg-[#326636] dark:bg-[#5CA661] dark:hover:bg-[#4E9653] px-4 text-[13.5px] font-semibold text-white transition-colors duration-100 whitespace-nowrap"
             >
               <Plus className="h-4 w-4" />
               <span>{meta.addButtonLabel}</span>
@@ -1180,18 +1181,18 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
         </div>
       )}
 
-      {/* 4. Contextual Live Statistics Bar (Unified 4-column hairline-divided container) */}
+      {/* 4. Contextual Live Statistics Bar */}
       {showStats && (
-        <div className="mx-4 sm:mx-6 mb-3 grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-xl border border-[#E4E9E6] bg-[#E6EBE8] shrink-0">
+        <div className="mx-4 sm:mx-6 mb-3 grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-xl border border-[#DCE3E8] dark:border-[#24302A] bg-[#DCE3E8] dark:bg-[#24302A] shrink-0">
           {stats.map((st, idx) => (
-            <div key={idx} className="bg-white px-3.5 py-2.5 sm:px-4 sm:py-3">
-              <p className="text-[12px] sm:text-[13px] font-medium text-[#5F7067] truncate">
+            <div key={idx} className="bg-white dark:bg-[#18201C] px-3.5 py-2.5 sm:px-4 sm:py-3">
+              <p className="text-[12px] sm:text-[12.5px] font-medium text-[#647078] dark:text-[#94A39B] truncate">
                 {st.label}
               </p>
-              <p className="mt-0.5 sm:mt-1 font-display text-[18px] sm:text-[22px] font-bold tracking-tight text-[#1A2620] tabular-nums">
+              <p className="mt-0.5 sm:mt-1 font-display text-[18px] sm:text-[22px] font-semibold tracking-tight text-[#2A3136] dark:text-[#E6ECE8] tabular-nums">
                 {st.value}
               </p>
-              <p className="mt-0.5 text-[11.5px] sm:text-[12.5px] text-[#7A8B82] truncate">
+              <p className="mt-0.5 text-[11.5px] text-[#647078] dark:text-[#94A39B] truncate">
                 {st.sub}
               </p>
             </div>
@@ -1199,14 +1200,14 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
         </div>
       )}
 
-      {/* 5. Framed Data Grid Area (Flows naturally on mobile, scrolls internally on desktop) */}
-      <div className="flex flex-col px-4 sm:px-6 pb-4 lg:flex-1 lg:min-h-0">
+      {/* 5. Framed Data Grid Area */}
+      <div className="flex flex-col px-4 sm:px-6 pb-4 md:flex-1 md:min-h-0">
         {pageRows.length === 0 ? (
-          <div className="flex flex-1 flex-col items-center justify-center rounded-xl border border-[#E4E9E6] bg-[#FAFBFB] px-6 py-14 text-center">
-            <p className="font-display text-[17px] font-semibold text-[#1A2620]">
+          <div className="flex flex-1 flex-col items-center justify-center rounded-xl border border-[#DCE3E8] dark:border-[#24302A] bg-[#F7F9FA] dark:bg-[#131916] px-6 py-14 text-center">
+            <p className="font-display text-[17px] font-semibold text-[#2A3136] dark:text-[#E6ECE8]">
               Aucun enregistrement trouvé dans {meta.label}
             </p>
-            <p className="mt-1 text-[14px] text-[#728279]">
+            <p className="mt-1 text-[13.5px] text-[#647078] dark:text-[#94A39B]">
               Ajustez vos critères de recherche ou ajoutez une nouvelle ligne.
             </p>
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
@@ -1217,7 +1218,7 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
                     setSearch('');
                     setFilters({});
                   }}
-                  className="rounded-lg border border-[#CBD4CF] bg-white px-4 py-2 text-[13.5px] font-semibold text-[#1A2620] hover:border-[#0D5C46]"
+                  className="rounded-lg border border-[#DCE3E8] dark:border-[#24302A] bg-white dark:bg-[#18201C] px-4 py-2 text-[13.5px] font-semibold text-[#2A3136] dark:text-[#E6ECE8] hover:border-[#3E7B42] transition-colors duration-100"
                 >
                   Réinitialiser les filtres
                 </button>
@@ -1225,7 +1226,7 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenCreate(table)}
-                className="rounded-lg bg-[#0D5C46] px-4 py-2 text-[13.5px] font-semibold text-white hover:bg-[#0A4A38]"
+                className="rounded-lg bg-[#3E7B42] hover:bg-[#326636] dark:bg-[#5CA661] dark:hover:bg-[#4E9653] px-5 py-2 text-[13.5px] font-semibold text-white transition-colors duration-100"
               >
                 {meta.addButtonLabel}
               </button>
@@ -1233,8 +1234,8 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
           </div>
         ) : viewMode === 'table' ? (
           <>
-            {/* Pure-CSS Responsive Mobile List (< md) — never squished, always legible */}
-            <div className="md:hidden space-y-3">
+            {/* Responsive Mobile & Tablet Card Grid (< xl) — zero horizontal scrolling */}
+            <div className="xl:hidden grid grid-cols-1 md:grid-cols-2 gap-3 md:overflow-y-auto crm-scroll">
               {pageRows.map((row) => {
                 const title = getRecordTitle(table, row);
                 const code = getRecordCode(table, row);
@@ -1245,7 +1246,7 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
                   <div
                     key={row.id}
                     onClick={() => onOpenDetail(table, row.id)}
-                    className="flex flex-col overflow-hidden rounded-xl border border-[#E3E8E5] bg-white active:bg-[#F7FAF8] cursor-pointer"
+                    className="flex flex-col overflow-hidden rounded-xl border border-[#DCE3E8] dark:border-[#24302A] bg-white dark:bg-[#18201C] hover:border-[#3E7B42] dark:hover:border-[#5CA661] active:bg-[#F7F9FA] dark:active:bg-[#1D2722] transition-colors duration-100 cursor-pointer"
                   >
                     {sitePhoto && (
                       <img
@@ -1258,22 +1259,22 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
                     <div className="p-3.5 space-y-2.5">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="font-mono text-[11.5px] font-semibold text-[#0D5C46]">
+                          <p className="font-mono text-[11.5px] font-semibold text-[#3E7B42] dark:text-[#5CA661]">
                             {code}
                           </p>
-                          <h3 className="mt-0.5 font-display text-[15.5px] font-bold text-[#1A2620] leading-snug">
+                          <h3 className="mt-0.5 font-display text-[15px] font-semibold text-[#2A3136] dark:text-[#E6ECE8] leading-snug truncate">
                             {title}
                           </h3>
                         </div>
-                        <ChevronRight className="mt-1 h-4.5 w-4.5 shrink-0 text-[#8FA096]" />
+                        <ChevronRight className="mt-1 h-4.5 w-4.5 shrink-0 text-[#647078] dark:text-[#94A39B]" />
                       </div>
-                      <div className="grid grid-cols-2 gap-x-3 gap-y-2 border-t border-[#EFF3F1] pt-2.5 text-[13px]">
+                      <div className="grid grid-cols-2 gap-x-3 gap-y-2 border-t border-[#EDF1F3] dark:border-[#24302A] pt-2.5 text-[13px]">
                         {secondaryCols.slice(0, 4).map((col) => (
                           <div key={col.key} className="min-w-0">
-                            <p className="text-[11px] text-[#728279] truncate">
+                            <p className="text-[11px] text-[#647078] dark:text-[#94A39B] truncate">
                               {col.label}
                             </p>
-                            <div className="truncate font-medium text-[#1A2620]">
+                            <div className="truncate font-medium text-[#2A3136] dark:text-[#E6ECE8] tabular-nums">
                               {renderCell(col.key, row)}
                             </div>
                           </div>
@@ -1285,41 +1286,41 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
               })}
             </div>
 
-            {/* Desktop & Tablet Data Table (>= md) */}
-            <div className="hidden md:flex lg:flex-1 lg:min-h-0 flex-col rounded-xl border border-[#E4E9E6] bg-white overflow-hidden">
+            {/* Desktop Full Data Table (>= xl) */}
+            <div className="hidden xl:flex xl:flex-1 xl:min-h-0 flex-col rounded-xl border border-[#DCE3E8] dark:border-[#24302A] bg-white dark:bg-[#18201C] overflow-hidden">
             <div className="flex-1 min-h-0 overflow-auto crm-scroll">
               <table className="w-full border-collapse text-left">
-                <thead className="sticky top-0 z-10 bg-[#F7F8F7]">
-                  <tr className="border-b border-[#E4E9E6] text-[13.5px] font-semibold text-[#56665E]">
-                    <th className="w-12 border-r border-[#EEF1EF] px-3.5 py-3 text-center">
+                <thead className="sticky top-0 z-10 bg-[#F7F9FA] dark:bg-[#131916]">
+                  <tr className="border-b border-[#DCE3E8] dark:border-[#24302A] text-[13px] font-semibold text-[#647078] dark:text-[#94A39B]">
+                    <th className="w-12 border-r border-[#EDF1F3] dark:border-[#24302A] px-3.5 py-3 text-center">
                       <button
                         type="button"
                         role="checkbox"
                         aria-checked={allOnPageSelected}
                         aria-label="Tout sélectionner sur cette page"
                         onClick={toggleSelectAll}
-                        className={`mx-auto flex h-4.5 w-4.5 items-center justify-center rounded-[5px] border transition-colors ${
+                        className={`mx-auto flex h-4.5 w-4.5 items-center justify-center rounded-[5px] border transition-colors duration-100 ${
                           allOnPageSelected
-                            ? 'border-[#0D5C46] bg-[#0D5C46] text-white'
-                            : 'border-[#C7D1CB] bg-white hover:border-[#0D5C46]'
+                            ? 'border-[#3E7B42] bg-[#3E7B42] dark:border-[#5CA661] dark:bg-[#5CA661] text-white'
+                            : 'border-[#C7D1CB] dark:border-[#34433B] bg-white dark:bg-[#18201C] hover:border-[#3E7B42]'
                         }`}
                       >
                         {allOnPageSelected && <Check className="h-3 w-3 stroke-[3]" />}
                       </button>
                     </th>
 
-                    <th className="min-w-[260px] border-r border-[#EEF1EF] px-4 py-3 whitespace-nowrap">
+                    <th className="min-w-[260px] border-r border-[#EDF1F3] dark:border-[#24302A] px-4 py-3 whitespace-nowrap">
                       <button
                         type="button"
                         onClick={() => handleSortClick(primaryColKey)}
-                        className="inline-flex items-center gap-1.5 hover:text-[#1A2620]"
+                        className="inline-flex items-center gap-1.5 hover:text-[#2A3136] dark:hover:text-[#E6ECE8] transition-colors duration-100"
                       >
                         <span>{meta.columns[0].label}</span>
                         {sortKey === primaryColKey &&
                           (sortDir === 'asc' ? (
-                            <ArrowUp className="h-3.5 w-3.5 text-[#0D5C46]" />
+                            <ArrowUp className="h-3.5 w-3.5 text-[#3E7B42] dark:text-[#5CA661]" />
                           ) : (
-                            <ArrowDown className="h-3.5 w-3.5 text-[#0D5C46]" />
+                            <ArrowDown className="h-3.5 w-3.5 text-[#3E7B42] dark:text-[#5CA661]" />
                           ))}
                       </button>
                     </th>
@@ -1327,7 +1328,7 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
                     {secondaryCols.map((col) => (
                       <th
                         key={col.key}
-                        className={`border-r border-[#EEF1EF] px-4 py-3 whitespace-nowrap ${
+                        className={`border-r border-[#EDF1F3] dark:border-[#24302A] px-4 py-3 whitespace-nowrap ${
                           col.align === 'right' ? 'text-right' : 'text-left'
                         }`}
                       >
@@ -1335,14 +1336,14 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
                           <button
                             type="button"
                             onClick={() => handleSortClick(col.key)}
-                            className="inline-flex items-center gap-1.5 hover:text-[#1A2620]"
+                            className="inline-flex items-center gap-1.5 hover:text-[#2A3136] dark:hover:text-[#E6ECE8] transition-colors duration-100"
                           >
                             <span>{col.label}</span>
                             {sortKey === col.key &&
                               (sortDir === 'asc' ? (
-                                <ArrowUp className="h-3.5 w-3.5 text-[#0D5C46]" />
+                                <ArrowUp className="h-3.5 w-3.5 text-[#3E7B42] dark:text-[#5CA661]" />
                               ) : (
-                                <ArrowDown className="h-3.5 w-3.5 text-[#0D5C46]" />
+                                <ArrowDown className="h-3.5 w-3.5 text-[#3E7B42] dark:text-[#5CA661]" />
                               ))}
                           </button>
                         ) : (
@@ -1357,7 +1358,7 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
                         onClick={() => setColsMenuOpen((o) => !o)}
                         title="Afficher ou masquer des colonnes"
                         aria-label="Afficher ou masquer des colonnes"
-                        className="rounded-md p-1 text-[#728279] hover:bg-[#EAEFED] hover:text-[#1A2620]"
+                        className="rounded-md p-1 text-[#647078] dark:text-[#94A39B] hover:bg-[#EDF1F3] dark:hover:bg-[#1F2A24] hover:text-[#2A3136] dark:hover:text-[#E6ECE8]"
                       >
                         <Plus className="h-4 w-4" />
                       </button>
@@ -1365,7 +1366,7 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
                   </tr>
                 </thead>
 
-                <tbody className="divide-y divide-[#EEF1EF] text-[14.5px]">
+                <tbody className="divide-y divide-[#EDF1F3] dark:divide-[#24302A] text-[14px] text-[#2A3136] dark:text-[#E6ECE8]">
                   {pageRows.map((row) => {
                     const isSelected = selectedIds.includes(row.id);
                     const title = getRecordTitle(table, row);
@@ -1376,32 +1377,32 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
                     return (
                       <tr
                         key={row.id}
-                        className={`group transition-colors ${
+                        className={`group transition-colors duration-100 ${
                           isSelected
-                            ? 'bg-[#EAF6F0]'
-                            : 'bg-white hover:bg-[#F9FBFA]'
+                            ? 'bg-[#EBF4EC] dark:bg-[#5CA661]/15'
+                            : 'bg-white dark:bg-[#18201C] hover:bg-[#F7F9FA] dark:hover:bg-[#1D2722]'
                         }`}
                       >
                         {/* Selection Checkbox */}
-                        <td className="border-r border-[#F0F3F1] px-3.5 py-3 text-center">
+                        <td className="border-r border-[#EDF1F3] dark:border-[#24302A] px-3.5 py-3 text-center">
                           <button
                             type="button"
                             role="checkbox"
                             aria-checked={isSelected}
                             aria-label={`Sélectionner ${title}`}
                             onClick={() => toggleSelectRow(row.id)}
-                            className={`mx-auto flex h-4.5 w-4.5 items-center justify-center rounded-[5px] border transition-colors ${
+                            className={`mx-auto flex h-4.5 w-4.5 items-center justify-center rounded-[5px] border transition-colors duration-100 ${
                               isSelected
-                                ? 'border-[#0D5C46] bg-[#0D5C46] text-white'
-                                : 'border-[#C7D1CB] bg-white hover:border-[#0D5C46]'
+                                ? 'border-[#3E7B42] bg-[#3E7B42] dark:border-[#5CA661] dark:bg-[#5CA661] text-white'
+                                : 'border-[#C7D1CB] dark:border-[#34433B] bg-white dark:bg-[#18201C] hover:border-[#3E7B42]'
                             }`}
                           >
                             {isSelected && <Check className="h-3 w-3 stroke-[3]" />}
                           </button>
                         </td>
 
-                        {/* Primary Column: Clean thumbnail (sites) + Direct Bold Title + Code */}
-                        <td className="border-r border-[#F0F3F1] px-4 py-3">
+                        {/* Primary Column */}
+                        <td className="border-r border-[#EDF1F3] dark:border-[#24302A] px-4 py-3">
                           <div className="flex items-center justify-between gap-2.5 min-w-0">
                             <div className="flex items-center gap-3 min-w-0">
                               {sitePhoto && (
@@ -1409,18 +1410,18 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
                                   src={sitePhoto}
                                   alt={title}
                                   referrerPolicy="no-referrer"
-                                  className="h-8.5 w-8.5 shrink-0 rounded-lg object-cover border border-[#DCE3DF]"
+                                  className="h-8.5 w-8.5 shrink-0 rounded-lg object-cover border border-[#DCE3E8] dark:border-[#24302A]"
                                 />
                               )}
                               <div className="min-w-0">
                                 <button
                                   type="button"
                                   onClick={() => onOpenDetail(table, row.id)}
-                                  className="block max-w-[260px] truncate text-left text-[14.5px] font-semibold text-[#1A2620] hover:text-[#0D5C46] transition-colors"
+                                  className="block max-w-[260px] truncate text-left text-[14px] font-semibold text-[#2A3136] dark:text-[#E6ECE8] hover:text-[#3E7B42] dark:hover:text-[#5CA661] transition-colors duration-100"
                                 >
                                   {title}
                                 </button>
-                                <span className="block font-mono text-[12px] text-[#7D8E85]">
+                                <span className="block font-mono text-[12px] text-[#647078] dark:text-[#94A39B]">
                                   {code}
                                 </span>
                               </div>
@@ -1431,19 +1432,21 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
                               onClick={() => onOpenPreview(table, row)}
                               title="Aperçu rapide"
                               aria-label={`Aperçu rapide de ${title}`}
-                              className="opacity-0 group-hover:opacity-100 focus:opacity-100 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#DCE3DF] bg-white text-[#4D5E55] hover:border-[#0D5C46] hover:text-[#0D5C46] transition-opacity"
+                              className="opacity-0 group-hover:opacity-100 focus:opacity-100 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#DCE3E8] dark:border-[#24302A] bg-white dark:bg-[#18201C] text-[#647078] dark:text-[#94A39B] hover:border-[#3E7B42] hover:text-[#3E7B42] dark:hover:text-[#5CA661] transition-opacity duration-100"
                             >
                               <Eye className="h-3.5 w-3.5" />
                             </button>
                           </div>
                         </td>
 
-                        {/* Secondary Columns with clean hairline vertical separators */}
+                        {/* Secondary Columns (right-aligned tabular-nums for numeric data) */}
                         {secondaryCols.map((col) => (
                           <td
                             key={col.key}
-                            className={`max-w-[300px] truncate border-r border-[#F0F3F1] px-4 py-3 ${
-                              col.align === 'right' ? 'text-right' : 'text-left'
+                            className={`max-w-[300px] truncate border-r border-[#EDF1F3] dark:border-[#24302A] px-4 py-3 ${
+                              col.align === 'right'
+                                ? 'text-right tabular-nums font-medium'
+                                : 'text-left'
                             }`}
                           >
                             {renderCell(col.key, row)}
@@ -1457,7 +1460,7 @@ export const RecordIndexView: React.FC<RecordIndexViewProps> = ({
                             onClick={() => onOpenDetail(table, row.id)}
                             title="Ouvrir la fiche complète"
                             aria-label={`Ouvrir ${title}`}
-                            className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[#7A8B82] hover:bg-[#ECF8F3] hover:text-[#0D5C46] transition-colors"
+                            className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[#647078] dark:text-[#94A39B] hover:bg-[#EBF4EC] dark:hover:bg-[#5CA661]/15 hover:text-[#3E7B42] dark:hover:text-[#5CA661] transition-colors duration-100"
                           >
                             <ChevronRight className="h-4 w-4" />
                           </button>

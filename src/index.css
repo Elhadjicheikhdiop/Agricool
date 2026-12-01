@@ -1,48 +1,78 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-rail: #232926;
-  --color-rail-hover: #323B36;
-  --color-rail-active: #3F4A44;
-  --color-canvas: #F3F5F4;
-  --color-surface: #FFFFFF;
-  --color-surface-subtle: #F7F9F8;
-  --color-border-subtle: #E3E8E5;
-  --color-border-strong: #CBD4CF;
+  /* Exact 60-30-10 Design System Tokens (124 deg HSL Forest Green + Slate-tinted Neutrals) */
+  --color-canvas-light: #F7F9FA;
+  --color-surface-light: #FFFFFF;
+  --color-sidebar-light: #EDF1F3;
+  --color-border-light: #DCE3E8;
+  --color-ink-light: #2A3136;
+  --color-ink-muted-light: #647078;
 
-  --color-ink-primary: #1A2620;
-  --color-ink-secondary: #4D5E55;
-  --color-ink-muted: #728279;
+  --color-canvas-dark: #0F1412;
+  --color-surface-dark: #18201C;
+  --color-sidebar-dark: #131916;
+  --color-border-dark: #24302A;
+  --color-ink-dark: #E6ECE8;
+  --color-ink-muted-dark: #94A39B;
 
-  --color-brand-primary: #0D5C46;
-  --color-brand-primary-hover: #0A4A38;
-  --color-brand-link: #0F6D54;
-  --color-brand-soft: #D6F0E5;
-  --color-brand-tint: #ECF8F3;
+  --color-brand-primary: #3E7B42;
+  --color-brand-primary-hover: #326636;
+  --color-brand-dark: #5CA661;
+  --color-brand-dark-hover: #4E9653;
+  --color-brand-soft: #EBF4EC;
+  --color-brand-border: #C6E0C8;
+  --color-brand-ink: #1A3D1D;
+  --color-anthracite: #333333;
+  --color-bird-gray: #8C9196;
 }
 
 @layer base {
+  html, body, #root {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-rail);
-    color: var(--color-ink-primary);
+    background-color: #F7F9FA;
+    color: #2A3136;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
+  html.dark {
+    background-color: #0F1412;
+    color: #E6ECE8;
+  }
+
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     letter-spacing: -0.015em;
+    line-height: 1.18;
     text-wrap: balance;
   }
 
+  p {
+    line-height: 1.5;
+  }
+
   button, a, select, input, textarea {
-    outline-color: #0D5C46;
+    outline-color: #3E7B42;
+  }
+
+  html.dark button,
+  html.dark a,
+  html.dark select,
+  html.dark input,
+  html.dark textarea {
+    outline-color: #5CA661;
   }
 }
 
@@ -50,10 +80,79 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle custom scrollbars for CRM data grids and columns */
+/* Layered Dual Shadows (Detail #14) */
+.card-layered {
+  box-shadow:
+    0 1px 2px rgba(15, 20, 18, 0.06),
+    0 4px 12px rgba(15, 20, 18, 0.04);
+}
+
+.dark .card-layered {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.32),
+    0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+/* Clip-path mask reveal animation for KPI cards & visual bars */
+@keyframes clipRevealUp {
+  0% {
+    clip-path: inset(12% 0 0 0);
+    opacity: 0.01;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+.reveal-mask {
+  animation: clipRevealUp 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Confirmation green halo pulse on Export / Save buttons */
+@keyframes confirmPulseGreen {
+  0% {
+    box-shadow: 0 0 0 0 rgba(62, 123, 66, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(62, 123, 66, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(62, 123, 66, 0);
+  }
+}
+
+.confirm-pulse {
+  animation: confirmPulseGreen 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Icon morph with subtle 120ms blur(2px) */
+@keyframes iconBlurMorph {
+  0% {
+    filter: blur(2px);
+    opacity: 0.4;
+    transform: scale(0.88);
+  }
+  100% {
+    filter: blur(0px);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.icon-morph {
+  animation: iconBlurMorph 120ms ease-out both;
+}
+
+/* Subtle custom scrollbars with elastic overscroll on touch devices */
+.crm-scroll {
+  overscroll-behavior-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .crm-scroll::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 .crm-scroll::-webkit-scrollbar-track {
@@ -61,20 +160,26 @@
 }
 
 .crm-scroll::-webkit-scrollbar-thumb {
-  background-color: #CBD4CF;
+  background-color: #C9D2D7;
   border-radius: 9999px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 
-.crm-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: #9FB0A7;
+.dark .crm-scroll::-webkit-scrollbar-thumb {
+  background-color: #2E3C35;
 }
 
-/* Invisible-by-default ultra-thin scrollbar for navigation sidebar */
+.crm-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #8C9196;
+}
+
+/* Invisible-by-default ultra-clean scrollbar for navigation sidebar */
 .sidebar-scroll {
   scrollbar-width: none;
   -ms-overflow-style: none;
+  overscroll-behavior-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .sidebar-scroll::-webkit-scrollbar {

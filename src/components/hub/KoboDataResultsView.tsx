@@ -1108,9 +1108,9 @@ export const KoboDataResultsView: React.FC<KoboDataResultsViewProps> = ({
           </div>
         ) : (
           <>
-            {/* MOBILE CARDS (< md) */}
-            <div className="md:hidden divide-y divide-[#E4EAEF]">
-              <div className="flex items-center gap-1.5 overflow-x-auto bg-[#F7F9FB] px-4 py-2.5">
+            {/* MOBILE & TABLET CARDS (< xl) — zero horizontal scroll */}
+            <div className="xl:hidden divide-y divide-[#DCE3E8] dark:divide-[#24302A]">
+              <div className="flex flex-wrap items-center gap-1.5 bg-[#F7F9FA] dark:bg-[#131916] px-4 py-2.5">
                 {(
                   [
                     ['all', 'Toutes'],
@@ -1229,8 +1229,8 @@ export const KoboDataResultsView: React.FC<KoboDataResultsViewProps> = ({
               )}
             </div>
 
-            {/* DESKTOP / TABLET SPREADSHEET GRID (>= md) — SCREENSHOT QUALITY */}
-            <div className="hidden md:block">
+            {/* DESKTOP SPREADSHEET GRID (>= xl) */}
+            <div className="hidden xl:block">
               <table className="w-full border-collapse text-left text-[13px]">
                 <thead className="sticky top-0 z-20 bg-[#F7F9FB] shadow-[inset_0_-1px_0_#DDE4EA]">
                   <tr>
@@ -2175,39 +2175,74 @@ export const KoboDataResultsView: React.FC<KoboDataResultsViewProps> = ({
                 />
               )}
               {mediaModal.kind === 'repeat' && (
-                <div className="overflow-x-auto">
-                  <table className="w-full border-collapse text-left text-[12.5px]">
-                    <thead>
-                      <tr className="border-b border-[#E2E8ED] bg-[#F7F9FB] text-[#5E6E7D]">
-                        <th className="px-3 py-2">#</th>
-                        {mediaModal.fields.map((f) => (
-                          <th key={f.name} className="px-3 py-2 whitespace-nowrap">
-                            {stripXlsMarkdown(f.label)}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#E7EDF2]">
-                      {mediaModal.rows.map((r, i) => (
-                        <tr key={i}>
-                          <td className="px-3 py-2 font-mono font-bold text-[#0D5C46]">
-                            {i + 1}
-                          </td>
+                <div>
+                  {/* Mobile & Tablet stacked repeat cards (< xl) — zero horizontal scroll */}
+                  <div className="xl:hidden space-y-2.5">
+                    {mediaModal.rows.map((r, i) => (
+                      <div
+                        key={i}
+                        className="rounded-xl border border-[#DCE3E8] dark:border-[#24302A] bg-[#F7F9FA] dark:bg-[#131916] p-3 text-[12.5px] space-y-1.5"
+                      >
+                        <p className="font-mono text-[11.5px] font-bold text-[#3E7B42] dark:text-[#5CA661]">
+                          Entrée #{i + 1}
+                        </p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           {mediaModal.fields.map((f) => (
-                            <td key={f.name} className="px-3 py-2 text-[#253240]">
-                              {formatKoboCell(
-                                r[f.name],
-                                f,
-                                form.choices,
-                                displayMode,
-                                form
-                              ) || '—'}
-                            </td>
+                            <div key={f.name} className="min-w-0">
+                              <p className="text-[11px] text-[#647078] dark:text-[#94A39B] truncate">
+                                {stripXlsMarkdown(f.label)}
+                              </p>
+                              <p className="font-medium text-[#2A3136] dark:text-[#E6ECE8] break-words">
+                                {formatKoboCell(
+                                  r[f.name],
+                                  f,
+                                  form.choices,
+                                  displayMode,
+                                  form
+                                ) || '—'}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Desktop table (>= xl) */}
+                  <div className="hidden xl:block overflow-x-auto">
+                    <table className="w-full border-collapse text-left text-[12.5px]">
+                      <thead>
+                        <tr className="border-b border-[#E2E8ED] bg-[#F7F9FB] text-[#5E6E7D]">
+                          <th className="px-3 py-2">#</th>
+                          {mediaModal.fields.map((f) => (
+                            <th key={f.name} className="px-3 py-2 whitespace-nowrap">
+                              {stripXlsMarkdown(f.label)}
+                            </th>
                           ))}
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody className="divide-y divide-[#E7EDF2]">
+                        {mediaModal.rows.map((r, i) => (
+                          <tr key={i}>
+                            <td className="px-3 py-2 font-mono font-bold text-[#0D5C46]">
+                              {i + 1}
+                            </td>
+                            {mediaModal.fields.map((f) => (
+                              <td key={f.name} className="px-3 py-2 text-[#253240]">
+                                {formatKoboCell(
+                                  r[f.name],
+                                  f,
+                                  form.choices,
+                                  displayMode,
+                                  form
+                                ) || '—'}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               )}
             </div>

@@ -11,6 +11,7 @@ import {
   Firestore,
   getFirestore,
   initializeFirestore,
+  setLogLevel,
 } from 'firebase/firestore';
 import {
   doc as docLite,
@@ -20,7 +21,8 @@ import {
 } from 'firebase/firestore/lite';
 import firebaseConfig from '../firebase-applet-config.json';
 
-setLiteLogLevel('error');
+setLogLevel('silent');
+setLiteLogLevel('silent');
 
 export const firebaseApp =
   getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);

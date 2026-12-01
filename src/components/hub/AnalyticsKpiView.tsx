@@ -6,6 +6,8 @@ import {
   ChevronDown,
   Layers,
   MapPin,
+  Maximize2,
+  Minimize2,
   RotateCcw,
   Snowflake,
   TrendingUp,
@@ -210,19 +212,19 @@ const FilterSelect: React.FC<{
       aria-label={ariaLabel}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className={`h-8.5 w-full sm:w-auto appearance-none rounded-lg border pl-3 pr-7.5 text-[12.5px] font-medium cursor-pointer transition-colors focus:border-[#0D5C46] focus:outline-none ${
+      className={`h-8.5 w-full sm:w-auto appearance-none rounded-lg border pl-3 pr-7.5 text-[12.5px] font-medium cursor-pointer transition-colors duration-100 focus:border-[#3E7B42] dark:focus:border-[#5CA661] focus:outline-none ${
         active
-          ? 'border-[#0D5C46] bg-[#ECF8F3] text-[#0D5C46] font-semibold'
-          : 'border-[#D5DDD9] bg-white text-[#24332C] hover:border-[#A8B8B0]'
+          ? 'border-[#C6E0C8] bg-[#EBF4EC] text-[#1A3D1D] dark:border-[#5CA661]/40 dark:bg-[#5CA661]/15 dark:text-[#A3D9A6] font-semibold'
+          : 'border-[#DCE3E8] dark:border-[#24302A] bg-white dark:bg-[#18201C] text-[#2A3136] dark:text-[#E6ECE8] hover:border-[#8C9196]'
       }`}
     >
       {options.map((o) => (
-        <option key={o.value} value={o.value}>
+        <option key={o.value} value={o.value} className="bg-white dark:bg-[#18201C] text-[#2A3136] dark:text-[#E6ECE8]">
           {o.label}
         </option>
       ))}
     </select>
-    <ChevronDown className="pointer-events-none absolute right-2 h-3.5 w-3.5 text-[#5F7067]" />
+    <ChevronDown className="pointer-events-none absolute right-2 h-3.5 w-3.5 text-[#647078] dark:text-[#94A39B]" />
   </div>
 );
 
@@ -230,14 +232,14 @@ const ViewAxisSwitch: React.FC<{
   value: 'site' | 'culture';
   onChange: (v: 'site' | 'culture') => void;
 }> = ({ value, onChange }) => (
-  <div className="inline-flex w-full sm:w-auto items-center rounded-lg border border-[#D5DDD9] bg-[#F5F7F6] p-0.5">
+  <div className="inline-flex w-full sm:w-auto items-center rounded-lg border border-[#DCE3E8] dark:border-[#24302A] bg-[#F7F9FA] dark:bg-[#131916] p-0.5">
     <button
       type="button"
       onClick={() => onChange('site')}
-      className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 rounded-md px-2.5 py-1 text-[12px] font-semibold transition-colors ${
+      className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 rounded-md px-2.5 py-1 text-[12px] font-semibold transition-colors duration-100 ${
         value === 'site'
-          ? 'bg-white text-[#111927] shadow-xs'
-          : 'text-[#5A6B62] hover:text-[#111927]'
+          ? 'bg-white dark:bg-[#18201C] text-[#2A3136] dark:text-[#E6ECE8] shadow-xs'
+          : 'text-[#647078] dark:text-[#94A39B] hover:text-[#2A3136] dark:hover:text-[#E6ECE8]'
       }`}
     >
       <MapPin className="h-3 w-3" />
@@ -246,10 +248,10 @@ const ViewAxisSwitch: React.FC<{
     <button
       type="button"
       onClick={() => onChange('culture')}
-      className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 rounded-md px-2.5 py-1 text-[12px] font-semibold transition-colors ${
+      className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 rounded-md px-2.5 py-1 text-[12px] font-semibold transition-colors duration-100 ${
         value === 'culture'
-          ? 'bg-white text-[#111927] shadow-xs'
-          : 'text-[#5A6B62] hover:text-[#111927]'
+          ? 'bg-white dark:bg-[#18201C] text-[#2A3136] dark:text-[#E6ECE8] shadow-xs'
+          : 'text-[#647078] dark:text-[#94A39B] hover:text-[#2A3136] dark:hover:text-[#E6ECE8]'
       }`}
     >
       <Layers className="h-3 w-3" />
@@ -261,14 +263,14 @@ const ViewAxisSwitch: React.FC<{
 const ComparisonMiniBox: React.FC<{ box: ComparisonBox }> = ({ box }) => {
   const bgCls =
     box.tone === 'good'
-      ? 'bg-[#EEF9F3] text-[#0B6B49]'
+      ? 'bg-[#EBF4EC] text-[#1A3D1D] dark:bg-[#5CA661]/15 dark:text-[#A3D9A6]'
       : box.tone === 'bad'
-      ? 'bg-[#FFF1F3] text-[#D11943]'
-      : 'bg-[#F5F7F6] text-[#37483F]';
+      ? 'bg-[#FFF1F3] text-[#BE123C] dark:bg-[#E11D48]/15 dark:text-[#FDA4AF]'
+      : 'bg-[#F7F9FA] text-[#2A3136] dark:bg-[#131916] dark:text-[#E6ECE8]';
 
   return (
     <div className={`flex flex-col items-center justify-center px-2 py-2 text-center min-w-0 ${bgCls}`}>
-      <span className="text-[11px] font-medium text-[#64756C] leading-tight truncate max-w-full">
+      <span className="text-[11px] font-medium text-[#647078] dark:text-[#94A39B] leading-tight truncate max-w-full">
         {box.label}
       </span>
       <span className="mt-0.5 inline-flex items-center justify-center gap-0.5 font-mono text-[12px] sm:text-[12.5px] font-bold tabular-nums leading-tight max-w-full">
@@ -286,26 +288,28 @@ const MetricCellContent: React.FC<{
 }> = ({ cell, mobileColumnLabel }) => {
   const valueToneCls =
     cell.tone === 'good'
-      ? 'text-[#0B7443]'
+      ? 'text-[#3E7B42] dark:text-[#5CA661]'
       : cell.tone === 'bad'
-      ? 'text-[#E11D48]'
-      : 'text-[#111927]';
+      ? 'text-[#D81B4C] dark:text-[#FB7185]'
+      : 'text-[#2A3136] dark:text-[#E6ECE8]';
 
   const dotToneCls =
     cell.tone === 'good'
-      ? 'bg-[#0D8A4E]'
+      ? 'bg-[#3E7B42] dark:bg-[#5CA661]'
       : cell.tone === 'bad'
       ? 'bg-[#E11D48]'
-      : 'bg-[#1D4ED8]';
+      : 'bg-[#647078] dark:bg-[#94A39B]';
 
   return (
     <div
       className={`flex flex-col items-center justify-between px-3.5 py-4 sm:px-4 sm:py-5 ${
-        cell.highlight ? 'bg-[#F3FBF7] ring-1 ring-inset ring-[#B6E2CC]' : ''
+        cell.highlight
+          ? 'bg-[#EBF4EC]/60 dark:bg-[#5CA661]/10 ring-1 ring-inset ring-[#C6E0C8] dark:ring-[#5CA661]/30'
+          : ''
       }`}
     >
       {mobileColumnLabel && (
-        <span className="mb-2 text-[11px] font-bold uppercase tracking-wide text-[#5F7067] lg:hidden">
+        <span className="mb-2 text-[11px] font-semibold text-[#647078] dark:text-[#94A39B] lg:hidden">
           {mobileColumnLabel}
         </span>
       )}
@@ -319,33 +323,35 @@ const MetricCellContent: React.FC<{
             size="md"
           />
           <div className="text-left min-w-0">
-            <div
-              className={`font-display text-[22px] sm:text-[26px] font-extrabold tracking-tight leading-none tabular-nums ${valueToneCls}`}
-            >
-              {cell.value}
+            <div className="flex items-baseline gap-1.5">
+              <span
+                className={`font-display text-[22px] sm:text-[26px] font-bold tracking-tight leading-none tabular-nums ${valueToneCls}`}
+              >
+                {cell.value}
+              </span>
             </div>
-            <div className="mt-1 text-[11.5px] font-semibold uppercase tracking-wide text-[#73847B]">
+            <div className="mt-1 text-[11.5px] font-medium text-[#647078] dark:text-[#94A39B]">
               {cell.unit}
             </div>
           </div>
         </div>
       ) : (
         <div className="text-center">
-          <div className="inline-flex items-center justify-center gap-2">
-            <span aria-hidden="true" className={`h-2 w-2 rounded-full shrink-0 ${dotToneCls}`} />
+          <div className="inline-flex items-baseline justify-center gap-2">
+            <span aria-hidden="true" className={`h-2 w-2 rounded-full shrink-0 self-center ${dotToneCls}`} />
             <span
-              className={`font-display text-[22px] sm:text-[26px] font-extrabold tracking-tight leading-none tabular-nums ${valueToneCls}`}
+              className={`font-display text-[22px] sm:text-[26px] font-bold tracking-tight leading-none tabular-nums ${valueToneCls}`}
             >
               {cell.value}
             </span>
           </div>
-          <div className="mt-1 text-[11.5px] font-semibold uppercase tracking-wide text-[#73847B]">
+          <div className="mt-1 text-[11.5px] font-medium text-[#647078] dark:text-[#94A39B]">
             {cell.unit}
           </div>
         </div>
       )}
 
-      <div className="mt-3.5 grid w-full max-w-[310px] grid-cols-2 divide-x divide-[#E3EAE6] overflow-hidden rounded-xl border border-[#E3EAE6]">
+      <div className="mt-3.5 grid w-full max-w-[310px] grid-cols-2 divide-x divide-[#DCE3E8] dark:divide-[#24302A] overflow-hidden rounded-xl border border-[#DCE3E8] dark:border-[#24302A]">
         <ComparisonMiniBox box={cell.left} />
         <ComparisonMiniBox box={cell.right} />
       </div>
@@ -386,10 +392,17 @@ const ResponsiveMatrixModule: React.FC<ResponsiveMatrixProps> = ({
   onOpenTable,
   onOpenSite,
 }) => {
-  return (
-    <section className="overflow-hidden rounded-2xl border border-[#DFE6E2] bg-white">
+  const [hoveredRowId, setHoveredRowId] = useState<string | null>(null);
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const sectionContent = (
+    <section
+      className={`overflow-hidden rounded-2xl border border-[#DCE3E8] dark:border-[#24302A] bg-white dark:bg-[#18201C] card-layered transition-all duration-150 ${
+        isExpanded ? 'max-h-[92vh] flex flex-col w-full max-w-[1440px]' : ''
+      }`}
+    >
       {/* Module Header */}
-      <div className="flex flex-col gap-3 border-b border-[#EDF1EE] px-4 py-3.5 sm:px-5">
+      <div className="flex flex-col gap-3 border-b border-[#EDF1F3] dark:border-[#24302A] px-4 py-3.5 sm:px-5 shrink-0">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
             <div className="flex items-center gap-2.5">
@@ -397,27 +410,44 @@ const ResponsiveMatrixModule: React.FC<ResponsiveMatrixProps> = ({
                 aria-hidden="true"
                 className={`h-2.5 w-2.5 shrink-0 rounded-full ${
                   tone === 'good'
-                    ? 'bg-[#0D8A4E]'
+                    ? 'bg-[#3E7B42] dark:bg-[#5CA661]'
                     : tone === 'bad'
                     ? 'bg-[#E11D48]'
-                    : 'bg-[#1D4ED8]'
+                    : 'bg-[#647078] dark:bg-[#94A39B]'
                 }`}
               />
-              <h2 className="font-display text-[15.5px] sm:text-[16.5px] font-bold tracking-tight text-[#111927]">
+              <h2 className="font-display text-[16px] sm:text-[17px] font-semibold leading-[1.2] tracking-tight text-[#2A3136] dark:text-[#E6ECE8]">
                 {title}
               </h2>
             </div>
-            <p className="mt-0.5 text-[12.5px] text-[#64756C]">{subtitle}</p>
+            <p className="mt-1 text-[13px] leading-[1.5] text-[#647078] dark:text-[#94A39B]">
+              {subtitle}
+            </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onOpenTable(actionTable)}
-            className="inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-[12.5px] font-semibold text-[#1D4ED8] hover:bg-[#EFF6FF] whitespace-nowrap shrink-0"
-          >
-            <span>{actionLabel}</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setIsExpanded((v) => !v)}
+              title={isExpanded ? 'Réduire le module' : 'Agrandir le module'}
+              aria-label={isExpanded ? 'Réduire le module' : 'Agrandir le module'}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#DCE3E8] dark:border-[#24302A] text-[#647078] dark:text-[#94A39B] hover:bg-[#EDF1F3] dark:hover:bg-[#1F2A24] hover:text-[#2A3136] dark:hover:text-[#E6ECE8] transition-colors duration-100"
+            >
+              {isExpanded ? (
+                <Minimize2 className="h-3.5 w-3.5" />
+              ) : (
+                <Maximize2 className="h-3.5 w-3.5" />
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenTable(actionTable)}
+              className="inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-[12.5px] font-semibold text-[#3E7B42] dark:text-[#5CA661] hover:bg-[#EBF4EC] dark:hover:bg-[#5CA661]/15 whitespace-nowrap transition-colors duration-100"
+            >
+              <span>{actionLabel}</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
         </div>
 
         {/* Dedicated Domain Filters Bar */}
@@ -427,7 +457,7 @@ const ResponsiveMatrixModule: React.FC<ResponsiveMatrixProps> = ({
             <button
               type="button"
               onClick={onResetFilters}
-              className="inline-flex h-8.5 items-center gap-1 rounded-lg px-2.5 text-[12.5px] font-semibold text-[#0D5C46] hover:bg-[#ECF8F3]"
+              className="inline-flex h-8.5 items-center gap-1 rounded-lg px-2.5 text-[12.5px] font-semibold text-[#3E7B42] dark:text-[#5CA661] hover:bg-[#EBF4EC] dark:hover:bg-[#5CA661]/15 transition-colors duration-100"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Réinitialiser</span>
@@ -436,167 +466,198 @@ const ResponsiveMatrixModule: React.FC<ResponsiveMatrixProps> = ({
         </div>
       </div>
 
-      {/* Optional Embedded Summary Strip (e.g. Cold Impact Comparison inside Pertes) */}
+      {/* Optional Embedded Summary Strip */}
       {topBanner}
 
-      {rows.length === 0 ? (
-        <div className="flex flex-col items-center justify-center px-6 py-10 text-center">
-          <p className="text-[14px] font-semibold text-[#22302A]">
-            Aucune donnée ne correspond aux filtres de ce module.
-          </p>
-          <p className="mt-1 text-[12.5px] text-[#64756C]">
-            Ajustez un critère ou réinitialisez uniquement ce module.
-          </p>
-          {hasActiveFilters && (
-            <button
-              type="button"
-              onClick={onResetFilters}
-              className="mt-3 inline-flex h-8.5 items-center gap-1.5 rounded-lg border border-[#CBD5D0] bg-white px-3 text-[12.5px] font-semibold text-[#111927] hover:bg-[#F5F7F6]"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span>Réinitialiser ce module</span>
-            </button>
-          )}
-        </div>
-      ) : (
-        <>
-          {/* DESKTOP MATRIX (>= lg) */}
-          <div className="hidden lg:block">
-            <div className="grid grid-cols-[175px_repeat(3,minmax(0,1fr))] xl:grid-cols-[195px_repeat(3,minmax(0,1fr))] bg-[#162032] text-white">
-              <div className="flex items-center px-5 py-3 text-[11px] font-bold uppercase tracking-wider text-[#9FB0C4]">
-                {rowHeaderLabel}
-              </div>
-              {columns.map((col) => (
-                <div
-                  key={col}
-                  className="flex items-center justify-center border-l border-[#253248] px-4 py-3 text-center text-[13px] font-semibold"
-                >
-                  {col}
+      <div className={isExpanded ? 'flex-1 overflow-y-auto crm-scroll' : ''}>
+        {rows.length === 0 ? (
+          <div className="flex flex-col items-center justify-center px-6 py-10 text-center">
+            <p className="text-[14px] font-semibold text-[#2A3136] dark:text-[#E6ECE8]">
+              Aucune donnée ne correspond aux filtres de ce module.
+            </p>
+            <p className="mt-1 text-[13px] text-[#647078] dark:text-[#94A39B]">
+              Ajustez un critère ou réinitialisez uniquement ce module.
+            </p>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={onResetFilters}
+                className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#3E7B42] hover:bg-[#326636] dark:bg-[#5CA661] dark:hover:bg-[#4E9653] px-4 text-[13px] font-semibold text-white transition-colors duration-100"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                <span>Réinitialiser ce module</span>
+              </button>
+            )}
+          </div>
+        ) : (
+          <>
+            {/* DESKTOP MATRIX (>= xl) with Single Focal Point Hover Dimming */}
+            <div className="hidden xl:block">
+              <div className="grid grid-cols-[175px_repeat(3,minmax(0,1fr))] xl:grid-cols-[195px_repeat(3,minmax(0,1fr))] bg-[#2A3136] dark:bg-[#131916] text-white border-b border-[#24302A]">
+                <div className="flex items-center px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#B6C2C9] dark:text-[#94A39B]">
+                  {rowHeaderLabel}
                 </div>
-              ))}
+                {columns.map((col) => (
+                  <div
+                    key={col}
+                    className="flex items-center justify-center border-l border-white/10 px-4 py-3 text-center text-[13px] font-semibold"
+                  >
+                    {col}
+                  </div>
+                ))}
+              </div>
+
+              <div
+                className="divide-y divide-[#EDF1F3] dark:divide-[#24302A]"
+                onMouseLeave={() => setHoveredRowId(null)}
+              >
+                {rows.map((row) => {
+                  const isDimmed = hoveredRowId !== null && hoveredRowId !== row.id;
+                  const borderAccent =
+                    row.tone === 'good'
+                      ? 'border-l-[#3E7B42] dark:border-l-[#5CA661]'
+                      : row.tone === 'bad'
+                      ? 'border-l-[#E11D48]'
+                      : 'border-l-[#8C9196]';
+                  const labelTone =
+                    row.tone === 'good'
+                      ? 'text-[#1A3D1D] dark:text-[#A3D9A6]'
+                      : row.tone === 'bad'
+                      ? 'text-[#BE123C] dark:text-[#FDA4AF]'
+                      : 'text-[#2A3136] dark:text-[#E6ECE8]';
+
+                  return (
+                    <div
+                      key={row.id}
+                      onMouseEnter={() => setHoveredRowId(row.id)}
+                      className={`grid grid-cols-[175px_repeat(3,minmax(0,1fr))] xl:grid-cols-[195px_repeat(3,minmax(0,1fr))] border-l-[4px] transition-opacity duration-100 ${borderAccent} ${
+                        isDimmed ? 'opacity-25' : 'opacity-100'
+                      }`}
+                    >
+                      <div className="flex flex-col items-start justify-center border-r border-[#EDF1F3] dark:border-[#24302A] px-4 py-4">
+                        {row.siteId ? (
+                          <button
+                            type="button"
+                            onClick={() => onOpenSite(row.siteId!)}
+                            className={`text-left text-[14px] font-semibold hover:underline ${labelTone}`}
+                          >
+                            {row.label}
+                          </button>
+                        ) : (
+                          <span className={`text-[14px] font-semibold ${labelTone}`}>
+                            {row.label}
+                          </span>
+                        )}
+                        {row.sublabel && (
+                          <span className="mt-0.5 text-[11.5px] font-medium text-[#647078] dark:text-[#94A39B]">
+                            {row.sublabel}
+                          </span>
+                        )}
+                      </div>
+
+                      {row.cells.map((cell, idx) => (
+                        <div
+                          key={idx}
+                          className={
+                            idx > 0 ? 'border-l border-[#EDF1F3] dark:border-[#24302A]' : ''
+                          }
+                        >
+                          <MetricCellContent cell={cell} />
+                        </div>
+                      ))}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="divide-y divide-[#EDF1EE]">
+            {/* MOBILE & TABLET STACKED CARDS (< xl) */}
+            <div className="divide-y divide-[#DCE3E8] dark:divide-[#24302A] xl:hidden">
               {rows.map((row) => {
                 const borderAccent =
                   row.tone === 'good'
-                    ? 'border-l-[#0D8A4E]'
+                    ? 'border-l-[#3E7B42] dark:border-l-[#5CA661]'
                     : row.tone === 'bad'
                     ? 'border-l-[#E11D48]'
-                    : 'border-l-[#1D4ED8]';
+                    : 'border-l-[#8C9196]';
                 const labelTone =
                   row.tone === 'good'
-                    ? 'text-[#0B7443]'
+                    ? 'text-[#1A3D1D] dark:text-[#A3D9A6]'
                     : row.tone === 'bad'
-                    ? 'text-[#D81B4C]'
-                    : 'text-[#111927]';
+                    ? 'text-[#BE123C] dark:text-[#FDA4AF]'
+                    : 'text-[#2A3136] dark:text-[#E6ECE8]';
 
                 return (
-                  <div
-                    key={row.id}
-                    className={`grid grid-cols-[175px_repeat(3,minmax(0,1fr))] xl:grid-cols-[195px_repeat(3,minmax(0,1fr))] border-l-[4px] ${borderAccent}`}
-                  >
-                    <div className="flex flex-col items-start justify-center border-r border-[#EDF1EE] px-4 py-4">
-                      {row.siteId ? (
+                  <div key={row.id} className={`border-l-[4px] ${borderAccent}`}>
+                    <div className="flex items-center justify-between gap-2 bg-[#F7F9FA] dark:bg-[#131916] px-4 py-2.5 border-b border-[#EDF1F3] dark:border-[#24302A]">
+                      <div>
+                        {row.siteId ? (
+                          <button
+                            type="button"
+                            onClick={() => onOpenSite(row.siteId!)}
+                            className={`text-left text-[14px] font-semibold hover:underline ${labelTone}`}
+                          >
+                            {row.label}
+                          </button>
+                        ) : (
+                          <span className={`text-[14px] font-semibold ${labelTone}`}>
+                            {row.label}
+                          </span>
+                        )}
+                        {row.sublabel && (
+                          <p className="text-[11.5px] text-[#647078] dark:text-[#94A39B]">
+                            {row.sublabel}
+                          </p>
+                        )}
+                      </div>
+                      {row.siteId && (
                         <button
                           type="button"
                           onClick={() => onOpenSite(row.siteId!)}
-                          className={`text-left text-[14px] font-bold hover:underline ${labelTone}`}
+                          className="inline-flex items-center gap-0.5 text-[12px] font-semibold text-[#3E7B42] dark:text-[#5CA661]"
                         >
-                          {row.label}
+                          <span>Fiche</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
                         </button>
-                      ) : (
-                        <span className={`text-[14px] font-bold ${labelTone}`}>
-                          {row.label}
-                        </span>
-                      )}
-                      {row.sublabel && (
-                        <span className="mt-0.5 text-[11.5px] font-medium text-[#64756C]">
-                          {row.sublabel}
-                        </span>
                       )}
                     </div>
 
-                    {row.cells.map((cell, idx) => (
-                      <div
-                        key={idx}
-                        className={idx > 0 ? 'border-l border-[#EDF1EE]' : ''}
-                      >
-                        <MetricCellContent cell={cell} />
-                      </div>
-                    ))}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#EDF1F3] dark:divide-[#24302A]">
+                      {row.cells.map((cell, idx) => (
+                        <MetricCellContent
+                          key={idx}
+                          cell={cell}
+                          mobileColumnLabel={columns[idx]}
+                        />
+                      ))}
+                    </div>
                   </div>
                 );
               })}
             </div>
-          </div>
-
-          {/* MOBILE & TABLET STACKED CARDS (< lg) */}
-          <div className="divide-y divide-[#E3EAE6] lg:hidden">
-            {rows.map((row) => {
-              const borderAccent =
-                row.tone === 'good'
-                  ? 'border-l-[#0D8A4E]'
-                  : row.tone === 'bad'
-                  ? 'border-l-[#E11D48]'
-                  : 'border-l-[#1D4ED8]';
-              const labelTone =
-                row.tone === 'good'
-                  ? 'text-[#0B7443]'
-                  : row.tone === 'bad'
-                  ? 'text-[#D81B4C]'
-                  : 'text-[#111927]';
-
-              return (
-                <div key={row.id} className={`border-l-[4px] ${borderAccent}`}>
-                  <div className="flex items-center justify-between gap-2 bg-[#F8FAF9] px-4 py-2.5 border-b border-[#EDF1EE]">
-                    <div>
-                      {row.siteId ? (
-                        <button
-                          type="button"
-                          onClick={() => onOpenSite(row.siteId!)}
-                          className={`text-left text-[14px] font-bold hover:underline ${labelTone}`}
-                        >
-                          {row.label}
-                        </button>
-                      ) : (
-                        <span className={`text-[14px] font-bold ${labelTone}`}>
-                          {row.label}
-                        </span>
-                      )}
-                      {row.sublabel && (
-                        <p className="text-[11.5px] text-[#64756C]">{row.sublabel}</p>
-                      )}
-                    </div>
-                    {row.siteId && (
-                      <button
-                        type="button"
-                        onClick={() => onOpenSite(row.siteId!)}
-                        className="inline-flex items-center gap-0.5 text-[12px] font-semibold text-[#1D4ED8]"
-                      >
-                        <span>Fiche</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </button>
-                    )}
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#EDF1EE]">
-                    {row.cells.map((cell, idx) => (
-                      <MetricCellContent
-                        key={idx}
-                        cell={cell}
-                        mobileColumnLabel={columns[idx]}
-                      />
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </>
-      )}
+          </>
+        )}
+      </div>
     </section>
   );
+
+  if (isExpanded) {
+    return (
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F1412]/70 backdrop-blur-xs p-3 sm:p-6"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) setIsExpanded(false);
+        }}
+      >
+        {sectionContent}
+      </div>
+    );
+  }
+
+  return sectionContent;
 };
 
 export const AnalyticsKpiView: React.FC<AnalyticsKpiViewProps> = ({
@@ -1362,39 +1423,36 @@ export const AnalyticsKpiView: React.FC<AnalyticsKpiViewProps> = ({
     orgFocus !== 'Tous';
 
   return (
-    <div className="flex-1 bg-[#F4F6F5] lg:overflow-y-auto crm-scroll">
+    <div className="flex-1 bg-[#F7F9FA] dark:bg-[#0F1412] md:overflow-y-auto crm-scroll">
       <div className="mx-auto max-w-[1440px] space-y-5 px-3.5 py-4 sm:px-6 sm:py-6">
-        {/* Executive Dark Header Banner */}
-        <header className="rounded-2xl bg-[#111927] px-4 py-4 sm:px-6 sm:py-5 text-white shadow-xs">
+        {/* Clean 60-30-10 Header Card (Squint Test compliant) */}
+        <header className="rounded-2xl border border-[#DCE3E8] dark:border-[#24302A] bg-white dark:bg-[#18201C] px-4 py-4 sm:px-6 sm:py-5 card-layered">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h1 className="font-display text-[19px] sm:text-[22px] font-bold tracking-tight">
-                Analyse & KPIs
+              <h1 className="font-display text-[20px] sm:text-[23px] font-semibold leading-[1.2] tracking-tight text-[#2A3136] dark:text-[#E6ECE8]">
+                Analyse et indicateurs
               </h1>
-              <p className="mt-0.5 text-[12.5px] sm:text-[13px] text-[#9FB0C4]">
-                Quatre modules indépendants · chaque bloc dispose uniquement de ses propres filtres métier
+              <p className="mt-1 text-[13px] leading-[1.5] text-[#647078] dark:text-[#94A39B]">
+                Quatre modules indépendants avec filtres métier dédiés. Survolez une ligne pour l’isoler.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] sm:text-[12.5px] font-medium text-[#D2DCE8]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] sm:text-[12.5px] font-medium text-[#647078] dark:text-[#94A39B]">
               <span className="inline-flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#10B981]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#3E7B42] dark:bg-[#5CA661]" />
                 Conforme à l’objectif
               </span>
               <span className="inline-flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#F43F5E]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#E11D48]" />
                 Écart à surveiller
               </span>
             </div>
           </div>
         </header>
 
-        {/* Responsive Module Navigation Tabs (no global filters!) */}
-        <nav
-          aria-label="Modules d’analyse"
-          className="-mx-3.5 px-3.5 sm:mx-0 sm:px-0 overflow-x-auto"
-        >
-          <div className="inline-flex sm:flex sm:flex-wrap items-center gap-1.5 pb-1">
+        {/* Responsive Module Navigation Tabs (wraps cleanly — zero horizontal scroll) */}
+        <nav aria-label="Modules d’analyse">
+          <div className="flex flex-wrap items-center gap-1.5 pb-1">
             {tabs.map((tab) => {
               const active = activeTab === tab.id;
               return (
@@ -1402,10 +1460,10 @@ export const AnalyticsKpiView: React.FC<AnalyticsKpiViewProps> = ({
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`h-9 shrink-0 rounded-xl px-3.5 text-[13px] font-semibold transition-colors ${
+                  className={`h-9 shrink-0 rounded-xl px-4 text-[13px] font-semibold transition-colors duration-100 ${
                     active
-                      ? 'bg-[#111927] text-white'
-                      : 'border border-[#DFE6E2] bg-white text-[#41534A] hover:bg-[#EDF2EF]'
+                      ? 'bg-[#3E7B42] dark:bg-[#5CA661] text-white shadow-xs'
+                      : 'border border-[#DCE3E8] dark:border-[#24302A] bg-white dark:bg-[#18201C] text-[#2A3136] dark:text-[#E6ECE8] hover:bg-[#EDF1F3] dark:hover:bg-[#1F2A24]'
                   }`}
                 >
                   {tab.label}

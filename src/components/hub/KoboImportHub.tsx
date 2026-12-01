@@ -649,8 +649,8 @@ export const KoboImportHub: React.FC<KoboImportHubProps> = ({
           </div>
         </div>
 
-        {/* CENTERED WHITE 4-TAB BAR (SYNTHÈSE | FORMULAIRE | DONNÉES | PARAMÈTRES) */}
-        <div className="flex items-center justify-start sm:justify-center gap-4 sm:gap-8 overflow-x-auto border-b border-[#E2E8ED] bg-white px-4 shrink-0">
+        {/* CENTERED WHITE 4-TAB BAR (wraps cleanly on mobile/tablet — zero horizontal scroll) */}
+        <div className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-8 gap-y-1 border-b border-[#DCE3E8] dark:border-[#24302A] bg-white dark:bg-[#18201C] px-3 sm:px-4 shrink-0">
           {tabs.map((tab) => {
             const active = viewMode === tab.id;
             return (
@@ -1045,10 +1045,46 @@ export const KoboImportHub: React.FC<KoboImportHubProps> = ({
               </button>
             </div>
 
-            <div className="flex-1 min-h-0 overflow-auto crm-scroll">
+            <div className="flex-1 min-h-0 overflow-y-auto xl:overflow-auto crm-scroll">
               {/* Sub-tab: survey */}
               {schemaTab === 'survey' && (
-                <table className="w-full border-collapse text-left text-[12px]">
+                <>
+                  {/* Mobile & Tablet Card Stack (< xl) — zero horizontal scroll */}
+                  <div className="xl:hidden p-3.5 sm:p-4 grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                    {activeForm.rawSurveyRows.map((row, idx) => (
+                      <div
+                        key={idx}
+                        className="rounded-xl border border-[#DCE3E8] dark:border-[#24302A] bg-white dark:bg-[#18201C] p-3 text-[12px] space-y-1.5"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono font-semibold text-[#3E7B42] dark:text-[#5CA661] truncate">
+                            {row.type}
+                          </span>
+                          {row.required && (
+                            <span className="rounded bg-[#EBF4EC] dark:bg-[#5CA661]/15 px-1.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#1A3D1D] dark:text-[#A3D9A6]">
+                              requis
+                            </span>
+                          )}
+                        </div>
+                        <p className="font-semibold text-[#2A3136] dark:text-[#E6ECE8] break-words">
+                          {stripXlsMarkdown(row.label) || '—'}
+                        </p>
+                        <p className="font-mono text-[11px] text-[#647078] dark:text-[#94A39B] truncate">
+                          {row.name || '—'}
+                        </p>
+                        {(row.relevant || row.constraint || row.calculation) && (
+                          <div className="pt-1 border-t border-[#EDF1F3] dark:border-[#24302A] space-y-0.5 font-mono text-[11px] text-[#647078] dark:text-[#94A39B] break-all">
+                            {row.relevant && <p>relevant: {row.relevant}</p>}
+                            {row.constraint && <p>constraint: {row.constraint}</p>}
+                            {row.calculation && <p>calc: {row.calculation}</p>}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Desktop Full Schema Table (>= xl) */}
+                  <table className="hidden xl:table w-full border-collapse text-left text-[12px]">
                   <thead className="sticky top-0 bg-[#FAFBFB] shadow-[inset_0_-1px_0_#E4E9E6]">
                     <tr className="font-mono text-[11px] font-semibold text-[#5F7067]">
                       <th className="px-3 py-2.5">type</th>
@@ -1099,7 +1135,8 @@ export const KoboImportHub: React.FC<KoboImportHubProps> = ({
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                  </table>
+                </>
               )}
 
               {/* Sub-tab: choices */}

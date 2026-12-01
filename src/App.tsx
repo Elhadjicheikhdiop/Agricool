@@ -300,6 +300,23 @@ export default function App() {
 
   const [toast, setToast] = useState<string | null>(null);
 
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try {
+      return localStorage.getItem('agristock_theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      localStorage.setItem('agristock_theme', theme);
+    } catch {
+      // Ignore storage quota issues
+    }
+  }, [theme]);
+
   const linkedKoboForms = useMemo(
     () => enrichKoboFormsWithLinks(koboForms, db),
     [koboForms, db]
@@ -1370,7 +1387,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex min-h-dvh lg:h-dvh flex-col lg:flex-row overflow-x-hidden lg:overflow-hidden bg-[#F7F8FA] text-[#101828]">
+      <div className="flex min-h-dvh md:h-dvh flex-col md:flex-row overflow-x-hidden md:overflow-hidden bg-[#F7F9FA] dark:bg-[#0F1412] text-[#2A3136] dark:text-[#E6ECE8] transition-colors duration-150">
         {/* Full-Height Left Sidebar (Desktop) + Mobile Drawer & Bottom Nav */}
         <NavRailFlyout
           activeView={activeView}
@@ -1394,6 +1411,7 @@ export default function App() {
           onSelectTable={handleSelectTable}
           onTogglePin={handleTogglePin}
           onOpenAlertsDrawer={() => setAlertsDrawerOpen(true)}
+          onOpenCompletenessDrawer={() => setCompletenessDrawerOpen(true)}
           onSignOut={handleSignOut}
           onQuickCreate={(t) =>
             setCreateModal({
@@ -1405,13 +1423,17 @@ export default function App() {
         />
 
         {/* Right Workspace Column: Contextual Top Bar + Active Viewport */}
-        <div className="flex flex-1 min-w-0 min-h-0 flex-col lg:overflow-hidden">
+        <div className="flex flex-1 min-w-0 min-h-0 flex-col md:overflow-hidden">
           <TopUtilityBar
             db={scopedDb}
             isDemoData={isDemoData}
             openAlertsCount={openAlertsCount}
             currentPageTitle={currentPageTitle}
             session={session}
+            theme={theme}
+            onToggleTheme={() =>
+              setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))
+            }
             onSignOut={handleSignOut}
             onSelectRecord={handleOpenDetail}
             onSelectTable={handleSelectTable}
@@ -1449,7 +1471,7 @@ export default function App() {
             onGoHome={handleGoHome}
           />
 
-          <main className="flex flex-1 min-w-0 min-h-0 flex-col bg-[#F7F8FA] p-0 pb-[64px] sm:p-2 sm:pb-[72px] lg:p-3 lg:pb-3 lg:overflow-hidden">
+          <main className="flex flex-1 min-w-0 min-h-0 flex-col bg-[#F7F9FA] dark:bg-[#0F1412] p-0 pb-[68px] sm:p-2 sm:pb-[74px] md:p-3 md:pb-3 md:overflow-hidden">
             {detailTarget ? (
               <RecordDetailView
                 table={detailTarget.table}
@@ -1761,7 +1783,7 @@ export default function App() {
               exit={{ opacity: 0, y: 14 }}
               transition={{ duration: 0.16 }}
               role="status"
-              className="fixed bottom-16 lg:bottom-4 right-3 sm:right-4 z-50 max-w-[calc(100vw-24px)] sm:max-w-md rounded-xl border border-[#344054] bg-[#101828] px-4 py-2.5 text-[12.5px] font-medium text-white shadow-xl"
+              className="fixed bottom-16 md:bottom-4 right-3 sm:right-4 z-50 max-w-[calc(100vw-24px)] sm:max-w-md rounded-xl border border-[#3E7B42]/40 bg-[#2A3136] dark:bg-[#18201C] dark:border-[#5CA661]/40 px-4 py-2.5 text-[12.5px] font-medium text-white shadow-xl"
             >
               {toast}
             </motion.div>
