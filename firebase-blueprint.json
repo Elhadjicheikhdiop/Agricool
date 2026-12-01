@@ -1,0 +1,413 @@
+{
+  "entities": {
+    "AgriStockDocument": {
+      "title": "AgriStockDocument",
+      "description": "Enregistrement métier AgriStock ou enquête terrain stocké dans une collection Firestore dédiée avec isolation par propriétaire.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identifiant unique assaini du document",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID Firebase Auth du propriétaire du document",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "collectionKey": {
+          "type": "string",
+          "description": "Clé logique de la collection métier AgriStock",
+          "enum": [
+            "sites",
+            "productions",
+            "organisations",
+            "pertes",
+            "prix",
+            "formations",
+            "alertes",
+            "journal",
+            "dictionnaire",
+            "kobo_forms",
+            "kobo_submissions",
+            "kobo_answers"
+          ]
+        },
+        "code": {
+          "type": "string",
+          "description": "Code métier court (ex: SITE-01, PRD-001)",
+          "maxLength": 120
+        },
+        "siteId": {
+          "type": "string",
+          "description": "Clé étrangère facultative vers le site AgriStock de rattachement",
+          "maxLength": 128
+        },
+        "label": {
+          "type": "string",
+          "description": "Libellé principal de l'enregistrement",
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "description": "Statut de cycle de vie ou de validation",
+          "maxLength": 60
+        },
+        "data": {
+          "type": "object",
+          "description": "Charge utile structurée native Firestore de l'enregistrement"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de création (immuable)"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de dernière mise à jour"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "collectionKey",
+        "code",
+        "siteId",
+        "label",
+        "status",
+        "data",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkspaceConfig": {
+      "title": "WorkspaceConfig",
+      "description": "Configuration d'un espace de routage Firestore (environnement, routage des collections et paramètres AgriStock).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identifiant de l'espace de travail Firestore",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID Firebase Auth du propriétaire",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Nom lisible de l'espace de routage",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "environment": {
+          "type": "string",
+          "description": "Environnement cible",
+          "enum": ["production", "staging", "archive"]
+        },
+        "routingMode": {
+          "type": "string",
+          "description": "Mode de routage par défaut des collections",
+          "enum": ["canonical", "namespaced"]
+        },
+        "autoSync": {
+          "type": "boolean",
+          "description": "Active la synchronisation automatique vers Firestore"
+        },
+        "routes": {
+          "type": "object",
+          "description": "Table de routage par collection logique"
+        },
+        "dataSettings": {
+          "type": "object",
+          "description": "Paramètres métier (listes déroulantes et seuils)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de création"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de mise à jour"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "environment",
+        "routingMode",
+        "autoSync",
+        "routes",
+        "dataSettings",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkspaceRoutedRecord": {
+      "title": "WorkspaceRoutedRecord",
+      "description": "Document routé dans une sous-collection isolée d'un espace de travail Firestore.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workspaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "collectionKey": {
+          "type": "string",
+          "enum": [
+            "sites",
+            "productions",
+            "organisations",
+            "pertes",
+            "prix",
+            "formations",
+            "alertes",
+            "journal",
+            "dictionnaire",
+            "kobo_forms",
+            "kobo_submissions",
+            "kobo_answers"
+          ]
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "siteId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "data": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "workspaceId",
+        "ownerId",
+        "collectionKey",
+        "code",
+        "siteId",
+        "label",
+        "status",
+        "data",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Registre d'administrateurs autorisés (lecture seule pour le titulaire).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["uid", "role"]
+    },
+    "SharedWorkspaceState": {
+      "title": "SharedWorkspaceState",
+      "description": "État synchronisé multi-appareils (PC, Mobile, Netlify) de l'espace AgriStock.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "enum": ["agristock_main_v1"]
+        },
+        "updatedAtMs": {
+          "type": "integer"
+        },
+        "payloadJson": {
+          "type": "string",
+          "maxLength": 950000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "updatedAtMs", "payloadJson", "updatedAt"]
+    },
+    "SharedFormDoc": {
+      "title": "SharedFormDoc",
+      "description": "Formulaire d'enquête terrain synchronisé individuellement entre appareils.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAtMs": {
+          "type": "integer"
+        },
+        "formJson": {
+          "type": "string",
+          "maxLength": 950000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "updatedAtMs", "formJson", "updatedAt"]
+    },
+    "SharedTableDoc": {
+      "title": "SharedTableDoc",
+      "description": "Table relationnelle AgriStock synchronisée individuellement dans Google Cloud Firestore.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "tableKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "rowCount": {
+          "type": "integer"
+        },
+        "updatedAtMs": {
+          "type": "integer"
+        },
+        "rowsJson": {
+          "type": "string",
+          "maxLength": 950000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "tableKey", "rowCount", "updatedAtMs", "rowsJson", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/sites/{siteId}": {
+      "schema": { "$ref": "#/entities/AgriStockDocument" },
+      "description": "Sites pilotes AgriStock et infrastructures de chaîne du froid."
+    },
+    "/productions/{productionId}": {
+      "schema": { "$ref": "#/entities/AgriStockDocument" },
+      "description": "Relevés de productions agricoles liés aux sites."
+    },
+    "/organisations/{organisationId}": {
+      "schema": { "$ref": "#/entities/AgriStockDocument" },
+      "description": "Organisations de producteurs (OP, GIE, coopératives)."
+    },
+    "/pertes/{perteId}": {
+      "schema": { "$ref": "#/entities/AgriStockDocument" },
+      "description": "Suivi des pertes post-récolte et pratiques de conservation."
+    },
+    "/prix/{prixId}": {
+      "schema": { "$ref": "#/entities/AgriStockDocument" },
+      "description": "Prix de commercialisation pleine saison et hors saison."
+    },
+    "/formations/{formationId}": {
+      "schema": { "$ref": "#/entities/AgriStockDocument" },
+      "description": "Besoins et sessions de formation recensés par site."
+    },
+    "/alertes/{alerteId}": {
+      "schema": { "$ref": "#/entities/AgriStockDocument" },
+      "description": "Alertes qualité et contrôles de cohérence."
+    },
+    "/journal/{journalId}": {
+      "schema": { "$ref": "#/entities/AgriStockDocument" },
+      "description": "Journal d'audit des modifications."
+    },
+    "/dictionnaire/{dictionnaireId}": {
+      "schema": { "$ref": "#/entities/AgriStockDocument" },
+      "description": "Dictionnaire de données et règles de saisie."
+    },
+    "/kobo_forms/{formId}": {
+      "schema": { "$ref": "#/entities/AgriStockDocument" },
+      "description": "Définitions de formulaires d'enquêtes terrain importés."
+    },
+    "/kobo_submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/AgriStockDocument" },
+      "description": "Soumissions d'enquêtes terrain enrichies avec clés étrangères AgriStock."
+    },
+    "/kobo_answers/{answerId}": {
+      "schema": { "$ref": "#/entities/AgriStockDocument" },
+      "description": "Réponses atomiques détachées des enquêtes terrain pour l'analyse."
+    },
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/WorkspaceConfig" },
+      "description": "Configuration de routage Firestore et paramètres par espace de travail."
+    },
+    "/workspaces/{workspaceId}/records/{recordId}": {
+      "schema": { "$ref": "#/entities/WorkspaceRoutedRecord" },
+      "description": "Documents AgriStock et enquêtes terrain routés vers un espace de travail isolé."
+    },
+    "/shared_workspaces/{workspaceDocId}": {
+      "schema": { "$ref": "#/entities/SharedWorkspaceState" },
+      "description": "État partagé AgriStock synchronisé en arrière-plan entre PC, Mobile et déploiement Netlify."
+    },
+    "/shared_workspaces/{workspaceDocId}/forms/{formDocId}": {
+      "schema": { "$ref": "#/entities/SharedFormDoc" },
+      "description": "Formulaires d'enquête importés synchronisés individuellement en arrière-plan."
+    },
+    "/shared_workspaces/{workspaceDocId}/tables/{tableDocId}": {
+      "schema": { "$ref": "#/entities/SharedTableDoc" },
+      "description": "Tables relationnelles AgriStock (sites, productions, organisations, pertes, prix, formations, alertes, journal, dictionnaire, lots) sauvegardées individuellement."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Registre des administrateurs Firestore."
+    }
+  }
+}

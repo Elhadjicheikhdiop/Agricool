@@ -1,0 +1,3725 @@
+# CAHIER DES CHARGES FONCTIONNEL ET TECHNIQUE
+# AFRICOOL — Plateforme intégrée de gestion agricole, de collecte, de suivi, d'analyse et d'exploitation
+
+**Version :** 1.0 — Proposition de référence  
+**Destination :** Direction AFRICOOL, chef de projet, coordinateurs, analystes et développeurs  
+**Architecture :** 11 rubriques principales, organisées en onglets et sous-onglets.
+
+---
+
+# 3. SPÉCIFICATION DÉTAILLÉE DES 11 RUBRIQUES
+
+# MODULE 01 — TABLEAU DE BORD GÉNÉRAL
+
+## 1.1. Objectif
+
+Le tableau de bord est la première page affichée après la connexion. Il doit permettre à la direction et au chef de projet de comprendre rapidement l'état du programme, ses résultats, les activités en cours et les difficultés nécessitant une intervention.
+
+Il ne doit pas être un espace de saisie. Il présente les informations provenant des autres modules.
+
+## 1.2. Filtres généraux
+
+En haut de page :
+
+- Période de début.
+- Période de fin.
+- Campagne agricole.
+- Bouton de réinitialisation des filtres.
+
+Le tableau de bord général ne doit pas disposer d'un filtre de site si l'objectif est de conserver une vision consolidée des quatre sites. Les comparaisons par site seront accessibles dans les graphiques et dans la rubrique Sites.
+
+## 1.3. Première section : indicateurs agricoles
+
+Afficher les cartes suivantes :
+
+| Indicateur | Description | Source |
+|---|---|---|
+| Superficie emblavée | Surface totale effectivement cultivée | Parcelles et campagnes |
+| Superficie récoltée | Surface sur laquelle la récolte a été réalisée | Récoltes |
+| Production totale | Quantité totale récoltée | Récoltes |
+| Rendement moyen | Production / superficie récoltée | Moteur d'indicateurs |
+| Volume prévisionnel | Production estimée avant récolte | Prévisions |
+| Nombre de producteurs | Bénéficiaires distincts concernés | Producteurs |
+| Organisations | Organisations accompagnées | Organisations |
+| Volume de pertes | Quantité perdue selon le périmètre sélectionné | Pertes |
+
+Chaque carte doit présenter :
+- La valeur actuelle.
+- L'unité de mesure.
+- La période de référence.
+- L'évolution par rapport à la période précédente, lorsque comparable.
+- La date de dernière actualisation.
+- Un lien vers l'analyse détaillée.
+
+## 1.4. Deuxième section : indicateurs post-récolte
+
+Afficher :
+
+- Quantités réceptionnées.
+- Quantités acceptées.
+- Quantités rejetées.
+- Quantités transformées.
+- Quantités conditionnées.
+- Quantités actuellement stockées.
+- Capacité totale disponible.
+- Capacité occupée.
+- Taux d'occupation.
+- Pertes enregistrées pendant les opérations.
+
+Ces cartes doivent afficher « Non disponible » lorsque la fonction correspondante n'est pas encore opérationnelle ou que les données ne sont pas collectées. Une donnée absente ne doit jamais être remplacée automatiquement par zéro.
+
+## 1.5. Troisième section : commercialisation
+
+Indicateurs à afficher lorsque les opérations sont activées :
+
+- Quantité achetée.
+- Prix moyen d'achat.
+- Quantité vendue.
+- Quantité livrée.
+- Commandes en attente.
+- Nombre d'acheteurs actifs.
+- Chiffre d'affaires.
+- Montant restant à encaisser.
+
+## 1.6. Quatrième section : avancement du programme
+
+Afficher :
+
+- Nombre d'activités prévues.
+- Nombre d'activités terminées.
+- Nombre d'activités en cours.
+- Nombre d'activités en retard.
+- Nombre de livrables attendus.
+- Nombre de livrables remis.
+- Nombre de décisions non exécutées.
+- Nombre de risques ouverts.
+- Nombre d'incidents non résolus.
+
+## 1.7. Cinquième section : bénéficiaires et formation
+
+Afficher :
+
+- Nombre de producteurs enregistrés.
+- Nombre de producteurs actifs.
+- Nombre de femmes.
+- Nombre de jeunes.
+- Nombre d'organisations.
+- Nombre de producteurs formés.
+- Nombre de sessions réalisées.
+- Taux de participation.
+- Nombre de participants évalués.
+
+Les personnes doivent être comptabilisées de manière unique sur la période concernée. Une même personne participant à trois formations ne doit pas être comptée comme trois bénéficiaires distincts.
+
+## 1.8. Sixième section : situation des sites
+
+Présenter les quatre sites sous forme de cartes :
+
+- Podor-Fanaye.
+- Thiès-Ngomène.
+- Louga-Potou.
+- Thieppe.
+
+Chaque carte affiche :
+- Statut du site.
+- Responsable.
+- Avancement des travaux.
+- Infrastructures principales.
+- Nombre d'équipements opérationnels.
+- Incidents ouverts.
+- Données en attente de validation.
+- Dernière visite.
+- Dernière actualisation.
+
+## 1.9. Septième section : graphiques
+
+Prévoir :
+
+1. Évolution de la production par campagne.
+2. Comparaison de la production par culture.
+3. Comparaison des rendements entre les sites.
+4. Évolution des pertes post-récolte.
+5. Évolution des prix agricoles.
+6. Comparaison des objectifs et réalisations.
+7. Nombre de producteurs par site.
+8. Avancement des formations.
+
+Les graphiques doivent utiliser les mêmes indicateurs que la page Analyses.
+
+## 1.10. Huitième section : alertes et activités récentes
+
+Afficher les alertes prioritaires :
+
+- Données manquantes.
+- Collectes non validées.
+- Sites en retard.
+- Infrastructures en difficulté.
+- Équipements en panne.
+- Stocks nécessitant une inspection.
+- Échéances dépassées.
+- Formations à organiser.
+- Décisions en attente.
+- Livrables non remis.
+
+L'utilisateur doit pouvoir cliquer sur une alerte pour accéder à la fiche concernée.
+
+---
+
+# MODULE 02 — PROJET ET PILOTAGE
+
+## 2.1. Objectif
+
+Ce module regroupe toutes les informations générales du programme, sa gouvernance, ses objectifs, ses partenaires, son planning, ses tâches, ses risques, ses décisions et son suivi budgétaire lorsque celui-ci relève du périmètre de l'application.
+
+Il doit permettre au chef de projet de gérer le programme sans maintenir des fichiers de suivi indépendants.
+
+## 2.2. Onglet 1 : Fiche projet
+
+### Informations générales
+
+- Identifiant du projet.
+- Code du projet.
+- Nom du projet.
+- Description.
+- Objectif général.
+- Objectifs spécifiques.
+- Organisation porteuse.
+- Secteur d'intervention.
+- Zones géographiques.
+- Date de démarrage.
+- Date de fin prévisionnelle.
+- Date réelle de clôture.
+- Durée.
+- Statut.
+- Responsable général.
+- Document de référence.
+- Logo ou identité visuelle.
+
+### Statuts
+
+- En préparation.
+- En cours.
+- Suspendu.
+- En clôture.
+- Clôturé.
+- Archivé.
+
+### Actions
+
+- Ajouter un projet.
+- Modifier ses informations.
+- Consulter son historique.
+- Ajouter des documents.
+- Archiver le projet.
+
+L'application doit être techniquement capable d'héberger plusieurs projets à l'avenir, même si AFRICOOL n'utilise initialement qu'un seul espace projet.
+
+## 2.3. Onglet 2 : Objectifs et cadre de résultats
+
+Chaque objectif doit être enregistré séparément.
+
+### Champs
+
+- Identifiant.
+- Code objectif.
+- Intitulé.
+- Description.
+- Type : général, spécifique, résultat, activité.
+- Composante.
+- Valeur initiale.
+- Valeur cible.
+- Unité.
+- Date de référence.
+- Échéance.
+- Responsable.
+- Indicateur associé.
+- Source de vérification.
+- Document justificatif.
+- Statut.
+
+### Relations
+
+Un objectif peut avoir plusieurs résultats attendus.
+
+Un résultat peut être associé à plusieurs activités.
+
+Une activité peut contribuer à plusieurs résultats.
+
+Un indicateur peut mesurer un ou plusieurs résultats selon la définition officielle du cadre de résultats.
+
+Il faut conserver les versions du cadre logique et des objectifs. Une modification de cible ne doit pas effacer l'ancienne cible.
+
+## 2.4. Onglet 3 : Composantes du projet
+
+Créer un référentiel des composantes :
+
+- Code.
+- Nom.
+- Description.
+- Objectif associé.
+- Responsable.
+- Date de début.
+- Date de fin.
+- Statut.
+- Budget associé, si suivi.
+- Activités liées.
+- Résultats attendus.
+
+Une composante doit permettre de regrouper les activités, les dépenses, les indicateurs et les livrables qui lui sont associés.
+
+## 2.5. Onglet 4 : Partenaires et parties prenantes
+
+### Informations
+
+- Identifiant du partenaire.
+- Nom de l'organisation.
+- Type d'organisation.
+- Secteur.
+- Pays.
+- Adresse.
+- Responsable.
+- Fonction.
+- Téléphone professionnel.
+- Email professionnel.
+- Site internet.
+- Rôle dans le programme.
+- Engagement.
+- Date de début de collaboration.
+- Date de fin, si applicable.
+- Statut.
+- Convention associée.
+- Documents.
+
+### Types
+
+- Partenaire institutionnel.
+- Partenaire technique.
+- Partenaire financier.
+- Fournisseur.
+- Prestataire.
+- Organisation de producteurs.
+- Collectivité.
+- Acheteur.
+- Organisme de formation.
+- Autre.
+
+Il faut distinguer une organisation partenaire d'un utilisateur de l'application. Un partenaire peut être enregistré sans disposer d'un compte.
+
+## 2.6. Onglet 5 : Planning et calendrier
+
+### Champs d'une activité
+
+- Identifiant.
+- Référence.
+- Intitulé.
+- Description.
+- Composante.
+- Objectif associé.
+- Site.
+- Responsable.
+- Collaborateurs.
+- Date prévue de début.
+- Date prévue de fin.
+- Date réelle de début.
+- Date réelle de fin.
+- Priorité.
+- Statut.
+- Résultat attendu.
+- Livrable associé.
+
+### Vues
+
+- Calendrier mensuel.
+- Calendrier annuel.
+- Vue chronologique.
+- Diagramme de Gantt.
+- Vue par responsable.
+- Vue par site.
+- Vue par composante.
+
+### Statuts
+
+- Non commencée.
+- En préparation.
+- En cours.
+- Bloquée.
+- En retard.
+- Terminée.
+- Annulée.
+
+Les activités terminées doivent rester consultables.
+
+## 2.7. Onglet 6 : Tâches et responsabilités
+
+Une tâche représente une action précise rattachée à une activité ou à une demande de travail.
+
+### Champs
+
+- Identifiant.
+- Intitulé.
+- Description.
+- Activité parente.
+- Responsable principal.
+- Collaborateurs.
+- Site.
+- Priorité.
+- Date de création.
+- Date d'échéance.
+- Date de clôture.
+- Statut.
+- Commentaires.
+- Pièces jointes.
+- Historique.
+
+### Fonctionnalités
+
+- Créer une tâche.
+- Affecter une personne.
+- Définir une échéance.
+- Ajouter des sous-tâches.
+- Commenter.
+- Joindre des preuves.
+- Modifier le statut.
+- Signaler un blocage.
+- Valider l'achèvement.
+
+Une tâche doit pouvoir être liée à un incident, une réunion ou une décision.
+
+## 2.8. Onglet 7 : Réunions et décisions
+
+### Réunions
+
+- Identifiant.
+- Intitulé.
+- Date.
+- Heure.
+- Lieu.
+- Type.
+- Organisateur.
+- Participants.
+- Ordre du jour.
+- Compte rendu.
+- Documents joints.
+- Prochaine réunion.
+
+### Décisions
+
+- Identifiant.
+- Réunion d'origine.
+- Description.
+- Date de décision.
+- Responsable d'exécution.
+- Échéance.
+- Site.
+- Activité associée.
+- Statut.
+- Commentaire de suivi.
+- Justificatif d'exécution.
+
+### Statuts
+
+- À exécuter.
+- En cours.
+- Bloquée.
+- Exécutée.
+- Annulée.
+
+## 2.9. Onglet 8 : Risques et incidents
+
+### Risques
+
+- Identifiant.
+- Description.
+- Catégorie.
+- Site.
+- Activité associée.
+- Date d'identification.
+- Probabilité.
+- Gravité.
+- Niveau de risque.
+- Mesure préventive.
+- Responsable.
+- Plan de réponse.
+- Échéance.
+- Statut.
+
+### Incidents
+
+- Identifiant.
+- Date.
+- Site.
+- Installation ou activité concernée.
+- Type d'incident.
+- Description.
+- Niveau de gravité.
+- Personne déclarante.
+- Responsable du traitement.
+- Solution.
+- Coût éventuel.
+- Date de résolution.
+- Documents.
+- Statut.
+
+Les risques sont des événements potentiels. Les incidents sont des événements réellement survenus. Ils doivent être enregistrés dans deux entités différentes.
+
+## 2.10. Onglet 9 : Livrables
+
+### Champs
+
+- Identifiant.
+- Nom du livrable.
+- Description.
+- Composante.
+- Activité.
+- Responsable.
+- Date prévue.
+- Date remise.
+- Date de validation.
+- Version.
+- Statut.
+- Commentaires.
+- Document associé.
+
+### Statuts
+
+- À produire.
+- En préparation.
+- Soumis.
+- En révision.
+- À corriger.
+- Validé.
+- Archivé.
+
+Le document validé doit être conservé avec sa version et son historique.
+
+## 2.11. Onglet 10 : Budget et dépenses
+
+À activer uniquement si AFRICOOL autorise ce périmètre.
+
+### Budget
+
+- Identifiant.
+- Poste budgétaire.
+- Composante.
+- Site.
+- Période.
+- Montant prévu.
+- Devise.
+- Source de financement.
+- Responsable.
+- Date de validation.
+
+### Dépenses
+
+- Référence.
+- Budget associé.
+- Date.
+- Nature.
+- Fournisseur.
+- Site.
+- Activité.
+- Montant.
+- Devise.
+- Moyen de paiement.
+- Référence justificative.
+- Statut de validation.
+- Pièce jointe.
+
+### Calculs
+
+- Budget total.
+- Budget engagé.
+- Dépenses validées.
+- Solde disponible.
+- Taux d'exécution.
+
+L'application ne doit pas être considérée comme un logiciel comptable officiel. Elle assure le suivi de gestion et peut exporter les opérations vers le système comptable de l'entreprise.
+
+---
+
+# MODULE 03 — SITES ET INFRASTRUCTURES
+
+## 3.1. Objectif
+
+Centraliser toutes les informations géographiques, physiques, techniques et opérationnelles des sites.
+
+Les sites connus à intégrer initialement sont :
+
+1. Podor-Fanaye.
+2. Thiès-Ngomène.
+3. Louga-Potou.
+4. Thieppe.
+
+Le nombre de sites doit rester configurable pour permettre de futures extensions.
+
+## 3.2. Onglet 1 : Carte des sites
+
+Afficher une carte interactive.
+
+Chaque marqueur doit permettre de consulter :
+- Nom du site.
+- Région.
+- Département.
+- Commune.
+- Coordonnées GPS.
+- Responsable.
+- Statut.
+- Niveau d'avancement.
+- Nombre d'infrastructures.
+- Nombre d'incidents ouverts.
+
+Les coordonnées GPS ne doivent pas être inventées. Elles doivent être importées ou renseignées à partir de relevés validés.
+
+## 3.3. Onglet 2 : Fiches des sites
+
+### Identité
+
+- Identifiant du site.
+- Code.
+- Nom.
+- Région.
+- Département.
+- Commune.
+- Village ou localité.
+- Latitude.
+- Longitude.
+- Adresse ou description d'accès.
+- Responsable.
+- Téléphone professionnel.
+- Date d'intégration.
+- Statut.
+
+### Informations de terrain
+
+- Accessibilité.
+- État des voies d'accès.
+- Disponibilité de l'eau.
+- Source d'eau.
+- Disponibilité de l'électricité.
+- Source énergétique.
+- Accessibilité réseau.
+- Infrastructures existantes.
+- Besoins.
+- Difficultés.
+- Observations.
+
+### Pièces associées
+
+- Photos.
+- Plans.
+- Études.
+- Documents fonciers.
+- Rapports de visite.
+- Rapports techniques.
+
+## 3.4. Onglet 3 : Travaux et constructions
+
+Pour chaque chantier :
+
+- Identifiant du chantier.
+- Site.
+- Nom du projet de construction.
+- Type d'infrastructure.
+- Prestataire.
+- Référence du contrat.
+- Date de début prévue.
+- Date de fin prévue.
+- Date de début réelle.
+- Date de fin réelle.
+- Budget prévu.
+- Montant engagé.
+- Avancement.
+- Responsable du suivi.
+- Difficultés.
+- Observations.
+- Photographies.
+- Rapports de chantier.
+
+### Suivi des étapes
+
+- Études.
+- Préparation du terrain.
+- Fondations.
+- Construction.
+- Installation des équipements.
+- Tests.
+- Réception provisoire.
+- Réception définitive.
+- Mise en service.
+
+Chaque étape doit avoir son propre statut et ses dates.
+
+## 3.5. Onglet 4 : Infrastructures
+
+### Types
+
+- Entrepôt.
+- Hangar.
+- Chambre froide.
+- Aire de séchage.
+- Aire de réception.
+- Zone de tri.
+- Zone de conditionnement.
+- Bureau.
+- Installation technique.
+- Autre.
+
+### Champs
+
+- Identifiant.
+- Code.
+- Site.
+- Nom.
+- Type.
+- Surface.
+- Capacité théorique.
+- Capacité utile.
+- Année de construction.
+- Date de mise en service.
+- Responsable.
+- Statut.
+- Photos.
+- Plans.
+- Documents techniques.
+
+## 3.6. Onglet 5 : Équipements
+
+### Informations
+
+- Identifiant.
+- Code équipement.
+- Nom.
+- Catégorie.
+- Marque.
+- Modèle.
+- Numéro de série.
+- Fournisseur.
+- Site.
+- Infrastructure.
+- Date d'acquisition.
+- Date d'installation.
+- Date de mise en service.
+- Garantie.
+- Durée de vie estimée.
+- État.
+- Responsable.
+- Notice.
+- Facture.
+- Photos.
+
+### Statuts
+
+- En service.
+- En maintenance.
+- En panne.
+- Hors service.
+- En attente d'installation.
+- Retiré.
+
+## 3.7. Onglet 6 : Énergie solaire
+
+### Installation photovoltaïque
+
+- Site.
+- Identifiant de l'installation.
+- Nombre de panneaux.
+- Puissance par panneau.
+- Puissance totale.
+- Marque.
+- Modèle.
+- Date d'installation.
+- Installateur.
+- Statut.
+- Historique d'entretien.
+
+### Batteries
+
+- Identifiant.
+- Technologie.
+- Marque.
+- Modèle.
+- Capacité nominale.
+- Capacité utile.
+- Nombre.
+- Date d'installation.
+- État.
+- Niveau de charge lorsqu'il est mesuré.
+- État de santé lorsque le système le fournit.
+
+### Données énergétiques
+
+- Date et heure.
+- Production solaire.
+- Consommation.
+- Niveau de batterie.
+- Énergie disponible.
+- Temps de fonctionnement.
+- Interruption.
+- Source de la mesure.
+- Capteur.
+- Commentaire.
+
+Les relevés automatiques doivent être possibles uniquement lorsque les équipements et protocoles de communication le permettent.
+
+## 3.8. Onglet 7 : Maintenance
+
+### Fiche d'intervention
+
+- Référence.
+- Équipement.
+- Site.
+- Type de maintenance.
+- Préventive ou corrective.
+- Date de déclaration.
+- Date d'intervention.
+- Technicien.
+- Problème.
+- Diagnostic.
+- Action réalisée.
+- Pièces remplacées.
+- Durée d'interruption.
+- Coût éventuel.
+- Résultat.
+- Prochaine maintenance.
+- Documents.
+
+### Planning
+
+- Maintenances à venir.
+- Maintenances en retard.
+- Interventions en cours.
+- Équipements indisponibles.
+- Garanties à échéance.
+
+---
+
+# MODULE 04 — PRODUCTEURS ET ORGANISATIONS
+
+## 4.1. Objectif
+
+Créer un référentiel central de tous les producteurs, organisations et exploitations rattachés au projet.
+
+Cette rubrique gère les personnes et les organisations. Les superficies par campagne, les cultures et les récoltes sont gérées dans le module 05.
+
+## 4.2. Onglet 1 : Producteurs
+
+### Informations d'identification
+
+- Identifiant unique.
+- Code producteur.
+- Nom.
+- Prénom.
+- Sexe.
+- Date de naissance si collectée et justifiée.
+- Tranche d'âge.
+- Téléphone.
+- Localité.
+- Commune.
+- Département.
+- Région.
+- Coordonnées GPS si nécessaires.
+- Date d'enregistrement.
+- Statut.
+
+### Informations agricoles générales
+
+- Organisation d'appartenance.
+- Filières pratiquées.
+- Expérience agricole.
+- Type d'exploitation.
+- Source d'irrigation.
+- Principales difficultés.
+- Besoins d'accompagnement.
+- Capacité agricole historique.
+
+### Historique
+
+- Parcelles associées.
+- Campagnes suivies.
+- Formations suivies.
+- Visites réalisées.
+- Récoltes enregistrées.
+- Opérations d'achat.
+- Documents.
+- Observations.
+
+### Actions
+
+- Créer.
+- Modifier.
+- Consulter.
+- Archiver.
+- Rechercher.
+- Filtrer.
+- Importer.
+- Exporter.
+- Fusionner des doublons après contrôle.
+
+## 4.3. Onglet 2 : Organisations
+
+### Champs
+
+- Identifiant.
+- Code organisation.
+- Nom.
+- Type.
+- Date de création.
+- Région.
+- Département.
+- Commune.
+- Localité.
+- Adresse.
+- Responsable.
+- Téléphone.
+- Email.
+- Filières.
+- Nombre de membres déclaré.
+- Statut.
+- Documents administratifs.
+
+### Types
+
+- GIE.
+- Coopérative.
+- Union.
+- Association.
+- Groupement.
+- Société.
+- Autre.
+
+## 4.4. Onglet 3 : Membres
+
+Relation entre producteurs et organisations.
+
+### Champs
+
+- Organisation.
+- Producteur.
+- Date d'adhésion.
+- Fonction.
+- Statut d'adhésion.
+- Date de sortie éventuelle.
+- Commentaire.
+
+Un producteur peut appartenir à plusieurs organisations si cette situation existe réellement. La relation doit donc être gérée par une table d'association et non par un simple champ texte dans la fiche producteur.
+
+## 4.5. Onglet 4 : Exploitations et parcelles — vue de consultation
+
+Les informations détaillées des parcelles sont administrées dans le module Campagnes et production.
+
+Cet onglet présente :
+- Parcelles du producteur.
+- Superficies historiques.
+- Cultures pratiquées.
+- Campagnes concernées.
+- Productions historiques.
+- Localisations.
+- Documents.
+
+Cette vue est liée au référentiel des parcelles. Elle ne crée pas de deuxième enregistrement de parcelle.
+
+## 4.6. Onglet 5 : Historique et accompagnement
+
+- Visites.
+- Réunions.
+- Formations.
+- Conseils techniques.
+- Difficultés signalées.
+- Pratiques adoptées.
+- Achats réalisés auprès du producteur.
+- Contrats d'approvisionnement.
+- Observations.
+
+Chaque événement doit être daté et rattaché à l'utilisateur qui l'a enregistré.
+
+---
+
+# MODULE 05 — CAMPAGNES ET PRODUCTION
+
+## 5.1. Objectif
+
+Centraliser le suivi agricole depuis l'ouverture d'une campagne jusqu'à l'enregistrement des récoltes.
+
+Ce module doit permettre de connaître les superficies, les cultures, les intrants, les calendriers, les estimations et les productions réelles.
+
+## 5.2. Onglet 1 : Campagnes agricoles
+
+### Champs
+
+- Identifiant.
+- Code campagne.
+- Nom.
+- Année.
+- Date de début.
+- Date de fin.
+- Sites concernés.
+- Produits concernés.
+- Objectifs de production.
+- Objectifs de superficie.
+- Responsable.
+- Statut.
+- Document de référence.
+
+### Statuts
+
+- Préparation.
+- En cours.
+- Récolte.
+- Terminée.
+- Clôturée.
+- Archivée.
+
+Une campagne clôturée doit rester consultable et ne doit pas être modifiée sans autorisation.
+
+## 5.3. Onglet 2 : Parcelles
+
+### Identification
+
+- Identifiant parcelle.
+- Code.
+- Producteur.
+- Organisation.
+- Site.
+- Localité.
+- Latitude.
+- Longitude.
+- Superficie totale.
+- Unité.
+- Type de propriété ou mode d'accès.
+- Source d'irrigation.
+- Type de sol si collecté.
+- Statut.
+- Photos.
+- Observations.
+
+### Particularité
+
+La parcelle est une entité permanente. Elle peut être utilisée dans plusieurs campagnes.
+
+Les superficies réellement cultivées et récoltées sont enregistrées séparément pour chaque campagne.
+
+## 5.4. Onglet 3 : Cultures
+
+### Référentiel des cultures
+
+- Identifiant.
+- Nom.
+- Code.
+- Famille.
+- Unité de mesure.
+- Variétés possibles.
+- Catégories de qualité.
+- Paramètres de stockage éventuels.
+- Statut.
+
+### Cultures par parcelle et campagne
+
+- Parcelle.
+- Campagne.
+- Culture.
+- Variété.
+- Date de semis.
+- Date de plantation.
+- Superficie emblavée.
+- Date prévisionnelle de récolte.
+- Mode de production.
+- Irrigation.
+- Responsable.
+- Statut.
+- Observations.
+
+Une parcelle peut contenir plusieurs cultures selon le système de production. Les règles de coexistence des cultures doivent être définies avec les équipes agricoles.
+
+## 5.5. Onglet 4 : Intrants
+
+### Référentiel des intrants
+
+- Identifiant.
+- Nom.
+- Catégorie.
+- Unité.
+- Description.
+- Fournisseur éventuel.
+
+### Utilisation des intrants
+
+- Campagne.
+- Producteur.
+- Parcelle.
+- Culture.
+- Intrant.
+- Quantité utilisée.
+- Date.
+- Méthode d'application.
+- Source de l'intrant.
+- Coût si disponible.
+- Observations.
+
+Il faut distinguer quantité distribuée, quantité reçue et quantité effectivement utilisée.
+
+## 5.6. Onglet 5 : Calendrier cultural
+
+- Culture.
+- Campagne.
+- Parcelle.
+- Date prévue de semis.
+- Date réelle.
+- Stade de développement.
+- Date prévue de récolte.
+- Date réelle de récolte.
+- État de la culture.
+- Observations.
+
+### Vues
+
+- Calendrier par culture.
+- Calendrier par site.
+- Calendrier par campagne.
+- Calendrier par producteur.
+
+## 5.7. Onglet 6 : Prévisions de récolte
+
+### Champs
+
+- Producteur.
+- Organisation.
+- Parcelle.
+- Culture.
+- Campagne.
+- Superficie concernée.
+- Rendement estimé.
+- Volume estimé.
+- Date estimée de récolte.
+- Quantité disponible estimée.
+- Date de prévision.
+- Méthode d'estimation.
+- Auteur.
+- Version.
+- Statut.
+
+Les prévisions successives doivent être conservées. Une nouvelle prévision ne doit pas effacer l'ancienne.
+
+## 5.8. Onglet 7 : Récoltes et production
+
+### Champs
+
+- Identifiant récolte.
+- Parcelle.
+- Producteur.
+- Organisation.
+- Campagne.
+- Culture.
+- Variété.
+- Date de récolte.
+- Superficie récoltée.
+- Quantité récoltée.
+- Unité.
+- Quantité destinée à la vente.
+- Quantité destinée à l'autoconsommation si suivie.
+- Quantité déjà engagée auprès d'autres acheteurs si connue.
+- Quantité disponible.
+- Responsable de saisie.
+- Source.
+- Justificatif.
+- Statut de validation.
+
+### Contrôles
+
+- Une quantité ne peut pas être négative.
+- Une superficie ne peut pas être négative.
+- Une date de récolte doit être cohérente avec la campagne.
+- Une parcelle doit exister.
+- Le producteur doit être identifié.
+- Les unités doivent être harmonisées.
+
+## 5.9. Onglet 8 : Historique des campagnes
+
+- Production par campagne.
+- Rendement par campagne.
+- Superficie.
+- Cultures.
+- Nombre de producteurs.
+- Prévisions initiales.
+- Prévisions révisées.
+- Récoltes réelles.
+- Écarts.
+- Documents associés.
+
+Les résultats historiques sont consultables sans modifier les données d'origine.
+
+---
+
+# MODULE 06 — COLLECTE ET DONNÉES
+
+## 6.1. Objectif
+
+Ce module est le centre de collecte, d'importation, de validation, de nettoyage et de gestion des données.
+
+Il doit remplacer l'utilisation quotidienne de fichiers Excel dispersés et permettre aux équipes de travailler dans une interface ressemblant à un tableur.
+
+## 6.2. Onglet 1 : Créateur de formulaires
+
+L'administrateur autorisé doit pouvoir créer des formulaires sans développement informatique pour chaque nouvelle campagne.
+
+### Propriétés du formulaire
+
+- Identifiant.
+- Nom.
+- Code.
+- Description.
+- Catégorie.
+- Module concerné.
+- Site concerné.
+- Rôle autorisé.
+- Fréquence.
+- Statut.
+- Version.
+- Date de publication.
+
+### Types de champs
+
+- Texte court.
+- Texte long.
+- Nombre entier.
+- Nombre décimal.
+- Date.
+- Heure.
+- Liste déroulante.
+- Choix multiple.
+- Case à cocher.
+- Oui/non.
+- GPS.
+- Photographie.
+- Fichier.
+- Signature si nécessaire.
+- Champ calculé.
+
+### Paramètres
+
+- Champ obligatoire.
+- Valeur minimale.
+- Valeur maximale.
+- Format attendu.
+- Unité.
+- Valeur par défaut.
+- Règle conditionnelle.
+- Visibilité selon la réponse.
+- Message d'erreur.
+
+## 6.3. Onglet 2 : Formulaires de collecte
+
+Formulaires initiaux à configurer :
+
+1. Fiche producteur.
+2. Fiche organisation.
+3. Fiche parcelle.
+4. Suivi d'une campagne.
+5. Suivi d'une culture.
+6. Déclaration des intrants.
+7. Enquête de production.
+8. Enregistrement d'une récolte.
+9. Enquête sur les pertes.
+10. Enquête sur les prix agricoles.
+11. Enquête sur les pratiques post-récolte.
+12. Fiche infrastructure.
+13. Fiche équipement.
+14. Fiche activité.
+15. Fiche formation.
+16. Fiche visite.
+17. Fiche de contrôle qualité.
+18. Fiche de réception.
+19. Fiche d'incident.
+
+Tous les formulaires ne doivent pas être obligatoirement publiés dès le lancement. Leur activation dépend de l'activité réelle et des besoins des sites.
+
+## 6.4. Onglet 3 : Soumissions et validation
+
+### Tableau
+
+- Référence de soumission.
+- Formulaire.
+- Enquêteur.
+- Site.
+- Campagne.
+- Date de création.
+- Date de soumission.
+- État.
+- Validateur.
+- Date de validation.
+- Motif de rejet.
+
+### Circuit
+
+1. Brouillon.
+2. Soumis.
+3. En contrôle.
+4. À corriger.
+5. Validé.
+6. Rejeté.
+7. Archivé.
+
+### Actions
+
+- Consulter.
+- Modifier si autorisé.
+- Demander une correction.
+- Valider.
+- Rejeter.
+- Ajouter un commentaire.
+- Joindre une preuve.
+
+## 6.5. Onglet 4 : Import Excel et CSV
+
+### Étape 1 : Téléversement
+
+L'utilisateur choisit :
+- Le fichier.
+- La feuille.
+- Le type de données.
+- La campagne.
+- Le site si pertinent.
+
+### Étape 2 : Correspondance des colonnes
+
+Afficher :
+- Colonne du fichier.
+- Champ correspondant de la base.
+- Type attendu.
+- Exemple de valeur.
+- Résultat de correspondance.
+
+### Étape 3 : Prévisualisation
+
+Afficher les premières lignes, les lignes problématiques et le nombre total d'enregistrements.
+
+### Étape 4 : Contrôle
+
+Détecter :
+- Colonnes obligatoires absentes.
+- Valeurs manquantes.
+- Doublons.
+- Erreurs de format.
+- Dates incorrectes.
+- Valeurs non autorisées.
+- Identifiants inconnus.
+- Unités incompatibles.
+
+### Étape 5 : Rapport d'import
+
+- Lignes totales.
+- Lignes valides.
+- Lignes en erreur.
+- Doublons potentiels.
+- Lignes ignorées.
+- Corrections nécessaires.
+
+### Étape 6 : Intégration
+
+L'utilisateur autorisé confirme l'importation.
+
+L'import doit être transactionnel : en cas d'erreur grave, l'application ne doit pas laisser une intégration partielle non maîtrisée.
+
+### Historique
+
+- Nom du fichier.
+- Auteur.
+- Date.
+- Nombre de lignes.
+- Table cible.
+- Résultat.
+- Fichier original.
+- Rapport de validation.
+
+## 6.6. Onglet 5 : Banque de données
+
+Cette page doit proposer une expérience de type Excel.
+
+### Tables
+
+- Sites.
+- Infrastructures.
+- Équipements.
+- Producteurs.
+- Organisations.
+- Membres.
+- Campagnes.
+- Parcelles.
+- Cultures.
+- Intrants.
+- Récoltes.
+- Pertes.
+- Prix.
+- Marchés.
+- Formations.
+- Participants.
+- Achats.
+- Réceptions.
+- Lots.
+- Stocks.
+- Acheteurs.
+- Commandes.
+- Ventes.
+- Livraisons.
+- Documents.
+- Activités.
+
+### Fonctionnalités générales
+
+- Afficher les enregistrements.
+- Créer une ligne.
+- Consulter une fiche.
+- Modifier une cellule autorisée.
+- Modifier plusieurs lignes.
+- Copier-coller des plages de cellules.
+- Rechercher.
+- Trier.
+- Filtrer.
+- Réorganiser les colonnes.
+- Masquer ou afficher les colonnes.
+- Gérer les vues sauvegardées.
+- Paginer.
+- Exporter.
+- Importer.
+
+### Règles
+
+Une donnée calculée automatiquement ne doit pas être modifiable dans le CRUD ordinaire.
+
+Une donnée validée peut nécessiter une procédure de correction avec motif.
+
+Une suppression doit être remplacée par un archivage lorsque la conservation de l'historique est nécessaire.
+
+## 6.7. Onglet 6 : Qualité des données
+
+### Contrôles
+
+- Doublons d'identifiants.
+- Producteurs enregistrés plusieurs fois.
+- Organisations dupliquées.
+- Dates incohérentes.
+- Unités différentes.
+- Valeurs impossibles.
+- Quantités négatives.
+- Superficies aberrantes.
+- Rendements extrêmes.
+- Champs obligatoires vides.
+- Relations inexistantes.
+
+### Traitement des anomalies
+
+- Référence de l'anomalie.
+- Type.
+- Table.
+- Enregistrement.
+- Description.
+- Gravité.
+- Date.
+- Responsable.
+- Correction demandée.
+- Statut.
+- Date de résolution.
+
+L'application doit permettre de distinguer une erreur réelle d'une valeur simplement inhabituelle. Les anomalies statistiques ne doivent pas être automatiquement supprimées.
+
+## 6.8. Onglet 7 : Dictionnaire des données
+
+Pour chaque variable :
+
+- Nom technique.
+- Nom affiché.
+- Définition.
+- Table.
+- Type.
+- Format.
+- Unité.
+- Obligatoire ou facultatif.
+- Valeurs autorisées.
+- Règle de validation.
+- Source.
+- Relation.
+- Responsable.
+- Date de modification.
+
+---
+
+# MODULE 07 — POST-RÉCOLTE, QUALITÉ ET STOCKS
+
+## 7.1. Objectif
+
+Suivre toutes les opérations effectuées sur les produits après leur récolte, depuis leur réception jusqu'à leur stockage et leur sortie.
+
+Les opérations d'achat restent dans le module 08. La réception physique et le suivi des lots sont gérés ici, avec une relation vers l'opération commerciale d'origine.
+
+## 7.2. Onglet 1 : Réception
+
+### Informations
+
+- Identifiant de réception.
+- Date et heure.
+- Site.
+- Fournisseur.
+- Producteur.
+- Organisation.
+- Commande d'achat associée.
+- Produit.
+- Campagne.
+- Véhicule.
+- Transporteur.
+- Responsable.
+- Quantité annoncée.
+- Poids brut.
+- Tare.
+- Poids net.
+- Quantité acceptée.
+- Quantité rejetée.
+- Motif de rejet.
+- Photos.
+- Documents.
+
+### Vérification
+
+Le poids net doit être calculé :
+
+Poids net = poids brut - tare.
+
+La quantité acceptée doit être reliée au contrôle qualité et non saisie indépendamment sans justification.
+
+## 7.3. Onglet 2 : Contrôle qualité
+
+### Informations
+
+- Identifiant.
+- Réception.
+- Lot.
+- Produit.
+- Date.
+- Contrôleur.
+- Critères inspectés.
+- Mesures.
+- Limites applicables.
+- Résultats.
+- Observation.
+- Décision.
+- Pièces jointes.
+
+### Résultats possibles
+
+- Conforme.
+- Conforme sous réserve.
+- Non conforme.
+- En attente d'analyse.
+
+La décision finale doit conserver le nom du responsable habilité.
+
+## 7.4. Onglet 3 : Séchage
+
+- Identifiant opération.
+- Lot d'origine.
+- Site.
+- Zone de séchage.
+- Date de début.
+- Date de fin.
+- Méthode.
+- Quantité initiale.
+- Quantité finale.
+- Conditions.
+- Responsable.
+- Résultat.
+- Écart.
+- Observation.
+
+L'application conserve le rapport quantitatif de l'opération.
+
+## 7.5. Onglet 4 : Tri et calibrage
+
+### Tri
+
+- Lot d'origine.
+- Quantité introduite.
+- Quantité conservée.
+- Quantité rejetée.
+- Motif des rejets.
+- Date.
+- Responsable.
+
+### Calibrage
+
+- Lot parent.
+- Calibre.
+- Catégorie.
+- Quantité.
+- Unité.
+- Qualité.
+- Date.
+- Responsable.
+
+Si une opération transforme un lot en plusieurs catégories, créer des sous-lots reliés au lot parent.
+
+## 7.6. Onglet 5 : Conditionnement
+
+- Lot.
+- Type d'emballage.
+- Capacité.
+- Quantité par emballage.
+- Nombre d'emballages.
+- Quantité totale.
+- Date.
+- Responsable.
+- Étiquette.
+- Code de traçabilité.
+
+Un emballage doit utiliser les unités officielles définies dans le référentiel.
+
+## 7.7. Onglet 6 : Traçabilité des lots
+
+### Informations
+
+- Identifiant unique.
+- Produit.
+- Producteur ou origine.
+- Parcelle.
+- Campagne.
+- Récolte d'origine.
+- Réception.
+- Opérations de traitement.
+- Lot parent éventuel.
+- Sous-lots éventuels.
+- Catégorie de qualité.
+- Quantité initiale.
+- Quantité actuelle.
+- Statut.
+- Date de création.
+
+### Statuts
+
+- En réception.
+- En contrôle.
+- En traitement.
+- Prêt à stocker.
+- En stockage.
+- Réservé.
+- Bloqué.
+- Partiellement vendu.
+- Vendu.
+- Sorti.
+- Clôturé.
+
+## 7.8. Onglet 7 : Entrepôts et chambres froides
+
+Pour chaque entrepôt :
+- Identifiant.
+- Site.
+- Nom.
+- Capacité.
+- Capacité utile.
+- Statut.
+- Responsable.
+
+Pour chaque chambre :
+- Identifiant.
+- Entrepôt.
+- Nom.
+- Capacité.
+- Produit autorisé.
+- Plage de conservation configurée.
+- État.
+- Température.
+- Humidité.
+
+Pour chaque emplacement :
+- Chambre.
+- Zone.
+- Rangée.
+- Niveau.
+- Position.
+- Capacité.
+- Statut.
+
+## 7.9. Onglet 8 : Stocks et mouvements
+
+### Stock
+
+- Lot.
+- Entrepôt.
+- Chambre.
+- Emplacement.
+- Quantité disponible.
+- Quantité réservée.
+- Quantité bloquée.
+- Date d'entrée.
+- Dernier mouvement.
+
+### Mouvements
+
+- Identifiant.
+- Type.
+- Lot.
+- Quantité.
+- Emplacement de départ.
+- Emplacement d'arrivée.
+- Date.
+- Motif.
+- Utilisateur.
+- Validation.
+- Justificatif.
+
+### Types
+
+- Entrée.
+- Transfert.
+- Sortie.
+- Retour.
+- Ajustement validé.
+- Déclassement.
+- Destruction.
+
+Le stock doit être construit à partir du journal des mouvements. Il ne doit pas être modifié directement en saisissant une nouvelle quantité totale.
+
+## 7.10. Onglet 9 : Conservation
+
+- Lot.
+- Chambre.
+- Date d'entrée.
+- Date de contrôle.
+- Température.
+- Humidité.
+- Seuil minimum.
+- Seuil maximum.
+- Durée de conservation.
+- Prochaine inspection.
+- Observations.
+- Anomalies.
+
+Les seuils sont définis selon les protocoles validés par AFRICOOL, et non fixés arbitrairement.
+
+## 7.11. Onglet 10 : Pertes post-récolte
+
+### Champs
+
+- Identifiant.
+- Lot ou opération concernée.
+- Produit.
+- Site.
+- Étape.
+- Date.
+- Quantité perdue.
+- Unité.
+- Cause.
+- Responsable du constat.
+- Justificatif.
+- Action corrective.
+
+### Étapes possibles
+
+- Champ.
+- Récolte.
+- Transport.
+- Réception.
+- Séchage.
+- Tri.
+- Calibrage.
+- Conditionnement.
+- Stockage.
+- Distribution.
+
+La perte doit être comptabilisée une seule fois dans la chaîne. Une quantité déjà rejetée lors du tri ne doit pas être enregistrée à nouveau comme perte pendant le stockage.
+
+## 7.12. Onglet 11 : Non-conformités
+
+- Référence.
+- Date.
+- Site.
+- Lot ou équipement.
+- Type de non-conformité.
+- Description.
+- Gravité.
+- Cause.
+- Responsable.
+- Action corrective.
+- Échéance.
+- Validation.
+- Preuve.
+- Statut.
+
+---
+
+# MODULE 08 — APPROVISIONNEMENT ET COMMERCIALISATION
+
+## 8.1. Objectif
+
+Centraliser les relations avec les fournisseurs, les producteurs vendeurs, les marchés, les acheteurs et les distributeurs.
+
+Ce module gère les engagements commerciaux et financiers liés aux transactions, tandis que le module 07 gère physiquement les produits reçus et stockés.
+
+## 8.2. Onglet 1 : Prix et marchés
+
+### Observation de prix
+
+- Identifiant.
+- Produit.
+- Variété.
+- Qualité ou calibre.
+- Marché.
+- Site ou zone.
+- Date.
+- Prix.
+- Unité.
+- Type de prix.
+- Période.
+- Source.
+- Enquêteur.
+- Commentaire.
+
+### Types de prix
+
+- Prix bord champ.
+- Prix de gros.
+- Prix de détail.
+- Prix d'achat AFRICOOL.
+- Prix de vente AFRICOOL.
+
+Les prix doivent conserver leur unité, leur niveau de qualité et leur date pour permettre des comparaisons cohérentes.
+
+## 8.3. Onglet 2 : Prévisions d'approvisionnement
+
+- Produit.
+- Campagne.
+- Site.
+- Producteur.
+- Organisation.
+- Volume prévisionnel.
+- Volume souhaité.
+- Date de disponibilité.
+- Période.
+- Prix indicatif.
+- Statut.
+- Version de prévision.
+
+### Analyses
+
+- Quantité potentiellement disponible.
+- Quantité recherchée.
+- Écart d'approvisionnement.
+- Disponibilité par site.
+- Disponibilité par période.
+
+## 8.4. Onglet 3 : Fournisseurs et engagements
+
+Les producteurs peuvent être des fournisseurs. Ils doivent être reliés au référentiel producteurs.
+
+### Engagement d'approvisionnement
+
+- Référence.
+- Fournisseur.
+- Producteur.
+- Produit.
+- Quantité prévue.
+- Prix négocié.
+- Conditions.
+- Date prévue.
+- Site de livraison.
+- Responsable.
+- Statut.
+- Contrat.
+
+### Contrats
+
+- Référence.
+- Parties.
+- Date de signature.
+- Début.
+- Fin.
+- Produits.
+- Quantités.
+- Prix.
+- Conditions de qualité.
+- Conditions de paiement.
+- Documents.
+- Statut.
+
+## 8.5. Onglet 4 : Achats
+
+### Ordre d'achat
+
+- Identifiant.
+- Fournisseur.
+- Contrat.
+- Produit.
+- Campagne.
+- Quantité commandée.
+- Prix unitaire.
+- Montant prévisionnel.
+- Date de commande.
+- Date de livraison prévue.
+- Site.
+- Responsable.
+- Statut.
+
+### Suivi du paiement
+
+- Ordre d'achat.
+- Quantité réellement acceptée.
+- Prix appliqué.
+- Montant dû.
+- Montant payé.
+- Solde.
+- Date.
+- Référence de transaction.
+- Moyen de paiement.
+- Justificatif.
+- Statut.
+
+La validation financière finale doit respecter les responsabilités comptables internes d'AFRICOOL.
+
+## 8.6. Onglet 5 : Acheteurs et clients
+
+### Champs
+
+- Identifiant client.
+- Code.
+- Nom.
+- Type.
+- Pays.
+- Région.
+- Ville.
+- Adresse.
+- Responsable.
+- Téléphone.
+- Email.
+- Produits recherchés.
+- Volumes habituels.
+- Qualités souhaitées.
+- Conditions de livraison.
+- Conditions de paiement.
+- Statut.
+- Historique.
+
+### Types
+
+- Grossiste.
+- Distributeur.
+- Commerçant.
+- Transformateur.
+- Exportateur.
+- Institution.
+- Autre.
+
+## 8.7. Onglet 6 : Demandes et devis
+
+### Demande
+
+- Référence.
+- Client.
+- Produit.
+- Quantité.
+- Qualité.
+- Calibre.
+- Date souhaitée.
+- Destination.
+- Prix proposé.
+- Statut.
+- Responsable.
+
+### Devis
+
+- Référence.
+- Client.
+- Produits.
+- Quantités.
+- Prix unitaires.
+- Remises.
+- Transport.
+- Montant total.
+- Durée de validité.
+- Conditions.
+- Document.
+- Statut.
+
+## 8.8. Onglet 7 : Commandes et ventes
+
+### Commande client
+
+- Référence.
+- Client.
+- Date.
+- Produits.
+- Quantités.
+- Prix.
+- Lots réservés.
+- Date de livraison prévue.
+- Site de départ.
+- Conditions de paiement.
+- Statut.
+
+### Vente
+
+- Référence.
+- Commande.
+- Client.
+- Produit.
+- Lot.
+- Quantité vendue.
+- Prix unitaire.
+- Montant.
+- Date.
+- Remise.
+- Statut de paiement.
+
+## 8.9. Onglet 8 : Transport et livraison
+
+- Référence livraison.
+- Commande.
+- Client.
+- Transporteur.
+- Véhicule.
+- Chauffeur.
+- Destination.
+- Date de départ.
+- Date prévue d'arrivée.
+- Date réelle d'arrivée.
+- Lots.
+- Quantité expédiée.
+- Quantité reçue.
+- Réserves.
+- Preuve de livraison.
+- Statut.
+
+## 8.10. Onglet 9 : Réclamations et retours
+
+- Référence.
+- Client.
+- Commande.
+- Livraison.
+- Lot.
+- Quantité concernée.
+- Motif.
+- Date.
+- Description.
+- Photographies.
+- Décision.
+- Solution.
+- Avoir ou remplacement.
+- Responsable.
+- Statut.
+
+---
+
+# MODULE 09 — FORMATION ET IMPACT
+
+## 9.1. Objectif
+
+Suivre les besoins, les programmes de formation, les participants, les compétences acquises, l'adoption des pratiques et les résultats sociaux.
+
+Les formations doivent être reliées aux producteurs, aux techniciens, aux organisations et aux sites.
+
+## 9.2. Onglet 1 : Besoins en formation
+
+- Identifiant.
+- Site.
+- Organisation.
+- Public cible.
+- Besoin.
+- Compétence concernée.
+- Niveau actuel.
+- Niveau attendu.
+- Priorité.
+- Source du besoin.
+- Date.
+- Responsable.
+
+## 9.3. Onglet 2 : Catalogue
+
+- Code.
+- Intitulé.
+- Description.
+- Objectif pédagogique.
+- Public.
+- Durée.
+- Niveau.
+- Prérequis.
+- Programme.
+- Formateur.
+- Organisme.
+- Supports.
+- Version.
+- Statut.
+
+### Thèmes possibles
+
+- Pratiques agricoles.
+- Récolte.
+- Manutention.
+- Séchage.
+- Tri.
+- Calibrage.
+- Conditionnement.
+- Conservation.
+- Gestion des chambres froides.
+- Maintenance solaire.
+- Qualité.
+- Hygiène.
+- Gestion des stocks.
+- Organisation commerciale.
+
+Les thèmes doivent être configurés à partir des besoins réellement identifiés.
+
+## 9.4. Onglet 3 : Sessions
+
+- Référence.
+- Formation.
+- Site.
+- Lieu.
+- Date de début.
+- Date de fin.
+- Formateur.
+- Nombre de places.
+- Nombre d'inscrits.
+- Statut.
+- Matériel.
+- Coût éventuel.
+- Rapport.
+
+## 9.5. Onglet 4 : Participants
+
+- Participant.
+- Producteur ou technicien.
+- Organisation.
+- Site.
+- Session.
+- Date d'inscription.
+- Présence.
+- Statut.
+- Résultat.
+- Certificat éventuel.
+
+Un participant ne doit pas être créé à nouveau si son identité existe déjà dans le référentiel.
+
+## 9.6. Onglet 5 : Présence et évaluation
+
+- Session.
+- Participant.
+- Journée.
+- Présent ou absent.
+- Motif éventuel.
+- Évaluation initiale.
+- Évaluation finale.
+- Note.
+- Compétence acquise.
+- Observation.
+
+## 9.7. Onglet 6 : Suivi de l'adoption
+
+- Participant.
+- Formation.
+- Pratique concernée.
+- Date de suivi.
+- Pratique appliquée.
+- Niveau d'adoption.
+- Difficulté.
+- Preuve.
+- Recommandation.
+- Responsable.
+
+## 9.8. Onglet 7 : Inclusion et emploi
+
+### Inclusion
+
+- Sexe.
+- Tranche d'âge.
+- Organisation.
+- Site.
+- Participation.
+- Formation.
+- Accès à une activité.
+- Date.
+
+### Emploi
+
+- Identifiant de l'emploi.
+- Poste.
+- Site.
+- Employeur.
+- Type de contrat.
+- Date d'entrée.
+- Date de sortie.
+- Statut.
+- Formation reçue.
+- Observation.
+
+### Protection sociale
+
+Selon le périmètre de collecte validé :
+- Incidents professionnels.
+- Plaintes.
+- Réclamations.
+- Équipements de protection.
+- Formations sécurité.
+- Actions correctives.
+- Date de clôture.
+
+Les données sensibles doivent être restreintes aux personnes habilitées.
+
+---
+
+# MODULE 10 — ANALYSES ET RAPPORTS
+
+## 10.1. Objectif
+
+Mettre à disposition toutes les analyses agricoles, statistiques, opérationnelles, économiques et sociales à partir de la base centrale.
+
+L'utilisateur ne doit pas avoir à ouvrir Stata, R ou Excel pour chaque analyse courante.
+
+## 10.2. Onglet 1 : Bibliothèque des indicateurs
+
+Chaque indicateur doit être enregistré avec :
+
+- Identifiant.
+- Code.
+- Nom.
+- Définition.
+- Domaine.
+- Formule.
+- Numérateur.
+- Dénominateur.
+- Unité.
+- Source.
+- Fréquence.
+- Période.
+- Site.
+- Culture.
+- Campagne.
+- Valeur initiale.
+- Cible.
+- Responsable.
+- Méthode de validation.
+- Version.
+- Date de validation.
+
+Les formules sont centralisées et réutilisées dans les autres modules.
+
+## 10.3. Onglet 2 : Analyse de la production
+
+- Production totale.
+- Production par culture.
+- Production par site.
+- Production par campagne.
+- Production par organisation.
+- Production par producteur.
+- Rendement moyen.
+- Rendement médian.
+- Superficie emblavée.
+- Superficie récoltée.
+- Évolution des rendements.
+- Comparaison prévisions et réalisations.
+- Distribution des exploitations par niveau de rendement.
+
+## 10.4. Onglet 3 : Analyse des pertes
+
+- Pertes par produit.
+- Pertes par site.
+- Pertes par campagne.
+- Pertes par étape.
+- Pertes par cause.
+- Volume rejeté.
+- Taux de pertes.
+- Évolution des pertes.
+- Comparaison avant/après intervention.
+- Comparaison entre techniques de conservation, si les données permettent l'analyse.
+
+## 10.5. Onglet 4 : Analyse des intrants
+
+- Quantités distribuées.
+- Quantités utilisées.
+- Utilisation par culture.
+- Utilisation par site.
+- Coût des intrants.
+- Relation entre intrants et rendement.
+- Comparaison des pratiques.
+
+## 10.6. Onglet 5 : Analyse des producteurs
+
+- Nombre de producteurs uniques.
+- Répartition par site.
+- Répartition par culture.
+- Répartition par organisation.
+- Femmes.
+- Jeunes.
+- Producteurs accompagnés.
+- Producteurs formés.
+- Évolution du nombre de bénéficiaires.
+
+## 10.7. Onglet 6 : Analyse des marchés
+
+- Prix bord champ.
+- Prix de gros.
+- Prix de détail lorsque disponible.
+- Prix d'achat.
+- Prix de vente.
+- Évolution des prix.
+- Écart saisonnier.
+- Comparaison géographique.
+- Volumes disponibles.
+- Volumes achetés.
+- Volumes vendus.
+- Performance commerciale.
+
+## 10.8. Onglet 7 : Analyse des infrastructures
+
+- Avancement des constructions.
+- Capacités installées.
+- Capacités exploitables.
+- Disponibilité des équipements.
+- Nombre de pannes.
+- Durée des interruptions.
+- Maintenance réalisée.
+- Consommation énergétique.
+- Taux d'occupation des entrepôts.
+
+## 10.9. Onglet 8 : Analyse des formations
+
+- Sessions.
+- Participants uniques.
+- Présence.
+- Évaluations.
+- Compétences acquises.
+- Adoption des pratiques.
+- Répartition femmes et jeunes.
+- Comparaison des résultats avant et après formation.
+
+## 10.10. Onglet 9 : Statistiques avancées
+
+Mettre à disposition :
+
+- Statistiques descriptives.
+- Moyennes.
+- Médianes.
+- Écarts-types.
+- Distributions.
+- Corrélations.
+- Régressions.
+- Tests de différences.
+- Comparaisons entre sites.
+- Analyse temporelle.
+- Analyse avant/après.
+- Modèles multivariés lorsque les données le permettent.
+
+### Paramètres d'une analyse
+
+- Nom de l'analyse.
+- Jeu de données.
+- Population étudiée.
+- Variables.
+- Variable expliquée.
+- Variables explicatives.
+- Période.
+- Campagne.
+- Site.
+- Méthode.
+- Date d'exécution.
+- Auteur.
+- Résultats.
+- Limites.
+- Fichier exporté.
+
+Les résultats doivent être reproductibles. Il faut conserver la méthode, les filtres et la version des données utilisées.
+
+Une corrélation ne doit jamais être présentée automatiquement comme une relation de causalité. Une évaluation d'impact nécessite un dispositif méthodologique adapté.
+
+## 10.11. Onglet 10 : Rapports
+
+### Rapports programmatiques
+
+- Rapport mensuel.
+- Rapport trimestriel.
+- Rapport annuel.
+- Rapport final.
+- Rapport par site.
+- Rapport par campagne.
+- Rapport par composante.
+
+### Rapports thématiques
+
+- Production.
+- Rendements.
+- Pertes.
+- Producteurs.
+- Marchés.
+- Formations.
+- Infrastructures.
+- Qualité.
+- Commercialisation.
+- Analyses statistiques.
+- Qualité des données.
+
+### Générateur
+
+L'utilisateur choisit :
+- Type.
+- Période.
+- Campagne.
+- Site.
+- Culture.
+- Indicateurs.
+- Graphiques.
+- Commentaires.
+- Documents annexes.
+
+L'application récupère les résultats du moteur central.
+
+Le rapport conserve :
+- Référence.
+- Date de génération.
+- Auteur.
+- Filtres.
+- Version des données.
+- Version du modèle.
+- Statut.
+- Fichier.
+- Historique.
+
+Les rapports validés doivent rester accessibles tels qu'ils ont été produits.
+
+---
+
+# MODULE 11 — DOCUMENTS ET ADMINISTRATION
+
+## 11.1. Objectif
+
+Centraliser tous les documents, fichiers, utilisateurs, paramètres, référentiels, procédures techniques et éléments nécessaires à la continuité après la mission.
+
+## 11.2. Onglet 1 : Gestion documentaire
+
+### Catégories
+
+- Documents du programme.
+- Conventions.
+- Partenaires.
+- Sites.
+- Foncier.
+- Construction.
+- Équipements.
+- Producteurs.
+- Organisations.
+- Agriculture.
+- Collecte.
+- Achats.
+- Qualité.
+- Formation.
+- Commercialisation.
+- Rapports.
+- Administration.
+- Documentation technique.
+- Passation.
+
+### Champs
+
+- Identifiant document.
+- Titre.
+- Référence.
+- Catégorie.
+- Description.
+- Type de fichier.
+- Nom du fichier.
+- Version.
+- Date du document.
+- Date d'importation.
+- Auteur.
+- Responsable.
+- Statut.
+- Site lié.
+- Campagne liée.
+- Producteur lié.
+- Organisation liée.
+- Contrat lié.
+- Opération liée.
+- Confidentialité.
+- Fichier.
+- Historique.
+
+### Fonctionnalités
+
+- Importer.
+- Consulter.
+- Télécharger.
+- Rechercher.
+- Filtrer.
+- Classer.
+- Remplacer par une nouvelle version.
+- Archiver.
+- Associer à une fiche.
+- Gérer les droits.
+
+Les pièces jointes doivent pouvoir être consultées depuis leur fiche métier sans être téléversées une seconde fois.
+
+## 11.3. Onglet 2 : Utilisateurs
+
+### Informations
+
+- Identifiant.
+- Nom.
+- Prénom.
+- Email.
+- Fonction.
+- Téléphone professionnel.
+- Site d'affectation.
+- Rôle.
+- Date de création.
+- Statut.
+- Dernière connexion.
+
+### Actions
+
+- Créer un compte.
+- Modifier.
+- Désactiver.
+- Réactiver.
+- Réinitialiser l'accès selon les règles de sécurité.
+- Affecter un rôle.
+- Affecter un site.
+- Consulter l'historique d'activité.
+
+Les mots de passe ne doivent jamais être affichés ni enregistrés dans une table accessible aux administrateurs ordinaires.
+
+## 11.4. Onglet 3 : Rôles et permissions
+
+### Profils proposés
+
+- Direction.
+- Chef de projet.
+- Coordinateur régional.
+- Responsable de site.
+- Agent de collecte.
+- Analyste.
+- Responsable qualité.
+- Responsable technique.
+- Responsable approvisionnement.
+- Responsable entrepôt.
+- Responsable commercial.
+- Formateur.
+- Administrateur.
+
+### Permissions
+
+Pour chaque rubrique et sous-rubrique :
+
+- Consulter.
+- Créer.
+- Modifier.
+- Valider.
+- Archiver.
+- Supprimer lorsque autorisé.
+- Importer.
+- Exporter.
+- Administrer.
+
+Les permissions doivent pouvoir être limitées par site.
+
+Exemple : un agent de Podor-Fanaye peut créer des collectes pour son site sans accéder aux fiches personnelles des producteurs des autres sites.
+
+## 11.5. Onglet 4 : Référentiels
+
+Administrer les listes communes :
+
+- Sites.
+- Régions.
+- Départements.
+- Communes.
+- Produits.
+- Cultures.
+- Variétés.
+- Unités de mesure.
+- Campagnes.
+- Organisations.
+- Types de producteurs.
+- Infrastructures.
+- Équipements.
+- Qualités.
+- Calibres.
+- Motifs de pertes.
+- Types d'activités.
+- Types de formations.
+- Types de marchés.
+- Acheteurs.
+- Statuts.
+- Catégories documentaires.
+
+Les référentiels doivent conserver des identifiants stables. Le changement d'un libellé ne doit pas casser les relations existantes.
+
+## 11.6. Onglet 5 : Journal d'audit
+
+Enregistrer les actions importantes :
+
+- Création.
+- Modification.
+- Validation.
+- Rejet.
+- Archivage.
+- Importation.
+- Exportation sensible.
+- Modification des permissions.
+- Connexion.
+- Tentative d'accès refusée.
+- Modification d'un indicateur.
+- Modification d'un référentiel.
+
+### Champs
+
+- Identifiant.
+- Utilisateur.
+- Action.
+- Type d'objet.
+- Identifiant de l'objet.
+- Ancienne valeur lorsque pertinent.
+- Nouvelle valeur lorsque pertinent.
+- Date et heure.
+- Source.
+- Motif.
+- Résultat.
+
+Le journal ne doit pas être modifiable par les utilisateurs ordinaires.
+
+## 11.7. Onglet 6 : Documentation utilisateur
+
+Créer une bibliothèque de procédures :
+
+- Créer un utilisateur.
+- Ajouter un producteur.
+- Créer une organisation.
+- Enregistrer une parcelle.
+- Ouvrir une campagne.
+- Saisir une récolte.
+- Créer une collecte.
+- Valider une soumission.
+- Importer Excel.
+- Corriger une anomalie.
+- Générer un rapport.
+- Utiliser les analyses.
+- Enregistrer une réception.
+- Traiter un lot.
+- Gérer un stock.
+- Préparer une commande.
+- Ajouter un document.
+
+Chaque guide doit avoir :
+- Titre.
+- Module.
+- Description.
+- Procédure.
+- Captures d'écran.
+- Date.
+- Version.
+- Responsable de mise à jour.
+
+## 11.8. Onglet 7 : Documentation technique
+
+Conserver :
+
+- Architecture générale.
+- Schéma de base de données.
+- Relations entre les tables.
+- Dictionnaire de données.
+- Dictionnaire des indicateurs.
+- Technologies.
+- Dépôt de code.
+- Version de l'application.
+- Environnements.
+- URL.
+- Hébergement.
+- Configuration.
+- Services externes.
+- API.
+- Automatisations.
+- Stockage.
+- Procédures de mise à jour.
+- Contacts techniques.
+- Coûts et abonnements.
+- Licences.
+
+Les secrets et clés techniques ne doivent pas être stockés en clair dans les documents fonctionnels.
+
+## 11.9. Onglet 8 : Sauvegardes et restauration
+
+- Date de sauvegarde.
+- Type.
+- Périmètre.
+- Emplacement.
+- Statut.
+- Taille.
+- Version.
+- Responsable.
+- Test de restauration.
+- Résultat.
+
+Prévoir :
+- Sauvegarde de la base.
+- Sauvegarde des fichiers.
+- Sauvegarde du code.
+- Export intégral.
+- Procédure de restauration.
+- Tests réguliers.
+
+## 11.10. Onglet 9 : Passation
+
+Créer une vue de synthèse destinée à la personne qui reprend le projet.
+
+### Informations
+
+- État des quatre sites.
+- Activités terminées.
+- Activités en cours.
+- Activités en retard.
+- Décisions en attente.
+- Risques ouverts.
+- Incidents non résolus.
+- Données en attente de validation.
+- Dernière collecte.
+- Dernier rapport.
+- Campagnes ouvertes.
+- Formations planifiées.
+- Contrats en cours.
+- Lots en stock.
+- Commandes en cours.
+- Prochaines échéances.
+
+### Dossier de passation
+
+Générer un dossier comprenant :
+
+1. Présentation du projet.
+2. Architecture de l'application.
+3. État des données.
+4. Dictionnaire des données.
+5. Dictionnaire des indicateurs.
+6. Liste des utilisateurs et rôles.
+7. État des activités.
+8. Situation des sites.
+9. Liste des documents.
+10. Derniers rapports.
+11. Problèmes non résolus.
+12. Décisions en attente.
+13. Guides utilisateurs.
+14. Documentation technique.
+15. Procédures de sauvegarde.
+16. Procédures de maintenance.
+17. Informations de propriété et de transfert des accès.
+
+La passation doit pouvoir être générée à tout moment, pas uniquement à la fin de la mission.
+
+---
+
+# 4. MODÈLE DE DONNÉES ET RELATIONS ENTRE LES MODULES
+
+Cette section est essentielle. Les pages précédentes ne doivent pas fonctionner comme des fichiers Excel indépendants. Elles doivent utiliser les mêmes entités et identifiants.
+
+## 4.1. Principes du modèle relationnel
+
+Chaque entité importante dispose :
+
+- D'un identifiant technique unique.
+- D'un code métier lisible lorsque nécessaire.
+- D'une date de création.
+- D'un créateur.
+- D'une date de modification.
+- D'un modificateur.
+- D'un statut.
+- D'une source.
+- D'un historique.
+
+Les identifiants techniques doivent être stables et ne jamais dépendre du nom d'une personne, d'un site ou d'une culture.
+
+Les données ne doivent pas être copiées dans les autres tables pour faciliter les calculs. Il faut privilégier les relations par identifiants.
+
+## 4.2. Relations fondamentales
+
+### Projet et gouvernance
+
+- Un projet possède plusieurs composantes.
+- Une composante possède plusieurs objectifs et activités.
+- Un objectif peut être associé à plusieurs indicateurs.
+- Une activité peut produire plusieurs livrables.
+- Une activité peut générer plusieurs tâches.
+- Une réunion peut produire plusieurs décisions.
+- Une décision peut être associée à plusieurs tâches.
+- Un partenaire peut intervenir sur plusieurs composantes.
+- Une composante peut avoir plusieurs partenaires.
+
+Les relations plusieurs-à-plusieurs doivent utiliser des tables d'association.
+
+### Sites et infrastructures
+
+- Un site possède plusieurs infrastructures.
+- Une infrastructure possède plusieurs équipements.
+- Un site possède plusieurs responsables historiques.
+- Un équipement peut faire l'objet de plusieurs interventions de maintenance.
+- Une intervention concerne un équipement et un site.
+- Un site peut avoir plusieurs installations énergétiques.
+- Une installation énergétique peut fournir plusieurs relevés.
+
+### Producteurs et organisations
+
+- Un producteur peut participer à plusieurs campagnes.
+- Un producteur peut être associé à plusieurs parcelles.
+- Une organisation possède plusieurs membres.
+- Un producteur peut appartenir à plusieurs organisations si cela est confirmé.
+- Une organisation peut être rattachée à un site principal.
+- Un producteur peut avoir plusieurs formations.
+- Un producteur peut avoir plusieurs achats et récoltes.
+
+### Agriculture
+
+- Une campagne comporte plusieurs cultures et parcelles exploitées.
+- Une parcelle peut être utilisée dans plusieurs campagnes.
+- Une parcelle peut porter plusieurs cultures selon les pratiques.
+- Une culture de campagne possède plusieurs enregistrements de suivi.
+- Une parcelle peut produire plusieurs récoltes.
+- Une récolte appartient à une campagne, une culture et une parcelle.
+- Une récolte est reliée au producteur responsable de la parcelle.
+- Une récolte peut alimenter plusieurs opérations d'approvisionnement.
+
+### Collecte
+
+- Un formulaire possède plusieurs champs.
+- Un formulaire reçoit plusieurs soumissions.
+- Une soumission appartient à un utilisateur.
+- Une soumission peut être associée à un site et à une campagne.
+- Une soumission validée peut créer ou actualiser plusieurs enregistrements métier.
+- Une soumission est conservée dans l'historique.
+- Un import possède plusieurs lignes d'importation.
+- Chaque ligne peut être acceptée, rejetée ou ignorée.
+
+### Post-récolte
+
+- Une réception peut provenir d'un ordre d'achat.
+- Une réception concerne un ou plusieurs produits.
+- Une réception génère un ou plusieurs lots.
+- Un lot peut passer par plusieurs opérations de traitement.
+- Une opération de tri peut produire plusieurs sous-lots.
+- Un lot peut occuper plusieurs emplacements au cours du temps.
+- Un lot possède plusieurs mouvements de stock.
+- Un lot peut avoir plusieurs contrôles qualité.
+- Un lot peut faire l'objet de plusieurs pertes documentées.
+
+### Commercialisation
+
+- Un fournisseur peut avoir plusieurs contrats.
+- Un contrat possède plusieurs commandes ou livraisons selon le modèle retenu.
+- Un acheteur peut avoir plusieurs devis.
+- Un devis peut devenir une commande.
+- Une commande peut contenir plusieurs lignes de produits.
+- Une ligne de commande peut être approvisionnée par plusieurs lots.
+- Une livraison peut transporter plusieurs lots.
+- Une vente peut donner lieu à plusieurs paiements.
+- Une réclamation est liée à une livraison, une commande ou un lot.
+
+### Formation
+
+- Une formation possède plusieurs sessions.
+- Une session possède plusieurs participants.
+- Un participant peut suivre plusieurs sessions.
+- Une session possède plusieurs évaluations.
+- Une formation peut générer plusieurs suivis d'adoption.
+- Un participant est relié au producteur ou au salarié correspondant.
+
+### Documents
+
+- Un document peut être lié à un site.
+- Un document peut être lié à un producteur.
+- Un document peut être lié à une organisation.
+- Un document peut être lié à une activité.
+- Un document peut être lié à un contrat.
+- Un document peut être lié à un lot.
+- Un document peut être lié à un rapport.
+- Un document peut posséder plusieurs versions.
+
+Il faut utiliser une relation documentaire centralisée permettant d'associer un fichier à différents types d'entités sans dupliquer le fichier physique.
+
+## 4.3. Identifiants à prévoir
+
+Exemples de codes métier :
+
+| Entité | Exemple de format |
+|---|---|
+| Site | SITE-0001 |
+| Producteur | PROD-000001 |
+| Organisation | ORG-0001 |
+| Parcelle | PAR-000001 |
+| Campagne | CAMP-2026-01 |
+| Culture | CULT-000001 |
+| Récolte | REC-000001 |
+| Formation | FORM-0001 |
+| Session | SESS-0001 |
+| Fournisseur | FOUR-0001 |
+| Acheteur | ACH-0001 |
+| Achat | ACHT-000001 |
+| Réception | RECP-000001 |
+| Lot | LOT-000001 |
+| Mouvement de stock | MVST-000001 |
+| Commande client | CMD-000001 |
+| Livraison | LIV-000001 |
+| Équipement | EQP-000001 |
+| Maintenance | MAINT-000001 |
+| Document | DOC-000001 |
+| Rapport | RAP-000001 |
+
+Les exemples sont des formats proposés. Les identifiants techniques de la base doivent être générés indépendamment et rester immuables.
+
+## 4.4. Règles de suppression
+
+Il ne faut pas supprimer physiquement une donnée qui possède des opérations associées.
+
+Exemples :
+
+- Un producteur ayant des récoltes doit être archivé plutôt que supprimé.
+- Une campagne ayant des récoltes doit être clôturée.
+- Un lot ayant des mouvements ne doit pas être supprimé.
+- Une commande ayant donné lieu à une livraison doit être annulée ou clôturée selon les règles commerciales.
+- Un utilisateur désactivé doit conserver son historique.
+
+---
+
+# 5. DICTIONNAIRE CENTRAL DES INDICATEURS ET RÈGLES DE CALCUL
+
+## 5.1. Principe
+
+Un indicateur doit être défini une seule fois dans l'application.
+
+Le tableau de bord, les fiches de site, les analyses et les rapports utilisent le même calcul.
+
+Un indicateur possède :
+
+- Un code.
+- Un nom.
+- Une définition.
+- Une formule.
+- Une unité.
+- Une source.
+- Une période.
+- Une fréquence.
+- Des critères de validation.
+- Une méthode d'agrégation.
+- Un responsable de validation.
+
+## 5.2. Indicateurs agricoles
+
+### Production totale
+
+Somme des quantités récoltées et validées pour le périmètre sélectionné.
+
+Il faut préciser si les quantités sont exprimées en kg ou en tonnes.
+
+### Rendement
+
+Production récoltée divisée par superficie récoltée.
+
+Le dénominateur doit être validé par l'équipe de suivi-évaluation.
+
+### Superficie emblavée
+
+Somme des superficies cultivées validées pour une campagne et un périmètre donné.
+
+Les parcelles ne doivent pas être comptées plusieurs fois si elles ont été saisies dans plusieurs formulaires.
+
+### Superficie récoltée
+
+Somme des superficies effectivement récoltées.
+
+### Taux d'atteinte d'objectif
+
+Réalisation validée divisée par la cible, multipliée par 100.
+
+Si la cible est nulle ou absente, afficher « Non calculable ».
+
+## 5.3. Indicateurs de pertes
+
+### Quantité perdue
+
+Somme des pertes documentées pour une étape donnée.
+
+### Taux de pertes
+
+Quantité perdue à une étape divisée par la quantité entrée dans cette étape, multipliée par 100.
+
+La définition doit être adaptée au protocole de mesure du projet.
+
+### Pertes cumulées
+
+Ne pas additionner directement les taux de pertes des différentes étapes.
+
+Il faut utiliser les quantités réellement sorties de chaque étape et éviter de comptabiliser deux fois une même quantité.
+
+## 5.4. Indicateurs de stockage
+
+### Stock théorique
+
+Stock initial + entrées validées - sorties validées + ajustements validés.
+
+### Taux d'occupation
+
+Volume occupé divisé par capacité utile.
+
+### Durée de stockage
+
+Date de sortie moins date d'entrée.
+
+Pour un lot encore en stock, calculer une durée à la date de consultation, tout en conservant la distinction entre durée actuelle et durée finale.
+
+## 5.5. Indicateurs commerciaux
+
+### Quantité achetée
+
+Somme des quantités nettes acceptées et achetées.
+
+### Prix moyen d'achat pondéré
+
+Montant total des achats divisé par quantité totale achetée.
+
+Il est préférable au calcul d'une simple moyenne des prix unitaires lorsque les quantités varient.
+
+### Quantité vendue
+
+Somme des quantités associées aux ventes confirmées selon la définition commerciale validée.
+
+### Chiffre d'affaires
+
+Somme des quantités facturées multipliées par les prix applicables, après prise en compte des réductions et avoirs selon la règle comptable adoptée.
+
+### Marge
+
+Le calcul de marge doit distinguer les coûts directs, les coûts logistiques, les pertes et les coûts de stockage. Les règles d'imputation doivent être validées par la direction financière.
+
+## 5.6. Indicateurs de formation
+
+### Participants uniques
+
+Nombre de personnes distinctes ayant participé à au moins une session sur la période.
+
+### Taux de présence
+
+Présences effectivement enregistrées divisées par présences attendues.
+
+### Taux d'adoption
+
+Nombre de bénéficiaires évalués ayant adopté la pratique divisée par le nombre de bénéficiaires évalués pour cette pratique.
+
+Ne pas utiliser le nombre total de producteurs comme dénominateur lorsque seule une partie d'entre eux a été évaluée.
+
+## 5.7. Actualisation
+
+Chaque indicateur doit afficher :
+
+- La date de dernière mise à jour.
+- Le statut de validation.
+- La période couverte.
+- La campagne.
+- Les filtres.
+- La version de la formule.
+
+Les rapports historiques doivent conserver leur état au moment de leur validation.
+
+---
+
+# 6. CIRCUITS OPÉRATIONNELS DE L'APPLICATION
+
+## 6.1. Circuit de collecte
+
+1. L'administrateur publie un formulaire.
+2. L'agent reçoit les droits d'accès.
+3. L'agent renseigne le formulaire.
+4. Le formulaire est sauvegardé en brouillon.
+5. Le formulaire est transmis.
+6. Le responsable reçoit une notification.
+7. Il contrôle les données.
+8. Il valide ou demande une correction.
+9. Les données validées alimentent la base.
+10. Les indicateurs concernés sont actualisés.
+11. L'historique de la soumission est conservé.
+
+## 6.2. Circuit d'importation Excel
+
+1. Téléversement.
+2. Sélection de la table cible.
+3. Correspondance des colonnes.
+4. Prévisualisation.
+5. Contrôle de cohérence.
+6. Rapport d'anomalies.
+7. Correction ou rejet.
+8. Validation.
+9. Intégration.
+10. Archivage du fichier original et du rapport d'import.
+
+## 6.3. Circuit agricole
+
+1. Enregistrement du producteur.
+2. Enregistrement de l'organisation.
+3. Création de la parcelle.
+4. Création de la campagne.
+5. Affectation d'une culture à la parcelle.
+6. Saisie des intrants.
+7. Suivi de la culture.
+8. Prévision de récolte.
+9. Enregistrement de la récolte.
+10. Contrôle des quantités.
+11. Validation.
+12. Mise à jour des analyses.
+
+## 6.4. Circuit d'approvisionnement
+
+1. Identification d'un besoin d'achat.
+2. Consultation des producteurs disponibles.
+3. Prévision des volumes.
+4. Négociation.
+5. Création du contrat.
+6. Création de la commande d'achat.
+7. Planification de la livraison.
+8. Réception physique.
+9. Pesée.
+10. Contrôle qualité.
+11. Détermination de la quantité acceptée.
+12. Création du ou des lots.
+13. Suivi du paiement.
+14. Actualisation des données d'approvisionnement.
+
+## 6.5. Circuit post-récolte
+
+1. Réception du produit.
+2. Attribution d'une référence de lot.
+3. Inspection.
+4. Séchage.
+5. Tri.
+6. Calibrage.
+7. Création de sous-lots si nécessaire.
+8. Conditionnement.
+9. Contrôle final.
+10. Mise en stockage.
+11. Enregistrement de l'emplacement.
+12. Suivi de la température et de l'humidité.
+13. Inventaires.
+14. Sortie ou transfert.
+15. Clôture du lot.
+
+## 6.6. Circuit commercial
+
+1. Enregistrement de l'acheteur.
+2. Réception de sa demande.
+3. Vérification de la disponibilité.
+4. Création d'un devis.
+5. Validation du devis.
+6. Création de la commande.
+7. Réservation des lots.
+8. Préparation.
+9. Contrôle de qualité avant expédition.
+10. Transport.
+11. Livraison.
+12. Confirmation de réception.
+13. Facturation ou rapprochement selon le système financier utilisé.
+14. Suivi des paiements.
+15. Clôture de la commande.
+
+## 6.7. Circuit de production d'un rapport
+
+1. Sélection du modèle.
+2. Sélection de la période.
+3. Sélection des filtres.
+4. Extraction des indicateurs officiels.
+5. Production des tableaux.
+6. Production des graphiques.
+7. Ajout des commentaires.
+8. Prévisualisation.
+9. Validation.
+10. Génération du PDF ou Excel.
+11. Archivage.
+12. Conservation de la version des données utilisée.
+
+---
+
+# 7. RÔLES, UTILISATEURS ET DROITS D'ACCÈS
+
+## 7.1. Règles générales
+
+Chaque utilisateur doit avoir un compte individuel.
+
+Les droits doivent être définis selon :
+- Le rôle.
+- Le site.
+- Le module.
+- Le type d'action.
+- La confidentialité de la donnée.
+
+## 7.2. Matrice des droits proposée
+
+| Profil | Consultation | Saisie | Modification | Validation | Administration |
+|---|---|---|---|---|---|
+| Direction | Globale | Limitée | Selon autorisation | Rapports et engagements | Non |
+| Chef de projet | Globale | Oui | Oui | Pilotage et livrables | Partielle |
+| Coordinateur régional | Zone autorisée | Oui | Oui | Selon délégation | Non |
+| Responsable de site | Son site | Oui | Oui | Collecte de son site | Non |
+| Agent de collecte | Données autorisées | Oui | Brouillons | Non | Non |
+| Analyste | Données autorisées | Analyses | Corrections autorisées | Qualité des analyses | Non |
+| Responsable qualité | Sites autorisés | Contrôles | Contrôles | Qualité | Non |
+| Responsable technique | Sites autorisés | Maintenance | Maintenance | Interventions | Non |
+| Responsable approvisionnement | Données commerciales | Oui | Oui | Selon délégation | Non |
+| Responsable entrepôt | Stocks autorisés | Oui | Mouvements | Mouvements | Non |
+| Responsable commercial | Données commerciales | Oui | Oui | Commandes selon délégation | Non |
+| Formateur | Formations | Oui | Oui | Présences selon délégation | Non |
+| Administrateur | Selon besoin | Oui | Oui | Configuration | Oui |
+
+Cette matrice doit être configurable. Un profil ne doit pas automatiquement obtenir tous les droits simplement parce qu'il porte un intitulé de fonction.
+
+## 7.3. Accès par site
+
+Un coordinateur affecté à Podor-Fanaye ne doit pas automatiquement voir les données confidentielles de tous les autres sites.
+
+La direction et le chef de projet disposent d'une visibilité globale selon les règles internes.
+
+## 7.4. Données sensibles
+
+Les données personnelles, coordonnées privées et éventuelles informations sociales doivent faire l'objet de permissions distinctes.
+
+Les exports doivent être contrôlés, notamment pour les informations personnelles.
+
+---
+
+# 8. EXPÉRIENCE TYPE EXCEL ET GESTION CRUD
+
+## 8.1. Objectif
+
+L'application doit offrir une expérience suffisamment proche d'Excel pour que les équipes puissent abandonner progressivement leurs fichiers de travail.
+
+## 8.2. Composants du tableur
+
+- Barre de recherche.
+- Filtres multicritères.
+- Tri par colonne.
+- Pagination.
+- Gestion des colonnes.
+- Modification directe.
+- Ajout de ligne.
+- Suppression autorisée.
+- Archivage.
+- Copier-coller.
+- Sélection multiple.
+- Modification en masse.
+- Import.
+- Export.
+- Historique.
+
+## 8.3. Validation à la saisie
+
+Un champ de quantité doit accepter un nombre et une unité autorisés.
+
+Un champ de date doit respecter le format choisi.
+
+Un champ de site doit utiliser la liste des sites de référence.
+
+Un champ producteur doit sélectionner un identifiant existant ou proposer une création contrôlée.
+
+Un champ de statut doit utiliser les statuts prévus dans le système.
+
+## 8.4. Enregistrement des modifications
+
+Une modification directe ne doit pas être considérée comme définitivement validée si la table concernée impose une validation.
+
+L'application doit pouvoir enregistrer :
+- La valeur initiale.
+- La valeur corrigée.
+- Le motif.
+- L'auteur.
+- La date.
+- La validation.
+- La nouvelle version.
+
+## 8.5. Vues sauvegardées
+
+Chaque utilisateur peut, selon ses droits, sauvegarder une vue :
+- Mes producteurs.
+- Parcelles de ma zone.
+- Collectes en attente.
+- Récoltes de la campagne.
+- Lots en stockage.
+- Activités en retard.
+
+Une vue sauvegardée ne crée pas une nouvelle table. Elle mémorise uniquement les paramètres de consultation.
+
+---
+
+# 9. FONCTIONNEMENT HORS CONNEXION ET SYNCHRONISATION
+
+## 9.1. Objectif
+
+Les utilisateurs doivent pouvoir travailler sur les sites même lorsque la connexion Internet est absente ou instable.
+
+## 9.2. Fonctionnement attendu
+
+- Accès aux formulaires déjà téléchargés.
+- Saisie hors connexion.
+- Sauvegarde locale.
+- Ajout de photos selon les limites de stockage.
+- Marquage des formulaires en attente.
+- Synchronisation lorsque le réseau revient.
+- Confirmation de la synchronisation.
+- Gestion des conflits.
+
+## 9.3. Règles de synchronisation
+
+Chaque soumission doit posséder :
+- Un identifiant unique généré localement.
+- Un identifiant utilisateur.
+- Une date de création.
+- Une date de transmission.
+- Un statut de synchronisation.
+- Un numéro de version.
+
+La synchronisation ne doit pas créer deux fois le même formulaire.
+
+Si deux utilisateurs modifient simultanément un enregistrement, l'application doit détecter le conflit et demander une décision selon la règle de gestion définie.
+
+Un conflit ne doit pas être résolu automatiquement par un écrasement silencieux.
+
+## 9.4. Limites à prévoir
+
+Les fonctionnalités dépendant de données en temps réel, comme les stocks partagés, les réservations ou les alertes de température, doivent exiger une synchronisation avant confirmation définitive.
+
+---
+
+# 10. ARCHITECTURE TECHNIQUE RECOMMANDÉE
+
+## 10.1. Interface
+
+Technologie proposée :
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Bibliothèque de composants cohérente.
+- ECharts pour les graphiques.
+- Leaflet pour les cartes.
+- PWA pour les usages hors connexion.
+
+Lovable peut être utilisé pour construire et faire évoluer cette interface, mais le code doit rester transférable et compréhensible.
+
+## 10.2. Base de données
+
+Supabase avec PostgreSQL.
+
+Fonctions :
+- Tables relationnelles.
+- Clés primaires.
+- Clés étrangères.
+- Contraintes.
+- Index.
+- Authentification.
+- Gestion des droits.
+- Stockage.
+- Journalisation.
+- Fonctions SQL.
+
+## 10.3. Calculs et analyses
+
+Python peut être utilisé pour :
+- Nettoyage.
+- Agrégation.
+- Contrôle.
+- Statistiques descriptives.
+- Corrélations.
+- Régressions.
+- Tests.
+- Exports.
+
+Bibliothèques possibles :
+- pandas.
+- NumPy.
+- SciPy.
+- statsmodels.
+- openpyxl.
+
+R peut être ajouté comme environnement d'analyse spécialisé, si les méthodes ou livrables demandés le justifient.
+
+Il n'est pas nécessaire d'intégrer simultanément un moteur Stata, R et Power BI pour obtenir une plateforme statistique fonctionnelle.
+
+## 10.4. Imports et exports
+
+Excel :
+- Import.
+- Export.
+- Modèles.
+- Rapports d'import.
+- Gestion des erreurs.
+
+PDF :
+- Rapports.
+- Documents.
+- États de situation.
+- Dossiers de passation.
+
+CSV :
+- Export de données.
+- Transmission.
+- Sauvegarde.
+- Interopérabilité.
+
+## 10.5. Gestion documentaire
+
+Les fichiers doivent être stockés dans un service de stockage sécurisé.
+
+La base de données conserve leurs métadonnées, leurs références et les relations avec les objets métier.
+
+Il ne faut pas enregistrer de gros fichiers directement dans les champs de la base relationnelle.
+
+## 10.6. Sécurité
+
+- Authentification individuelle.
+- Autorisations côté serveur.
+- Politiques d'accès par rôle et par site.
+- Protection des fichiers.
+- Journal d'audit.
+- Sauvegardes.
+- Gestion sécurisée des secrets.
+- Protection contre les accès non autorisés.
+- HTTPS.
+- Limitation des exports sensibles.
+- Procédures de désactivation de compte.
+
+Les permissions ne doivent jamais dépendre uniquement de ce qui est affiché ou masqué dans l'interface. Elles doivent être appliquées dans la base ou le backend.
+
+---
+
+# 11. EXIGENCES DE QUALITÉ, DE COHÉRENCE ET DE CONTINUITÉ
+
+## 11.1. Source unique de vérité
+
+Il ne doit exister qu'une seule fiche officielle par producteur, une seule fiche officielle par site et une seule définition par indicateur.
+
+## 11.2. Calculs centraux
+
+Les calculs des indicateurs doivent être exécutés dans le backend ou dans des objets centralisés de base de données.
+
+Les pages ne doivent pas contenir chacune leur propre formule de rendement, de pertes ou de production.
+
+## 11.3. Historique
+
+Les données modifiées doivent conserver les versions importantes.
+
+Les rapports validés doivent être figés avec leur période et leur version de référence.
+
+## 11.4. Complétude
+
+L'application doit pouvoir signaler :
+
+- Tables incomplètes.
+- Collectes non validées.
+- Référentiels manquants.
+- Champs obligatoires non renseignés.
+- Relations sans correspondance.
+- Données anciennes.
+- Données incohérentes.
+
+## 11.5. Documentation permanente
+
+Chaque fonctionnalité importante doit disposer d'une procédure utilisateur.
+
+Chaque table doit posséder un dictionnaire.
+
+Chaque indicateur doit disposer d'une formule documentée.
+
+Chaque automatisation doit être décrite.
+
+Chaque intégration externe doit avoir une procédure de maintenance.
+
+## 11.6. Propriété et transfert
+
+Les éléments suivants doivent être sous le contrôle d'AFRICOOL ou de l'entité expressément désignée :
+
+- Code source.
+- Dépôt de code.
+- Application de production.
+- Base de données.
+- Stockage documentaire.
+- Comptes d'administration.
+- Domaine.
+- Hébergement.
+- Sauvegardes.
+- API et intégrations.
+- Documentation.
+
+Le développeur ou le prestataire ne doit pas être l'unique détenteur des accès de production.
+
+---
+
+# 12. PRIORISATION DE LA CONSTRUCTION
+
+L'architecture doit être complète dès le départ, mais les fonctionnalités ne doivent pas toutes être développées simultanément.
+
+## Phase 1 — Socle indispensable
+
+- Authentification.
+- Gestion des utilisateurs.
+- Référentiel des sites.
+- Fiche projet.
+- Producteurs.
+- Organisations.
+- Campagnes.
+- Parcelles.
+- Cultures.
+- Banque de données.
+- Formulaires.
+- Imports Excel.
+- Contrôles.
+- Dictionnaire des données.
+- Moteur d'indicateurs.
+- Tableau de bord.
+
+## Phase 2 — Suivi agricole et évaluation
+
+- Production.
+- Superficies.
+- Rendements.
+- Prévisions.
+- Pertes.
+- Prix.
+- Circuits de commercialisation.
+- Formations.
+- Indicateurs sociaux.
+- Comparaisons entre sites.
+- Analyses statistiques.
+- Rapports.
+
+## Phase 3 — Infrastructures et opérations post-récolte
+
+- Travaux.
+- Infrastructures.
+- Équipements.
+- Énergie.
+- Maintenance.
+- Réceptions.
+- Contrôles qualité.
+- Lots.
+- Séchage.
+- Tri.
+- Calibrage.
+- Conditionnement.
+- Stocks.
+- Températures.
+- Historique des mouvements.
+
+## Phase 4 — Exploitation commerciale
+
+- Fournisseurs.
+- Engagements.
+- Achats.
+- Paiements.
+- Acheteurs.
+- Devis.
+- Commandes.
+- Ventes.
+- Livraisons.
+- Réclamations.
+- Coûts d'exploitation.
+- Rentabilité.
+
+## Phase 5 — Transmission et continuité
+
+- Guides.
+- Documentation technique.
+- Formation des utilisateurs.
+- Sauvegarde.
+- Restauration.
+- Tests de sécurité.
+- Vérification des indicateurs.
+- Export intégral.
+- Dossier de passation.
+
+---
+
+# 13. CONDITIONS DE VALIDATION ET CRITÈRES DE RECETTE
+
+L'application ne doit pas être considérée comme terminée uniquement parce que les pages s'affichent correctement.
+
+Chaque fonctionnalité doit être testée.
+
+## 13.1. Test de création et de modification
+
+- Créer un producteur.
+- Créer une organisation.
+- Associer un producteur à une organisation.
+- Créer une parcelle.
+- Créer une campagne.
+- Enregistrer une récolte.
+- Modifier une donnée.
+- Vérifier l'historique.
+
+Résultat attendu : les relations restent cohérentes et aucun doublon n'est créé.
+
+## 13.2. Test d'import Excel
+
+- Importer un fichier valide.
+- Importer un fichier avec doublons.
+- Importer un fichier avec des colonnes manquantes.
+- Importer des dates incorrectes.
+- Importer des identifiants inconnus.
+
+Résultat attendu : les anomalies sont détectées avant intégration et les données incorrectes ne contaminent pas la base.
+
+## 13.3. Test de calcul des indicateurs
+
+Créer des données de test connues et vérifier manuellement :
+
+- Production.
+- Rendement.
+- Superficie.
+- Pertes.
+- Stock.
+- Prix moyen.
+- Taux d'atteinte des objectifs.
+
+Comparer les résultats entre :
+- Tableau de bord.
+- Fiche site.
+- Analyses.
+- Rapport PDF.
+- Export Excel.
+
+Résultat attendu : mêmes filtres, mêmes périodes, mêmes données de référence et mêmes résultats.
+
+## 13.4. Test de traçabilité
+
+Créer un producteur, une parcelle, une récolte, un achat, une réception, un lot, une entrée en stock, une commande et une livraison.
+
+Résultat attendu : il est possible de retrouver toute la chaîne à partir du producteur ou du lot.
+
+## 13.5. Test des permissions
+
+Tester chaque rôle sur les différents modules et sur les différents sites.
+
+Résultat attendu : aucun utilisateur ne peut accéder à une opération non autorisée en contournant l'interface.
+
+## 13.6. Test hors connexion
+
+- Ouvrir un formulaire.
+- Couper la connexion.
+- Effectuer une saisie.
+- Fermer et rouvrir l'application.
+- Restaurer la connexion.
+- Synchroniser.
+
+Résultat attendu : les données sont conservées et transmises une seule fois.
+
+## 13.7. Test de sauvegarde
+
+- Réaliser une sauvegarde.
+- Créer une donnée de test.
+- Simuler une restauration dans un environnement de test.
+- Vérifier les tables.
+- Vérifier les fichiers.
+- Vérifier les relations.
+
+Résultat attendu : les données et les documents peuvent être restaurés.
+
+---
+
+# 14. POINTS À FAIRE VALIDER PAR AFRICOOL AVANT LE DÉVELOPPEMENT DÉFINITIF
+
+Certains éléments ne doivent pas être supposés par le développeur.
+
+Les questions suivantes doivent être documentées.
+
+## Données agricoles
+
+- Quelle est la définition officielle de la superficie emblavée ?
+- Le rendement est-il calculé sur la superficie emblavée ou récoltée ?
+- Quelles unités sont utilisées ?
+- Comment sont mesurées les pertes ?
+- Quelles cultures doivent être suivies au-delà de l'oignon ?
+- Existe-t-il un référentiel officiel des variétés ?
+
+## Producteurs
+
+- Quel identifiant est utilisé aujourd'hui ?
+- Les producteurs sont-ils rattachés à une organisation unique ou plusieurs ?
+- Quelles informations personnelles sont autorisées ?
+- Existe-t-il déjà une base historique ?
+
+## Prix et approvisionnement
+
+- Quelles sources de prix sont reconnues ?
+- Les prix sont-ils collectés quotidiennement, hebdomadairement ou mensuellement ?
+- Les achats directs sont-ils déjà actifs ?
+- Existe-t-il des contrats types ?
+- Comment sont calculées les quantités payables ?
+
+## Post-récolte
+
+- Quelles opérations sont effectivement réalisées sur les sites ?
+- Quels critères de qualité sont utilisés ?
+- Quels calibres sont définis ?
+- Quels sont les protocoles de séchage ?
+- Quelles pertes sont mesurées ?
+- Quelles unités de conditionnement sont utilisées ?
+
+## Entrepôts
+
+- Quelles sont les capacités réellement installées ?
+- Quelles chambres sont opérationnelles ?
+- Quels produits peuvent être conservés ?
+- Quels seuils de température et d'humidité sont validés ?
+- Les capteurs sont-ils connectés ?
+- Existe-t-il des logiciels d'exploitation déjà prévus ?
+
+## Commercialisation
+
+- Quels types d'acheteurs sont ciblés ?
+- Existe-t-il déjà une politique de tarification ?
+- Le suivi des paiements doit-il être intégré ?
+- Un logiciel commercial ou comptable existe-t-il déjà ?
+- Qui valide les ventes ?
+
+## Gestion du programme
+
+- Existe-t-il un cadre logique officiel ?
+- Quels sont les indicateurs contractuels ?
+- Quels sont les rapports obligatoires ?
+- Qui valide les indicateurs ?
+- Quel est le niveau d'accès autorisé pour chaque partenaire ?
+
+---
+
+# 15. SOURCES ET DOCUMENTS DE RÉFÉRENCE
+
+La conception doit tenir compte des documents suivants :
+
+1. [Site officiel AFRICOOL](https://www.africool.sn/) : activité, modèle de stockage frigorifique, approvisionnement et commercialisation.
+2. [Offre d'Analyste de données AFRICOOL](https://sn.linkedin.com/jobs/view/analyste-de-donn%C3%A9es-at-africool-4490596564) : périmètre de la mission, quatre sites, cultures, collecte, indicateurs et livrables.
+3. [Off-Grid Europe — Much Cooler](https://offgrideurope.com/products/much-cooler) : informations techniques sur les solutions de conservation frigorifique solaire.
+4. Les termes de référence complets, le cadre logique, les documents techniques, les modèles de collecte et les fichiers Excel internes qui devront être obtenus auprès d'AFRICOOL avant la validation définitive du modèle de données.
+
+---
+
+# 16. RÉSULTAT FINAL ATTENDU
+
+À la fin du développement, AFRICOOL doit disposer d'une seule plateforme permettant :
+
+- De gérer le programme et ses objectifs.
+- De gérer les quatre sites et leurs infrastructures.
+- De gérer les producteurs et organisations.
+- De suivre les campagnes agricoles.
+- De collecter les informations sur le terrain.
+- De remplacer les fichiers Excel dispersés.
+- D'importer et d'exporter des données.
+- De contrôler et de valider les informations.
+- De suivre les productions, rendements et pertes.
+- De suivre les prix et l'approvisionnement.
+- De suivre les opérations post-récolte.
+- De gérer les lots et les stocks.
+- De surveiller les installations et les équipements.
+- De suivre les formations et les bénéficiaires.
+- De produire des analyses statistiques.
+- De générer des rapports.
+- De conserver tous les documents.
+- De suivre les activités et les décisions.
+- De gérer les utilisateurs et les accès.
+- De sauvegarder et restaurer les données.
+- De préparer une passation complète.
+
+**Principe final : une information est enregistrée une seule fois, reliée aux autres informations nécessaires, contrôlée, validée et réutilisée dans tous les espaces de l'application. Un indicateur possède une formule officielle et un calcul central. Un document possède un emplacement de stockage unique et peut être consulté depuis plusieurs fiches.**
+
+Le système doit rester fonctionnel après la fin de la mission. Une nouvelle personne doit pouvoir comprendre les données, poursuivre les collectes, gérer les activités, consulter les analyses, exploiter les documents et administrer l'application sans dépendre du développeur initial.
+
+**La réussite du projet ne se mesure donc pas au nombre de pages développées, mais à la capacité d'AFRICOOL à gérer l'ensemble de ses informations et de ses opérations dans un système unique, cohérent, documenté, sécurisé et durable.**

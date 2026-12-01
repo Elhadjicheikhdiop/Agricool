@@ -1,0 +1,8 @@
+{
+  "name": "Remix AgriSuivi — Tableau de bord de suivi de projet agricole",
+  "description": "Tableau de bord de pilotage AFRICOOL : suivi des pertes post-récolte, production agricole (oignon, tomate, pomme de terre), 4 sites au Sénégal, indicateurs contractuels et qualité des données.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

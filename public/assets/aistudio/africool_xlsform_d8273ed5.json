@@ -1,0 +1,4624 @@
+{
+  "type": "survey",
+  "name": "data",
+  "title": "AFRICOOL : collecte de la banque de données",
+  "id_string": "africool_collecte",
+  "sms_keyword": "africool_collecte",
+  "default_language": "Français (fr)",
+  "children": [
+    {
+      "type": "start",
+      "name": "start"
+    },
+    {
+      "type": "end",
+      "name": "end"
+    },
+    {
+      "type": "today",
+      "name": "today"
+    },
+    {
+      "type": "deviceid",
+      "name": "deviceid"
+    },
+    {
+      "type": "group",
+      "name": "g_consent",
+      "label": {
+        "Français (fr)": "Début de la collecte"
+      },
+      "children": [
+        {
+          "type": "note",
+          "name": "n_intro",
+          "label": {
+            "Français (fr)": "**Banque de données AFRICOOL : collecte terrain**\nDurée estimée : 25 à 40 minutes. Les réponses se sauvegardent en brouillon et peuvent être envoyées plus tard si le réseau manque."
+          }
+        },
+        {
+          "type": "select one",
+          "name": "consent",
+          "label": {
+            "Français (fr)": "Le répondant (ou le responsable d'organisation) a-t-il donné son accord oral pour l'enquête ?"
+          },
+          "hint": {
+            "Français (fr)": "Lisez la phrase d'information du projet avant de commencer."
+          },
+          "bind": {
+            "required": "yes",
+            "jr:requiredMsg": {
+              "Français (fr)": "Sans accord du répondant, il est impossible de continuer."
+            }
+          },
+          "control": {
+            "appearance": "horizontal-compact"
+          },
+          "parameters": {},
+          "itemset": "oui_non",
+          "list_name": "oui_non",
+          "choices": [
+            {
+              "name": "oui",
+              "label": {
+                "Français (fr)": "Oui"
+              }
+            },
+            {
+              "name": "non",
+              "label": {
+                "Français (fr)": "Non"
+              }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "name": "n_refus",
+          "label": {
+            "Français (fr)": "Sans accord, arrêtez ici et enregistrez le formulaire tel quel."
+          },
+          "bind": {
+            "relevant": "${consent}='non'"
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "g_ident",
+      "label": {
+        "Français (fr)": "1. Identification de la collecte"
+      },
+      "bind": {
+        "relevant": "${consent}='oui'"
+      },
+      "children": [
+        {
+          "type": "text",
+          "name": "enqueteur_nom",
+          "label": {
+            "Français (fr)": "Nom de l'enquêteur ou du coordinateur"
+          },
+          "bind": {
+            "required": "yes",
+            "constraint": "string-length(normalize-space(.)) >= 3",
+            "jr:constraintMsg": {
+              "Français (fr)": "Saisissez au moins 3 caractères."
+            }
+          }
+        },
+        {
+          "type": "select one",
+          "name": "type_collecte",
+          "label": {
+            "Français (fr)": "Mode de collecte"
+          },
+          "hint": {
+            "Français (fr)": "« Remontée » : les données viennent d'un responsable de zone, saisies ici ou importées ensuite."
+          },
+          "bind": {
+            "required": "yes"
+          },
+          "control": {
+            "appearance": "minimal"
+          },
+          "parameters": {},
+          "itemset": "types_collecte",
+          "list_name": "types_collecte",
+          "choices": [
+            {
+              "name": "terrain",
+              "label": {
+                "Français (fr)": "Collecte directe sur le terrain"
+              }
+            },
+            {
+              "name": "remontee",
+              "label": {
+                "Français (fr)": "Remontée d'un responsable de zone"
+              }
+            }
+          ]
+        },
+        {
+          "type": "date",
+          "name": "date_visite",
+          "label": {
+            "Français (fr)": "Date de la visite ou de la remontée"
+          },
+          "bind": {
+            "required": "yes",
+            "constraint": ". <= today() and . >= today() - 120",
+            "jr:constraintMsg": {
+              "Français (fr)": "La date ne peut pas être dans le futur ni dater de plus de 120 jours."
+            }
+          },
+          "default": "today()",
+          "_dynamic_default": true,
+          "actions": [
+            {
+              "name": "setvalue",
+              "event": "odk-instance-first-load"
+            }
+          ]
+        },
+        {
+          "type": "select one",
+          "name": "campagne",
+          "label": {
+            "Français (fr)": "Campagne agricole concernée"
+          },
+          "bind": {
+            "required": "yes"
+          },
+          "control": {
+            "appearance": "minimal"
+          },
+          "parameters": {},
+          "itemset": "campagnes",
+          "list_name": "campagnes",
+          "choices": [
+            {
+              "name": "camp_2025_2026",
+              "label": {
+                "Français (fr)": "Campagne 2025-2026"
+              }
+            },
+            {
+              "name": "camp_2026_2027",
+              "label": {
+                "Français (fr)": "Campagne 2026-2027"
+              }
+            }
+          ]
+        },
+        {
+          "type": "select one",
+          "name": "site",
+          "label": {
+            "Français (fr)": "Site"
+          },
+          "bind": {
+            "required": "yes"
+          },
+          "control": {
+            "appearance": "minimal"
+          },
+          "parameters": {},
+          "itemset": "sites",
+          "list_name": "sites",
+          "choices": [
+            {
+              "name": "podor_fanaye",
+              "label": {
+                "Français (fr)": "Podor-Fanaye"
+              }
+            },
+            {
+              "name": "thies_ngomene",
+              "label": {
+                "Français (fr)": "Thiès-Ngomène"
+              }
+            },
+            {
+              "name": "louga_potou",
+              "label": {
+                "Français (fr)": "Louga-Potou"
+              }
+            },
+            {
+              "name": "thieppe",
+              "label": {
+                "Français (fr)": "Thieppe"
+              }
+            }
+          ]
+        },
+        {
+          "type": "calculate",
+          "name": "site_nom",
+          "bind": {
+            "calculate": "jr:choice-name(${site},'${site}')"
+          }
+        },
+        {
+          "type": "text",
+          "name": "localite",
+          "label": {
+            "Français (fr)": "Localité ou village"
+          },
+          "bind": {
+            "required": "yes"
+          }
+        },
+        {
+          "type": "select one",
+          "name": "repondant_role",
+          "label": {
+            "Français (fr)": "Fonction du répondant"
+          },
+          "bind": {
+            "required": "yes"
+          },
+          "control": {
+            "appearance": "minimal"
+          },
+          "parameters": {},
+          "itemset": "roles",
+          "list_name": "roles",
+          "choices": [
+            {
+              "name": "chef_site",
+              "label": {
+                "Français (fr)": "Chef de site"
+              }
+            },
+            {
+              "name": "president_org",
+              "label": {
+                "Français (fr)": "Président ou responsable d'organisation"
+              }
+            },
+            {
+              "name": "coordinateur",
+              "label": {
+                "Français (fr)": "Coordinateur régional"
+              }
+            },
+            {
+              "name": "technicien",
+              "label": {
+                "Français (fr)": "Technicien agricole"
+              }
+            },
+            {
+              "name": "producteur",
+              "label": {
+                "Français (fr)": "Producteur"
+              }
+            },
+            {
+              "name": "autre",
+              "label": {
+                "Français (fr)": "Autre"
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "name": "repondant_role_autre",
+          "label": {
+            "Français (fr)": "Précisez la fonction"
+          },
+          "bind": {
+            "required": "yes",
+            "relevant": "${repondant_role}='autre'"
+          }
+        },
+        {
+          "type": "text",
+          "name": "repondant_tel",
+          "label": {
+            "Français (fr)": "Téléphone du répondant (facultatif)"
+          },
+          "hint": {
+            "Français (fr)": "Format attendu : 77XXXXXXX (préfixe +221 accepté)."
+          },
+          "bind": {
+            "constraint": "regex(., '^(\\+221)?(70|75|76|77|78)[0-9]{7}$')",
+            "jr:constraintMsg": {
+              "Français (fr)": "Numéro invalide. Exemple : 771234567."
+            }
+          }
+        },
+        {
+          "type": "geopoint",
+          "name": "gps",
+          "label": {
+            "Français (fr)": "Position GPS du site"
+          },
+          "hint": {
+            "Français (fr)": "Placez-vous au centre du site et attendez une précision inférieure à 25 mètres."
+          },
+          "bind": {
+            "required": "yes",
+            "constraint": "selected-at(., 3) < 25",
+            "jr:constraintMsg": {
+              "Français (fr)": "Précision GPS insuffisante (25 m maximum). Patientez ou déplacez-vous vers un endroit dégagé."
+            }
+          },
+          "control": {}
+        },
+        {
+          "type": "calculate",
+          "name": "gps_lat",
+          "bind": {
+            "calculate": "selected-at(${gps}, 0)"
+          }
+        },
+        {
+          "type": "calculate",
+          "name": "gps_lon",
+          "bind": {
+            "calculate": "selected-at(${gps}, 1)"
+          }
+        },
+        {
+          "type": "calculate",
+          "name": "gps_precision",
+          "bind": {
+            "calculate": "round(selected-at(${gps}, 3), 1)"
+          }
+        },
+        {
+          "type": "photo",
+          "name": "photo_site",
+          "label": {
+            "Français (fr)": "Photo d'ensemble du site (facultatif)"
+          },
+          "parameters": "max-pixels=1024",
+          "bind": {
+            "orx:max-pixels": "1024"
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "g_site",
+      "label": {
+        "Français (fr)": "2. Fiche d'identité du site"
+      },
+      "bind": {
+        "relevant": "${consent}='oui'"
+      },
+      "children": [
+        {
+          "type": "select one",
+          "name": "acces_route",
+          "label": {
+            "Français (fr)": "Type d'accès au site"
+          },
+          "bind": {
+            "required": "yes"
+          },
+          "control": {
+            "appearance": "minimal"
+          },
+          "parameters": {},
+          "itemset": "acces_route",
+          "list_name": "acces_route",
+          "choices": [
+            {
+              "name": "route_goudronnee",
+              "label": {
+                "Français (fr)": "Route goudronnée"
+              }
+            },
+            {
+              "name": "piste_toutes_saisons",
+              "label": {
+                "Français (fr)": "Piste praticable toute l'année"
+              }
+            },
+            {
+              "name": "piste_saison_seche",
+              "label": {
+                "Français (fr)": "Piste praticable en saison sèche seulement"
+              }
+            },
+            {
+              "name": "aucune",
+              "label": {
+                "Français (fr)": "Pas d'accès en véhicule"
+              }
+            }
+          ]
+        },
+        {
+          "type": "select one",
+          "name": "acces_pluies",
+          "label": {
+            "Français (fr)": "Le site est-il accessible en véhicule pendant la saison des pluies ?"
+          },
+          "bind": {
+            "required": "yes",
+            "relevant": "${acces_route}!='route_goudronnee' and ${acces_route}!='aucune'"
+          },
+          "control": {
+            "appearance": "horizontal-compact"
+          },
+          "parameters": {},
+          "itemset": "oui_non",
+          "list_name": "oui_non",
+          "choices": [
+            {
+              "name": "oui",
+              "label": {
+                "Français (fr)": "Oui"
+              }
+            },
+            {
+              "name": "non",
+              "label": {
+                "Français (fr)": "Non"
+              }
+            }
+          ]
+        },
+        {
+          "type": "integer",
+          "name": "acces_minutes",
+          "label": {
+            "Français (fr)": "Temps de trajet depuis le chef-lieu (minutes)"
+          },
+          "bind": {
+            "required": "yes",
+            "constraint": ". >= 0 and . <= 600",
+            "jr:constraintMsg": {
+              "Français (fr)": "Entre 0 et 600 minutes."
+            }
+          }
+        },
+        {
+          "type": "calculate",
+          "name": "acces_heures",
+          "bind": {
+            "calculate": "round(${acces_minutes} div 60, 1)"
+          }
+        },
+        {
+          "type": "decimal",
+          "name": "acces_km",
+          "label": {
+            "Français (fr)": "Distance depuis le chef-lieu (km)"
+          },
+          "bind": {
+            "constraint": ". >= 0 and . <= 500",
+            "jr:constraintMsg": {
+              "Français (fr)": "Entre 0 et 500 km."
+            }
+          }
+        },
+        {
+          "type": "note",
+          "name": "n_acces",
+          "label": {
+            "Français (fr)": "Soit **${acces_heures} h** de trajet."
+          },
+          "bind": {
+            "relevant": "${acces_minutes} > 0"
+          }
+        },
+        {
+          "type": "select one",
+          "name": "foncier",
+          "label": {
+            "Français (fr)": "Statut foncier du site"
+          },
+          "bind": {
+            "required": "yes"
+          },
+          "control": {
+            "appearance": "minimal"
+          },
+          "parameters": {},
+          "itemset": "foncier",
+          "list_name": "foncier",
+          "choices": [
+            {
+              "name": "titre_foncier",
+              "label": {
+                "Français (fr)": "Titre foncier"
+              }
+            },
+            {
+              "name": "bail",
+              "label": {
+                "Français (fr)": "Bail"
+              }
+            },
+            {
+              "name": "deliberation",
+              "label": {
+                "Français (fr)": "Délibération communale"
+              }
+            },
+            {
+              "name": "droit_usage",
+              "label": {
+                "Français (fr)": "Droit d'usage coutumier"
+              }
+            },
+            {
+              "name": "autre",
+              "label": {
+                "Français (fr)": "Autre"
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "name": "foncier_autre",
+          "label": {
+            "Français (fr)": "Précisez le statut foncier"
+          },
+          "bind": {
+            "required": "yes",
+            "relevant": "${foncier}='autre'"
+          }
+        },
+        {
+          "type": "decimal",
+          "name": "site_superficie",
+          "label": {
+            "Français (fr)": "Superficie totale du site (hectares)"
+          },
+          "bind": {
+            "required": "yes",
+            "constraint": ". > 0 and . <= 5000",
+            "jr:constraintMsg": {
+              "Français (fr)": "Entre 0 et 5000 ha."
+            }
+          }
+        },
+        {
+          "type": "select all that apply",
+          "name": "eau_sources",
+          "label": {
+            "Français (fr)": "Sources d'eau disponibles"
+          },
+          "bind": {
+            "required": "yes",
+            "constraint": "not(selected(., 'aucune') and count-selected(.) > 1)",
+            "jr:constraintMsg": {
+              "Français (fr)": "« Aucune » ne se combine pas avec une autre réponse."
+            }
+          },
+          "parameters": {},
+          "itemset": "eau_sources",
+          "list_name": "eau_sources",
+          "choices": [
+            {
+              "name": "forage",
+              "label": {
+                "Français (fr)": "Forage"
+              }
+            },
+            {
+              "name": "canal",
+              "label": {
+                "Français (fr)": "Canal d'irrigation"
+              }
+            },
+            {
+              "name": "fleuve",
+              "label": {
+                "Français (fr)": "Fleuve ou cours d'eau"
+              }
+            },
+            {
+              "name": "reseau",
+              "label": {
+                "Français (fr)": "Réseau public"
+              }
+            },
+            {
+              "name": "puits",
+              "label": {
+                "Français (fr)": "Puits"
+              }
+            },
+            {
+              "name": "aucune",
+              "label": {
+                "Français (fr)": "Aucune"
+              }
+            }
+          ]
+        },
+        {
+          "type": "select one",
+          "name": "eau_toute_annee",
+          "label": {
+            "Français (fr)": "L'eau est-elle disponible toute l'année ?"
+          },
+          "bind": {
+            "required": "yes",
+            "relevant": "not(selected(${eau_sources}, 'aucune'))"
+          },
+          "control": {
+            "appearance": "horizontal-compact"
+          },
+          "parameters": {},
+          "itemset": "oui_non",
+          "list_name": "oui_non",
+          "choices": [
+            {
+              "name": "oui",
+              "label": {
+                "Français (fr)": "Oui"
+              }
+            },
+            {
+              "name": "non",
+              "label": {
+                "Français (fr)": "Non"
+              }
+            }
+          ]
+        },
+        {
+          "type": "select all that apply",
+          "name": "elec_sources",
+          "label": {
+            "Français (fr)": "Sources d'électricité"
+          },
+          "bind": {
+            "required": "yes",
+            "constraint": "not(selected(., 'aucune') and count-selected(.) > 1)",
+            "jr:constraintMsg": {
+              "Français (fr)": "« Aucune » ne se combine pas avec une autre réponse."
+            }
+          },
+          "parameters": {},
+          "itemset": "elec_sources",
+          "list_name": "elec_sources",
+          "choices": [
+            {
+              "name": "reseau",
+              "label": {
+                "Français (fr)": "Réseau"
+              }
+            },
+            {
+              "name": "groupe",
+              "label": {
+                "Français (fr)": "Groupe électrogène"
+              }
+            },
+            {
+              "name": "solaire",
+              "label": {
+                "Français (fr)": "Solaire"
+              }
+            },
+            {
+              "name": "aucune",
+              "label": {
+                "Français (fr)": "Aucune"
+              }
+            }
+          ]
+        },
+        {
+          "type": "select one",
+          "name": "elec_fiabilite",
+          "label": {
+            "Français (fr)": "Fiabilité de l'électricité"
+          },
+          "bind": {
+            "required": "yes",
+            "relevant": "not(selected(${elec_sources}, 'aucune'))"
+          },
+          "control": {
+            "appearance": "horizontal-compact"
+          },
+          "parameters": {},
+          "itemset": "fiabilite",
+          "list_name": "fiabilite",
+          "choices": [
+            {
+              "name": "bonne",
+              "label": {
+                "Français (fr)": "Bonne"
+              }
+            },
+            {
+              "name": "moyenne",
+              "label": {
+                "Français (fr)": "Moyenne"
+              }
+            },
+            {
+              "name": "faible",
+              "label": {
+                "Français (fr)": "Faible"
+              }
+            }
+          ]
+        },
+        {
+          "type": "integer",
+          "name": "elec_coupures",
+          "label": {
+            "Français (fr)": "Nombre moyen de coupures par semaine"
+          },
+          "bind": {
+            "required": "yes",
+            "constraint": ". >= 0 and . <= 50",
+            "jr:constraintMsg": {
+              "Français (fr)": "Entre 0 et 50."
+            },
+            "relevant": "${elec_fiabilite}='moyenne' or ${elec_fiabilite}='faible'"
+          }
+        },
+        {
+          "type": "select all that apply",
+          "name": "infra_existante",
+          "label": {
+            "Français (fr)": "Infrastructures existantes sur le site"
+          },
+          "bind": {
+            "required": "yes",
+            "constraint": "not(selected(., 'aucune') and count-selected(.) > 1)",
+            "jr:constraintMsg": {
+              "Français (fr)": "« Aucune » ne se combine pas avec une autre réponse."
+            }
+          },
+          "parameters": {},
+          "itemset": "infrastructures",
+          "list_name": "infrastructures",
+          "choices": [
+            {
+              "name": "hangar",
+              "label": {
+                "Français (fr)": "Hangar de stockage"
+              }
+            },
+            {
+              "name": "chambre_froide",
+              "label": {
+                "Français (fr)": "Chambre froide"
+              }
+            },
+            {
+              "name": "quai",
+              "label": {
+                "Français (fr)": "Quai de chargement"
+              }
+            },
+            {
+              "name": "aire_sechage",
+              "label": {
+                "Français (fr)": "Aire de séchage"
+              }
+            },
+            {
+              "name": "atelier_tri",
+              "label": {
+                "Français (fr)": "Atelier de tri et calibrage"
+              }
+            },
+            {
+              "name": "point_eau",
+              "label": {
+                "Français (fr)": "Point d'eau"
+              }
+            },
+            {
+              "name": "bureau",
+              "label": {
+                "Français (fr)": "Bureau ou local de gestion"
+              }
+            },
+            {
+              "name": "aucune",
+              "label": {
+                "Français (fr)": "Aucune"
+              }
+            }
+          ]
+        },
+        {
+          "type": "calculate",
+          "name": "n_infra",
+          "bind": {
+            "calculate": "if(selected(${infra_existante}, 'aucune'), 0, count-selected(${infra_existante}))"
+          }
+        },
+        {
+          "type": "repeat",
+          "name": "rep_infra",
+          "label": {
+            "Français (fr)": "Détail de chaque infrastructure"
+          },
+          "control": {
+            "jr:count": "${n_infra}"
+          },
+          "children": [
+            {
+              "type": "calculate",
+              "name": "infra_cle",
+              "bind": {
+                "calculate": "selected-at(${infra_existante}, position(..) - 1)"
+              }
+            },
+            {
+              "type": "calculate",
+              "name": "infra_lib",
+              "bind": {
+                "calculate": "jr:choice-name(${infra_cle},'${infra_existante}')"
+              }
+            },
+            {
+              "type": "select one",
+              "name": "infra_etat",
+              "label": {
+                "Français (fr)": "Infrastructure : **${infra_lib}**. Quel est son état ?"
+              },
+              "bind": {
+                "required": "yes"
+              },
+              "control": {
+                "appearance": "horizontal-compact"
+              },
+              "parameters": {},
+              "itemset": "etat_infra",
+              "list_name": "etat_infra",
+              "choices": [
+                {
+                  "name": "bon",
+                  "label": {
+                    "Français (fr)": "Bon état"
+                  }
+                },
+                {
+                  "name": "a_rehabiliter",
+                  "label": {
+                    "Français (fr)": "À réhabiliter"
+                  }
+                },
+                {
+                  "name": "hors_service",
+                  "label": {
+                    "Français (fr)": "Hors service"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "decimal",
+              "name": "infra_capacite",
+              "label": {
+                "Français (fr)": "Capacité de **${infra_lib}** (tonnes)"
+              },
+              "bind": {
+                "constraint": ". > 0 and . <= 100000",
+                "jr:constraintMsg": {
+                  "Français (fr)": "Capacité invalide."
+                },
+                "relevant": "${infra_cle}!='bureau' and ${infra_cle}!='point_eau'"
+              }
+            },
+            {
+              "type": "decimal",
+              "name": "infra_temp",
+              "label": {
+                "Français (fr)": "Température de consigne de la chambre froide (°C)"
+              },
+              "bind": {
+                "required": "yes",
+                "constraint": ". >= -30 and . <= 20",
+                "jr:constraintMsg": {
+                  "Français (fr)": "Entre -30 et 20 °C."
+                },
+                "relevant": "${infra_cle}='chambre_froide'"
+              }
+            }
+          ]
+        },
+        {
+          "type": "calculate",
+          "name": "score_infra",
+          "bind": {
+            "calculate": "if(selected(${infra_existante},'hangar'),1,0) + if(selected(${infra_existante},'chambre_froide'),2,0) + if(selected(${infra_existante},'aire_sechage'),1,0) + if(selected(${infra_existante},'atelier_tri'),1,0) + if(selected(${infra_existante},'quai'),1,0)"
+          }
+        },
+        {
+          "type": "note",
+          "name": "n_site_recap",
+          "label": {
+            "Français (fr)": "Équipement du site : **${n_infra} infrastructure(s)**, score post-récolte **${score_infra} / 6**."
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "g_prod",
+      "label": {
+        "Français (fr)": "3. Production par culture"
+      },
+      "bind": {
+        "relevant": "${consent}='oui'"
+      },
+      "children": [
+        {
+          "type": "select all that apply",
+          "name": "cultures_suivies",
+          "label": {
+            "Français (fr)": "Cultures principales suivies sur ce site"
+          },
+          "hint": {
+            "Français (fr)": "Cochez toutes les cultures concernées : un bloc de questions s'ouvre pour chacune."
+          },
+          "bind": {
+            "required": "yes"
+          },
+          "parameters": {},
+          "itemset": "cultures",
+          "list_name": "cultures",
+          "choices": [
+            {
+              "name": "oignon",
+              "label": {
+                "Français (fr)": "Oignon"
+              }
+            },
+            {
+              "name": "tomate",
+              "label": {
+                "Français (fr)": "Tomate"
+              }
+            },
+            {
+              "name": "pomme_de_terre",
+              "label": {
+                "Français (fr)": "Pomme de terre"
+              }
+            },
+            {
+              "name": "autre",
+              "label": {
+                "Français (fr)": "Autre culture"
+              }
+            }
+          ]
+        },
+        {
+          "type": "calculate",
+          "name": "n_cultures",
+          "bind": {
+            "calculate": "count-selected(${cultures_suivies})"
+          }
+        },
+        {
+          "type": "repeat",
+          "name": "rep_prod",
+          "label": {
+            "Français (fr)": "Culture suivie"
+          },
+          "control": {
+            "jr:count": "${n_cultures}"
+          },
+          "children": [
+            {
+              "type": "calculate",
+              "name": "prod_cle",
+              "bind": {
+                "calculate": "selected-at(${cultures_suivies}, position(..) - 1)"
+              }
+            },
+            {
+              "type": "calculate",
+              "name": "prod_lib",
+              "bind": {
+                "calculate": "jr:choice-name(${prod_cle},'${cultures_suivies}')"
+              }
+            },
+            {
+              "type": "note",
+              "name": "prod_titre",
+              "label": {
+                "Français (fr)": "**Culture : ${prod_lib}**"
+              }
+            },
+            {
+              "type": "text",
+              "name": "prod_culture_autre",
+              "label": {
+                "Français (fr)": "Précisez la culture"
+              },
+              "bind": {
+                "required": "yes",
+                "relevant": "${prod_cle}='autre'"
+              }
+            },
+            {
+              "type": "select one",
+              "name": "prod_variete",
+              "label": {
+                "Français (fr)": "Variété principale"
+              },
+              "choice_filter": "culture=${prod_cle} or culture='toutes'",
+              "control": {
+                "appearance": "minimal"
+              },
+              "parameters": {},
+              "itemset": "varietes",
+              "list_name": "varietes",
+              "choices": [
+                {
+                  "name": "violet_galmi",
+                  "label": {
+                    "Français (fr)": "Violet de Galmi"
+                  },
+                  "culture": "oignon"
+                },
+                {
+                  "name": "noflaye",
+                  "label": {
+                    "Français (fr)": "Noflaye"
+                  },
+                  "culture": "oignon"
+                },
+                {
+                  "name": "mongal",
+                  "label": {
+                    "Français (fr)": "Mongal F1"
+                  },
+                  "culture": "tomate"
+                },
+                {
+                  "name": "roma",
+                  "label": {
+                    "Français (fr)": "Roma VF"
+                  },
+                  "culture": "tomate"
+                },
+                {
+                  "name": "spunta",
+                  "label": {
+                    "Français (fr)": "Spunta"
+                  },
+                  "culture": "pomme_de_terre"
+                },
+                {
+                  "name": "diamant",
+                  "label": {
+                    "Français (fr)": "Diamant"
+                  },
+                  "culture": "pomme_de_terre"
+                },
+                {
+                  "name": "autre",
+                  "label": {
+                    "Français (fr)": "Autre variété"
+                  },
+                  "culture": "toutes"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "name": "prod_variete_autre",
+              "label": {
+                "Français (fr)": "Précisez la variété"
+              },
+              "bind": {
+                "required": "yes",
+                "relevant": "${prod_variete}='autre'"
+              }
+            },
+            {
+              "type": "decimal",
+              "name": "prod_superficie",
+              "label": {
+                "Français (fr)": "Superficie cultivée en **${prod_lib}** (hectares)"
+              },
+              "bind": {
+                "required": "yes",
+                "constraint": ". > 0 and . <= ${site_superficie}",
+                "jr:constraintMsg": {
+                  "Français (fr)": "Doit être supérieure à 0 et ne pas dépasser la superficie du site."
+                }
+              }
+            },
+            {
+              "type": "decimal",
+              "name": "prod_rendement",
+              "label": {
+                "Français (fr)": "Rendement moyen (tonnes par hectare)"
+              },
+              "hint": {
+                "Français (fr)": "Plafonds d'alerte par culture : oignon 60, pomme de terre 60, tomate 100, autre 100 (réglables dans la contrainte)."
+              },
+              "bind": {
+                "required": "yes",
+                "constraint": ". > 0 and . <= if(${prod_cle}='oignon', 60, if(${prod_cle}='pomme_de_terre', 60, 100))",
+                "jr:constraintMsg": {
+                  "Français (fr)": "Rendement hors plage plausible pour cette culture : vérifiez l'unité (tonnes par hectare)."
+                }
+              }
+            },
+            {
+              "type": "calculate",
+              "name": "prod_volume_calc",
+              "bind": {
+                "calculate": "round(${prod_superficie} * ${prod_rendement}, 1)"
+              }
+            },
+            {
+              "type": "note",
+              "name": "prod_volume_note",
+              "label": {
+                "Français (fr)": "Volume estimé : **${prod_volume_calc} t** (${prod_superficie} ha × ${prod_rendement} t/ha)."
+              }
+            },
+            {
+              "type": "decimal",
+              "name": "prod_volume_declare",
+              "label": {
+                "Français (fr)": "Volume déclaré par le producteur ou l'organisation (tonnes, facultatif)"
+              },
+              "bind": {
+                "constraint": ". >= 0 and . <= 1000000",
+                "jr:constraintMsg": {
+                  "Français (fr)": "Volume invalide."
+                }
+              }
+            },
+            {
+              "type": "calculate",
+              "name": "prod_ecart_pct",
+              "bind": {
+                "calculate": "if(${prod_volume_declare} != '' and ${prod_volume_calc} > 0, round((${prod_volume_declare} - ${prod_volume_calc}) div ${prod_volume_calc} * 100, 1), '')"
+              }
+            },
+            {
+              "type": "note",
+              "name": "prod_ecart_alerte",
+              "label": {
+                "Français (fr)": "⚠ Écart de **${prod_ecart_pct} %** entre le volume déclaré et le volume calculé. Vérifiez la superficie et le rendement."
+              },
+              "bind": {
+                "relevant": "${prod_ecart_pct} != '' and (${prod_ecart_pct} > 15 or ${prod_ecart_pct} < -15)"
+              }
+            },
+            {
+              "type": "select one",
+              "name": "prod_irrigation",
+              "label": {
+                "Français (fr)": "Mode d'irrigation principal"
+              },
+              "bind": {
+                "required": "yes"
+              },
+              "control": {
+                "appearance": "minimal"
+              },
+              "parameters": {},
+              "itemset": "irrigation",
+              "list_name": "irrigation",
+              "choices": [
+                {
+                  "name": "goutte_a_goutte",
+                  "label": {
+                    "Français (fr)": "Goutte-à-goutte"
+                  }
+                },
+                {
+                  "name": "aspersion",
+                  "label": {
+                    "Français (fr)": "Aspersion"
+                  }
+                },
+                {
+                  "name": "gravitaire",
+                  "label": {
+                    "Français (fr)": "Gravitaire (canaux, rigoles)"
+                  }
+                },
+                {
+                  "name": "pluvial",
+                  "label": {
+                    "Français (fr)": "Pluvial, sans irrigation"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "select all that apply",
+              "name": "prod_mois_recolte",
+              "label": {
+                "Français (fr)": "Mois de récolte"
+              },
+              "hint": {
+                "Français (fr)": "Cochez chaque mois où la récolte a lieu."
+              },
+              "bind": {
+                "required": "yes"
+              },
+              "control": {
+                "appearance": "columns-4"
+              },
+              "parameters": {},
+              "itemset": "mois",
+              "list_name": "mois",
+              "choices": [
+                {
+                  "name": "m01",
+                  "label": {
+                    "Français (fr)": "Janvier"
+                  }
+                },
+                {
+                  "name": "m02",
+                  "label": {
+                    "Français (fr)": "Février"
+                  }
+                },
+                {
+                  "name": "m03",
+                  "label": {
+                    "Français (fr)": "Mars"
+                  }
+                },
+                {
+                  "name": "m04",
+                  "label": {
+                    "Français (fr)": "Avril"
+                  }
+                },
+                {
+                  "name": "m05",
+                  "label": {
+                    "Français (fr)": "Mai"
+                  }
+                },
+                {
+                  "name": "m06",
+                  "label": {
+                    "Français (fr)": "Juin"
+                  }
+                },
+                {
+                  "name": "m07",
+                  "label": {
+                    "Français (fr)": "Juillet"
+                  }
+                },
+                {
+                  "name": "m08",
+                  "label": {
+                    "Français (fr)": "Août"
+                  }
+                },
+                {
+                  "name": "m09",
+                  "label": {
+                    "Français (fr)": "Septembre"
+                  }
+                },
+                {
+                  "name": "m10",
+                  "label": {
+                    "Français (fr)": "Octobre"
+                  }
+                },
+                {
+                  "name": "m11",
+                  "label": {
+                    "Français (fr)": "Novembre"
+                  }
+                },
+                {
+                  "name": "m12",
+                  "label": {
+                    "Français (fr)": "Décembre"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "calculate",
+              "name": "prod_nb_mois",
+              "bind": {
+                "calculate": "count-selected(${prod_mois_recolte})"
+              }
+            }
+          ]
+        },
+        {
+          "type": "calculate",
+          "name": "prod_sup_totale",
+          "bind": {
+            "calculate": "sum(${prod_superficie})"
+          }
+        },
+        {
+          "type": "calculate",
+          "name": "prod_vol_total",
+          "bind": {
+            "calculate": "sum(${prod_volume_calc})"
+          }
+        },
+        {
+          "type": "note",
+          "name": "prod_recap",
+          "label": {
+            "Français (fr)": "Production totale estimée du site : **${prod_vol_total} t** sur **${prod_sup_totale} ha** cultivés."
+          }
+        },
+        {
+          "type": "note",
+          "name": "prod_alerte_sup",
+          "label": {
+            "Français (fr)": "⚠ La superficie cultivée cumulée (${prod_sup_totale} ha) dépasse la superficie du site (${site_superficie} ha). Vérifiez les superficies, sauf cultures successives sur la même parcelle."
+          },
+          "bind": {
+            "relevant": "${prod_sup_totale} > ${site_superficie}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "g_org",
+      "label": {
+        "Français (fr)": "4. Organisations de producteurs"
+      },
+      "bind": {
+        "relevant": "${consent}='oui'"
+      },
+      "children": [
+        {
+          "type": "integer",
+          "name": "org_nb",
+          "label": {
+            "Français (fr)": "Nombre d'organisations de producteurs actives sur le site"
+          },
+          "bind": {
+            "required": "yes",
+            "constraint": ". >= 0 and . <= 50",
+            "jr:constraintMsg": {
+              "Français (fr)": "Entre 0 et 50."
+            }
+          }
+        },
+        {
+          "type": "repeat",
+          "name": "rep_org",
+          "label": {
+            "Français (fr)": "Organisation de producteurs"
+          },
+          "control": {
+            "jr:count": "${org_nb}"
+          },
+          "children": [
+            {
+              "type": "select one",
+              "name": "org_type",
+              "label": {
+                "Français (fr)": "Type d'organisation"
+              },
+              "bind": {
+                "required": "yes"
+              },
+              "control": {
+                "appearance": "minimal"
+              },
+              "parameters": {},
+              "itemset": "org_types",
+              "list_name": "org_types",
+              "choices": [
+                {
+                  "name": "cooperative",
+                  "label": {
+                    "Français (fr)": "Coopérative"
+                  }
+                },
+                {
+                  "name": "gie",
+                  "label": {
+                    "Français (fr)": "GIE"
+                  }
+                },
+                {
+                  "name": "union",
+                  "label": {
+                    "Français (fr)": "Union"
+                  }
+                },
+                {
+                  "name": "autre",
+                  "label": {
+                    "Français (fr)": "Autre"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "name": "org_nom",
+              "label": {
+                "Français (fr)": "Nom de l'organisation"
+              },
+              "bind": {
+                "required": "yes",
+                "constraint": "string-length(normalize-space(.)) >= 3 and count(${org_nom}[. = current()]) <= 1",
+                "jr:constraintMsg": {
+                  "Français (fr)": "Nom trop court, ou organisation déjà saisie dans ce formulaire."
+                }
+              }
+            },
+            {
+              "type": "integer",
+              "name": "org_annee",
+              "label": {
+                "Français (fr)": "Année de création"
+              },
+              "bind": {
+                "constraint": ". >= 1950 and . <= number(format-date(today(), '%Y'))",
+                "jr:constraintMsg": {
+                  "Français (fr)": "Année invalide."
+                }
+              }
+            },
+            {
+              "type": "integer",
+              "name": "org_membres",
+              "label": {
+                "Français (fr)": "Nombre total de membres"
+              },
+              "bind": {
+                "required": "yes",
+                "constraint": ". > 0 and . <= 100000",
+                "jr:constraintMsg": {
+                  "Français (fr)": "Doit être supérieur à 0."
+                }
+              }
+            },
+            {
+              "type": "integer",
+              "name": "org_femmes",
+              "label": {
+                "Français (fr)": "Dont femmes"
+              },
+              "bind": {
+                "required": "yes",
+                "constraint": ". >= 0 and . <= ${org_membres}",
+                "jr:constraintMsg": {
+                  "Français (fr)": "Ne peut pas dépasser le nombre total de membres."
+                }
+              }
+            },
+            {
+              "type": "integer",
+              "name": "org_jeunes",
+              "label": {
+                "Français (fr)": "Dont jeunes (35 ans ou moins)"
+              },
+              "bind": {
+                "required": "yes",
+                "constraint": ". >= 0 and . <= ${org_membres}",
+                "jr:constraintMsg": {
+                  "Français (fr)": "Ne peut pas dépasser le nombre total de membres."
+                }
+              }
+            },
+            {
+              "type": "calculate",
+              "name": "org_hommes",
+              "bind": {
+                "calculate": "${org_membres} - ${org_femmes}"
+              }
+            },
+            {
+              "type": "calculate",
+              "name": "org_pct_femmes",
+              "bind": {
+                "calculate": "round(${org_femmes} div ${org_membres} * 100, 1)"
+              }
+            },
+            {
+              "type": "calculate",
+              "name": "org_pct_jeunes",
+              "bind": {
+                "calculate": "round(${org_jeunes} div ${org_membres} * 100, 1)"
+              }
+            },
+            {
+              "type": "note",
+              "name": "org_note",
+              "label": {
+                "Français (fr)": "**${org_membres} membres** : ${org_hommes} hommes, ${org_femmes} femmes (**${org_pct_femmes} %**), ${org_jeunes} jeunes (**${org_pct_jeunes} %**)."
+              }
+            },
+            {
+              "type": "select all that apply",
+              "name": "org_activites",
+              "label": {
+                "Français (fr)": "Activités de l'organisation"
+              },
+              "bind": {
+                "required": "yes"
+              },
+              "parameters": {},
+              "itemset": "org_activites",
+              "list_name": "org_activites",
+              "choices": [
+                {
+                  "name": "production",
+                  "label": {
+                    "Français (fr)": "Production"
+                  }
+                },
+                {
+                  "name": "stockage",
+                  "label": {
+                    "Français (fr)": "Stockage"
+                  }
+                },
+                {
+                  "name": "commercialisation",
+                  "label": {
+                    "Français (fr)": "Commercialisation"
+                  }
+                },
+                {
+                  "name": "transformation",
+                  "label": {
+                    "Français (fr)": "Transformation"
+                  }
+                },
+                {
+                  "name": "intrants",
+                  "label": {
+                    "Français (fr)": "Achat groupé d'intrants"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "name": "org_contact",
+              "label": {
+                "Français (fr)": "Nom du responsable à contacter"
+              }
+            },
+            {
+              "type": "text",
+              "name": "org_tel",
+              "label": {
+                "Français (fr)": "Téléphone du responsable"
+              },
+              "hint": {
+                "Français (fr)": "Format attendu : 77XXXXXXX."
+              },
+              "bind": {
+                "constraint": "regex(., '^(\\+221)?(70|75|76|77|78)[0-9]{7}$')",
+                "jr:constraintMsg": {
+                  "Français (fr)": "Numéro invalide. Exemple : 771234567."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "calculate",
+          "name": "org_tot_membres",
+          "bind": {
+            "calculate": "sum(${org_membres})"
+          }
+        },
+        {
+          "type": "calculate",
+          "name": "org_tot_femmes",
+          "bind": {
+            "calculate": "sum(${org_femmes})"
+          }
+        },
+        {
+          "type": "calculate",
+          "name": "org_tot_jeunes",
+          "bind": {
+            "calculate": "sum(${org_jeunes})"
+          }
+        },
+        {
+          "type": "calculate",
+          "name": "org_pct_femmes_site",
+          "bind": {
+            "calculate": "if(${org_tot_membres} > 0, round(${org_tot_femmes} div ${org_tot_membres} * 100, 1), '')"
+          }
+        },
+        {
+          "type": "calculate",
+          "name": "org_pct_jeunes_site",
+          "bind": {
+            "calculate": "if(${org_tot_membres} > 0, round(${org_tot_jeunes} div ${org_tot_membres} * 100, 1), '')"
+          }
+        },
+        {
+          "type": "note",
+          "name": "org_recap",
+          "label": {
+            "Français (fr)": "Total du site : **${org_tot_membres} membres** dans ${org_nb} organisation(s), dont **${org_pct_femmes_site} %** de femmes et **${org_pct_jeunes_site} %** de jeunes."
+          },
+          "bind": {
+            "relevant": "${org_nb} > 0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "g_pertes",
+      "label": {
+        "Français (fr)": "5. Pratiques post-récolte et pertes"
+      },
+      "bind": {
+        "relevant": "${consent}='oui'"
+      },
+      "children": [
+        {
+          "type": "note",
+          "name": "pt_intro",
+          "label": {
+            "Français (fr)": "Pour chaque culture, estimez la part de la production perdue à chaque étape. Le total est calculé automatiquement."
+          }
+        },
+        {
+          "type": "repeat",
+          "name": "rep_pertes",
+          "label": {
+            "Français (fr)": "Pertes par culture"
+          },
+          "control": {
+            "jr:count": "${n_cultures}"
+          },
+          "children": [
+            {
+              "type": "calculate",
+              "name": "pt_cle",
+              "bind": {
+                "calculate": "selected-at(${cultures_suivies}, position(..) - 1)"
+              }
+            },
+            {
+              "type": "calculate",
+              "name": "pt_lib",
+              "bind": {
+                "calculate": "jr:choice-name(${pt_cle},'${cultures_suivies}')"
+              }
+            },
+            {
+              "type": "note",
+              "name": "pt_titre",
+              "label": {
+                "Français (fr)": "**Culture : ${pt_lib}**"
+              }
+            },
+            {
+              "type": "integer",
+              "name": "pt_champ",
+              "label": {
+                "Français (fr)": "Pertes au champ et à la récolte (% de la production)"
+              },
+              "bind": {
+                "required": "yes",
+                "constraint": ". >= 0 and . <= 100",
+                "jr:constraintMsg": {
+                  "Français (fr)": "La valeur doit être comprise entre 0 et 100."
+                }
+              },
+              "control": {
+                "appearance": "numbers"
+              }
+            },
+            {
+              "type": "integer",
+              "name": "pt_stockage",
+              "label": {
+                "Français (fr)": "Pertes pendant le stockage (%)"
+              },
+              "bind": {
+                "required": "yes",
+                "constraint": ". >= 0 and . <= 100",
+                "jr:constraintMsg": {
+                  "Français (fr)": "La valeur doit être comprise entre 0 et 100."
+                }
+              },
+              "control": {
+                "appearance": "numbers"
+              }
+            },
+            {
+              "type": "integer",
+              "name": "pt_transport",
+              "label": {
+                "Français (fr)": "Pertes pendant le transport (%)"
+              },
+              "bind": {
+                "required": "yes",
+                "constraint": ". >= 0 and . <= 100",
+                "jr:constraintMsg": {
+                  "Français (fr)": "La valeur doit être comprise entre 0 et 100."
+                }
+              },
+              "control": {
+                "appearance": "numbers"
+              }
+            },
+            {
+              "type": "integer",
+              "name": "pt_marche",
+              "label": {
+                "Français (fr)": "Pertes sur le marché ou à la vente (%)"
+              },
+              "bind": {
+                "required": "yes",
+                "constraint": "${pt_champ} + ${pt_stockage} + ${pt_transport} + . <= 100",
+                "jr:constraintMsg": {
+                  "Français (fr)": "Le cumul des pertes ne peut pas dépasser 100 %."
+                }
+              },
+              "control": {
+                "appearance": "numbers"
+              }
+            },
+            {
+              "type": "calculate",
+              "name": "pt_total",
+              "bind": {
+                "calculate": "${pt_champ} + ${pt_stockage} + ${pt_transport} + ${pt_marche}"
+              }
+            },
+            {
+              "type": "calculate",
+              "name": "pt_etape",
+              "bind": {
+                "calculate": "if(${pt_champ} >= ${pt_stockage} and ${pt_champ} >= ${pt_transport} and ${pt_champ} >= ${pt_marche}, 'champ', if(${pt_stockage} >= ${pt_transport} and ${pt_stockage} >= ${pt_marche}, 'stockage', if(${pt_transport} >= ${pt_marche}, 'transport', 'marche')))"
+              }
+            },
+            {
+              "type": "calculate",
+              "name": "pt_niveau",
+              "bind": {
+                "calculate": "if(${pt_total} > 20, 'eleve', if(${pt_total} >= 10, 'surveiller', 'maitrise'))"
+              }
+            },
+            {
+              "type": "calculate",
+              "name": "pt_volume_perdu",
+              "bind": {
+                "calculate": "round(indexed-repeat(${prod_volume_calc}, ${rep_prod}, position(..)) * ${pt_total} div 100, 1)"
+              }
+            },
+            {
+              "type": "note",
+              "name": "pt_recap",
+              "label": {
+                "Français (fr)": "Pertes totales : **${pt_total} %** (environ ${pt_volume_perdu} t). Étape dominante : **${pt_etape}**."
+              }
+            },
+            {
+              "type": "note",
+              "name": "pt_alerte",
+              "label": {
+                "Français (fr)": "⚠ Niveau de pertes élevé (plus de 20 %). Précisez bien les causes ci-dessous."
+              },
+              "bind": {
+                "relevant": "${pt_niveau}='eleve'"
+              }
+            },
+            {
+              "type": "select one",
+              "name": "pt_cause",
+              "label": {
+                "Français (fr)": "Cause principale des pertes"
+              },
+              "bind": {
+                "required": "yes",
+                "relevant": "${pt_total} > 0"
+              },
+              "control": {
+                "appearance": "minimal"
+              },
+              "parameters": {},
+              "itemset": "causes",
+              "list_name": "causes",
+              "choices": [
+                {
+                  "name": "maladies_ravageurs",
+                  "label": {
+                    "Français (fr)": "Maladies et ravageurs"
+                  }
+                },
+                {
+                  "name": "chaleur",
+                  "label": {
+                    "Français (fr)": "Chaleur et déshydratation"
+                  }
+                },
+                {
+                  "name": "manutention",
+                  "label": {
+                    "Français (fr)": "Manutention et blessures"
+                  }
+                },
+                {
+                  "name": "transport",
+                  "label": {
+                    "Français (fr)": "Conditions de transport"
+                  }
+                },
+                {
+                  "name": "invendus",
+                  "label": {
+                    "Français (fr)": "Invendus"
+                  }
+                },
+                {
+                  "name": "stockage_inadapte",
+                  "label": {
+                    "Français (fr)": "Stockage inadapté"
+                  }
+                },
+                {
+                  "name": "autre",
+                  "label": {
+                    "Français (fr)": "Autre"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "name": "pt_cause_autre",
+              "label": {
+                "Français (fr)": "Précisez la cause"
+              },
+              "bind": {
+                "required": "yes",
+                "relevant": "${pt_cause}='autre'"
+              }
+            },
+            {
+              "type": "select one",
+              "name": "pt_sechage",
+              "label": {
+                "Français (fr)": "Séchage ou ressuyage"
+              },
+              "bind": {
+                "required": "yes",
+                "relevant": "${pt_cle}='oignon' or ${pt_cle}='pomme_de_terre'"
+              },
+              "control": {
+                "appearance": "horizontal-compact"
+              },
+              "parameters": {},
+              "itemset": "niveau_pratique",
+              "list_name": "niveau_pratique",
+              "choices": [
+                {
+                  "name": "maitrise",
+                  "label": {
+                    "Français (fr)": "Maîtrisé"
+                  }
+                },
+                {
+                  "name": "partiel",
+                  "label": {
+                    "Français (fr)": "Partiellement maîtrisé"
+                  }
+                },
+                {
+                  "name": "absent",
+                  "label": {
+                    "Français (fr)": "Absent"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "select one",
+              "name": "pt_tri",
+              "label": {
+                "Français (fr)": "Tri"
+              },
+              "bind": {
+                "required": "yes"
+              },
+              "control": {
+                "appearance": "horizontal-compact"
+              },
+              "parameters": {},
+              "itemset": "niveau_pratique",
+              "list_name": "niveau_pratique",
+              "choices": [
+                {
+                  "name": "maitrise",
+                  "label": {
+                    "Français (fr)": "Maîtrisé"
+                  }
+                },
+                {
+                  "name": "partiel",
+                  "label": {
+                    "Français (fr)": "Partiellement maîtrisé"
+                  }
+                },
+                {
+                  "name": "absent",
+                  "label": {
+                    "Français (fr)": "Absent"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "select one",
+              "name": "pt_calibrage",
+              "label": {
+                "Français (fr)": "Calibrage"
+              },
+              "bind": {
+                "required": "yes"
+              },
+              "control": {
+                "appearance": "horizontal-compact"
+              },
+              "parameters": {},
+              "itemset": "niveau_pratique",
+              "list_name": "niveau_pratique",
+              "choices": [
+                {
+                  "name": "maitrise",
+                  "label": {
+                    "Français (fr)": "Maîtrisé"
+                  }
+                },
+                {
+                  "name": "partiel",
+                  "label": {
+                    "Français (fr)": "Partiellement maîtrisé"
+                  }
+                },
+                {
+                  "name": "absent",
+                  "label": {
+                    "Français (fr)": "Absent"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "select one",
+              "name": "pt_conditionnement",
+              "label": {
+                "Français (fr)": "Conditionnement"
+              },
+              "bind": {
+                "required": "yes"
+              },
+              "control": {
+                "appearance": "horizontal-compact"
+              },
+              "parameters": {},
+              "itemset": "niveau_pratique",
+              "list_name": "niveau_pratique",
+              "choices": [
+                {
+                  "name": "maitrise",
+                  "label": {
+                    "Français (fr)": "Maîtrisé"
+                  }
+                },
+                {
+                  "name": "partiel",
+                  "label": {
+                    "Français (fr)": "Partiellement maîtrisé"
+                  }
+                },
+                {
+                  "name": "absent",
+                  "label": {
+                    "Français (fr)": "Absent"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "select all that apply",
+              "name": "pt_emballage",
+              "label": {
+                "Français (fr)": "Emballages utilisés"
+              },
+              "bind": {
+                "required": "yes",
+                "relevant": "${pt_conditionnement}!='absent'"
+              },
+              "parameters": {},
+              "itemset": "emballages",
+              "list_name": "emballages",
+              "choices": [
+                {
+                  "name": "cageot",
+                  "label": {
+                    "Français (fr)": "Cageot plastique"
+                  }
+                },
+                {
+                  "name": "sac_jute",
+                  "label": {
+                    "Français (fr)": "Sac de jute"
+                  }
+                },
+                {
+                  "name": "sac_plastique",
+                  "label": {
+                    "Français (fr)": "Sac plastique"
+                  }
+                },
+                {
+                  "name": "carton",
+                  "label": {
+                    "Français (fr)": "Carton"
+                  }
+                },
+                {
+                  "name": "vrac",
+                  "label": {
+                    "Français (fr)": "Vrac"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "calculate",
+              "name": "pt_score_pratiques",
+              "bind": {
+                "calculate": "round((if(${pt_tri}='maitrise',2,if(${pt_tri}='partiel',1,0)) + if(${pt_calibrage}='maitrise',2,if(${pt_calibrage}='partiel',1,0)) + if(${pt_conditionnement}='maitrise',2,if(${pt_conditionnement}='partiel',1,0))) div 6 * 100, 0)"
+              }
+            },
+            {
+              "type": "select one",
+              "name": "pt_stockage_type",
+              "label": {
+                "Français (fr)": "Mode de stockage principal"
+              },
+              "bind": {
+                "required": "yes"
+              },
+              "control": {
+                "appearance": "minimal"
+              },
+              "parameters": {},
+              "itemset": "stockage_types",
+              "list_name": "stockage_types",
+              "choices": [
+                {
+                  "name": "plein_air",
+                  "label": {
+                    "Français (fr)": "Plein air"
+                  }
+                },
+                {
+                  "name": "hangar",
+                  "label": {
+                    "Français (fr)": "Hangar"
+                  }
+                },
+                {
+                  "name": "chambre_froide",
+                  "label": {
+                    "Français (fr)": "Chambre froide"
+                  }
+                },
+                {
+                  "name": "autre",
+                  "label": {
+                    "Français (fr)": "Autre"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "integer",
+              "name": "pt_duree_stockage",
+              "label": {
+                "Français (fr)": "Durée moyenne de stockage (jours)"
+              },
+              "bind": {
+                "required": "yes",
+                "constraint": ". >= 0 and . <= 365",
+                "jr:constraintMsg": {
+                  "Français (fr)": "Entre 0 et 365 jours."
+                }
+              }
+            },
+            {
+              "type": "decimal",
+              "name": "pt_temp_stockage",
+              "label": {
+                "Français (fr)": "Température moyenne de stockage (°C)"
+              },
+              "bind": {
+                "required": "yes",
+                "constraint": ". >= -5 and . <= 25",
+                "jr:constraintMsg": {
+                  "Français (fr)": "Entre -5 et 25 °C."
+                },
+                "relevant": "${pt_stockage_type}='chambre_froide'"
+              }
+            }
+          ]
+        },
+        {
+          "type": "calculate",
+          "name": "pt_vol_perdu_total",
+          "bind": {
+            "calculate": "sum(${pt_volume_perdu})"
+          }
+        },
+        {
+          "type": "calculate",
+          "name": "pt_taux_site",
+          "bind": {
+            "calculate": "if(${prod_vol_total} > 0, round(${pt_vol_perdu_total} div ${prod_vol_total} * 100, 1), '')"
+          }
+        },
+        {
+          "type": "note",
+          "name": "pt_recap_site",
+          "label": {
+            "Français (fr)": "Perte moyenne pondérée du site : **${pt_taux_site} %** (${pt_vol_perdu_total} t perdues sur ${prod_vol_total} t produites)."
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "g_comm",
+      "label": {
+        "Français (fr)": "6. Commercialisation"
+      },
+      "bind": {
+        "relevant": "${consent}='oui'"
+      },
+      "children": [
+        {
+          "type": "repeat",
+          "name": "rep_prix",
+          "label": {
+            "Français (fr)": "Prix et débouchés par culture"
+          },
+          "control": {
+            "jr:count": "${n_cultures}"
+          },
+          "children": [
+            {
+              "type": "calculate",
+              "name": "cm_cle",
+              "bind": {
+                "calculate": "selected-at(${cultures_suivies}, position(..) - 1)"
+              }
+            },
+            {
+              "type": "calculate",
+              "name": "cm_lib",
+              "bind": {
+                "calculate": "jr:choice-name(${cm_cle},'${cultures_suivies}')"
+              }
+            },
+            {
+              "type": "note",
+              "name": "cm_titre",
+              "label": {
+                "Français (fr)": "**Culture : ${cm_lib}**"
+              }
+            },
+            {
+              "type": "integer",
+              "name": "cm_prix_saison",
+              "label": {
+                "Français (fr)": "Prix bord champ en saison (FCFA par kg)"
+              },
+              "bind": {
+                "required": "yes",
+                "constraint": ". > 0 and . <= 3000",
+                "jr:constraintMsg": {
+                  "Français (fr)": "Entre 1 et 3000 FCFA/kg."
+                }
+              }
+            },
+            {
+              "type": "integer",
+              "name": "cm_prix_hors",
+              "label": {
+                "Français (fr)": "Prix bord champ hors saison (FCFA par kg)"
+              },
+              "bind": {
+                "required": "yes",
+                "constraint": ". > 0 and . <= 5000",
+                "jr:constraintMsg": {
+                  "Français (fr)": "Entre 1 et 5000 FCFA/kg."
+                }
+              }
+            },
+            {
+              "type": "calculate",
+              "name": "cm_ratio",
+              "bind": {
+                "calculate": "round(${cm_prix_hors} div ${cm_prix_saison}, 2)"
+              }
+            },
+            {
+              "type": "calculate",
+              "name": "cm_variation",
+              "bind": {
+                "calculate": "round((${cm_prix_hors} - ${cm_prix_saison}) div ${cm_prix_saison} * 100, 0)"
+              }
+            },
+            {
+              "type": "note",
+              "name": "cm_note",
+              "label": {
+                "Français (fr)": "Le prix hors saison est **${cm_variation} %** par rapport au prix de saison (rapport : ${cm_ratio})."
+              }
+            },
+            {
+              "type": "note",
+              "name": "cm_alerte",
+              "label": {
+                "Français (fr)": "⚠ Prix hors saison inférieur au prix de saison : confirmez les deux valeurs."
+              },
+              "bind": {
+                "relevant": "${cm_prix_hors} < ${cm_prix_saison}"
+              }
+            },
+            {
+              "type": "integer",
+              "name": "cm_part_bord_champ",
+              "label": {
+                "Français (fr)": "Part de la production vendue bord champ (%)"
+              },
+              "bind": {
+                "required": "yes",
+                "constraint": ". >= 0 and . <= 100",
+                "jr:constraintMsg": {
+                  "Français (fr)": "La valeur doit être comprise entre 0 et 100."
+                }
+              },
+              "control": {
+                "appearance": "numbers"
+              }
+            },
+            {
+              "type": "select all that apply",
+              "name": "cm_circuits",
+              "label": {
+                "Français (fr)": "Circuits de vente utilisés"
+              },
+              "bind": {
+                "required": "yes"
+              },
+              "parameters": {},
+              "itemset": "circuits",
+              "list_name": "circuits",
+              "choices": [
+                {
+                  "name": "bord_champ",
+                  "label": {
+                    "Français (fr)": "Vente bord champ"
+                  }
+                },
+                {
+                  "name": "grossiste",
+                  "label": {
+                    "Français (fr)": "Grossiste"
+                  }
+                },
+                {
+                  "name": "marche_local",
+                  "label": {
+                    "Français (fr)": "Marché local"
+                  }
+                },
+                {
+                  "name": "marche_regional",
+                  "label": {
+                    "Français (fr)": "Marché régional"
+                  }
+                },
+                {
+                  "name": "transformateur",
+                  "label": {
+                    "Français (fr)": "Transformateur"
+                  }
+                },
+                {
+                  "name": "export",
+                  "label": {
+                    "Français (fr)": "Export"
+                  }
+                },
+                {
+                  "name": "restauration",
+                  "label": {
+                    "Français (fr)": "Restauration collective"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "select all that apply",
+              "name": "cm_marches",
+              "label": {
+                "Français (fr)": "Marchés de destination"
+              },
+              "bind": {
+                "required": "yes"
+              },
+              "parameters": {},
+              "itemset": "marches",
+              "list_name": "marches",
+              "choices": [
+                {
+                  "name": "dakar",
+                  "label": {
+                    "Français (fr)": "Dakar"
+                  }
+                },
+                {
+                  "name": "thies",
+                  "label": {
+                    "Français (fr)": "Thiès"
+                  }
+                },
+                {
+                  "name": "saint_louis",
+                  "label": {
+                    "Français (fr)": "Saint-Louis"
+                  }
+                },
+                {
+                  "name": "louga",
+                  "label": {
+                    "Français (fr)": "Louga"
+                  }
+                },
+                {
+                  "name": "touba",
+                  "label": {
+                    "Français (fr)": "Touba"
+                  }
+                },
+                {
+                  "name": "kaolack",
+                  "label": {
+                    "Français (fr)": "Kaolack"
+                  }
+                },
+                {
+                  "name": "autre_senegal",
+                  "label": {
+                    "Français (fr)": "Autre localité du Sénégal"
+                  }
+                },
+                {
+                  "name": "export",
+                  "label": {
+                    "Français (fr)": "Export"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "select all that apply",
+              "name": "cm_acteurs",
+              "label": {
+                "Français (fr)": "Acteurs de la distribution rencontrés"
+              },
+              "bind": {
+                "required": "yes"
+              },
+              "parameters": {},
+              "itemset": "acteurs",
+              "list_name": "acteurs",
+              "choices": [
+                {
+                  "name": "grossiste",
+                  "label": {
+                    "Français (fr)": "Grossiste"
+                  }
+                },
+                {
+                  "name": "bana_bana",
+                  "label": {
+                    "Français (fr)": "Revendeur ambulant (bana-bana)"
+                  }
+                },
+                {
+                  "name": "detaillant",
+                  "label": {
+                    "Français (fr)": "Détaillant"
+                  }
+                },
+                {
+                  "name": "transformateur",
+                  "label": {
+                    "Français (fr)": "Transformateur"
+                  }
+                },
+                {
+                  "name": "exportateur",
+                  "label": {
+                    "Français (fr)": "Exportateur"
+                  }
+                },
+                {
+                  "name": "cooperative",
+                  "label": {
+                    "Français (fr)": "Coopérative ou union"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "calculate",
+              "name": "cm_valeur",
+              "bind": {
+                "calculate": "round(indexed-repeat(${prod_volume_calc}, ${rep_prod}, position(..)) * 1000 * ${cm_prix_saison}, 0)"
+              }
+            },
+            {
+              "type": "note",
+              "name": "cm_valeur_note",
+              "label": {
+                "Français (fr)": "Valeur indicative de la production au prix de saison : **${cm_valeur} FCFA**."
+              }
+            }
+          ]
+        },
+        {
+          "type": "calculate",
+          "name": "cm_valeur_totale",
+          "bind": {
+            "calculate": "sum(${cm_valeur})"
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "g_form",
+      "label": {
+        "Français (fr)": "7. Besoins en formation"
+      },
+      "bind": {
+        "relevant": "${consent}='oui'"
+      },
+      "children": [
+        {
+          "type": "select all that apply",
+          "name": "frm_themes",
+          "label": {
+            "Français (fr)": "Thèmes de formation souhaités"
+          },
+          "hint": {
+            "Français (fr)": "Cochez tous les thèmes exprimés par le répondant ; vous classerez les trois premiers ensuite."
+          },
+          "bind": {
+            "required": "yes"
+          },
+          "parameters": {},
+          "itemset": "themes_formation",
+          "list_name": "themes_formation",
+          "choices": [
+            {
+              "name": "conservation_froid",
+              "label": {
+                "Français (fr)": "Conservation au froid"
+              }
+            },
+            {
+              "name": "chaine_froid",
+              "label": {
+                "Français (fr)": "Gestion de la chaîne du froid"
+              }
+            },
+            {
+              "name": "haccp_iso",
+              "label": {
+                "Français (fr)": "Normes HACCP et ISO"
+              }
+            },
+            {
+              "name": "tri_calibrage",
+              "label": {
+                "Français (fr)": "Tri, calibrage et conditionnement"
+              }
+            },
+            {
+              "name": "bonnes_pratiques",
+              "label": {
+                "Français (fr)": "Bonnes pratiques post-récolte"
+              }
+            },
+            {
+              "name": "energie_solaire",
+              "label": {
+                "Français (fr)": "Réfrigération solaire"
+              }
+            },
+            {
+              "name": "gestion_coop",
+              "label": {
+                "Français (fr)": "Gestion de coopérative"
+              }
+            },
+            {
+              "name": "commercialisation",
+              "label": {
+                "Français (fr)": "Commercialisation"
+              }
+            },
+            {
+              "name": "numerique",
+              "label": {
+                "Français (fr)": "Outils numériques"
+              }
+            },
+            {
+              "name": "protection_sociale",
+              "label": {
+                "Français (fr)": "Protection sociale"
+              }
+            },
+            {
+              "name": "autre",
+              "label": {
+                "Français (fr)": "Autre"
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "name": "frm_theme_autre",
+          "label": {
+            "Français (fr)": "Précisez le thème"
+          },
+          "bind": {
+            "required": "yes",
+            "relevant": "selected(${frm_themes}, 'autre')"
+          }
+        },
+        {
+          "type": "select one",
+          "name": "frm_priorite1",
+          "label": {
+            "Français (fr)": "Thème prioritaire n° 1"
+          },
+          "bind": {
+            "required": "yes"
+          },
+          "choice_filter": "selected(${frm_themes}, name)",
+          "control": {
+            "appearance": "minimal"
+          },
+          "parameters": {},
+          "itemset": "themes_formation",
+          "list_name": "themes_formation",
+          "choices": [
+            {
+              "name": "conservation_froid",
+              "label": {
+                "Français (fr)": "Conservation au froid"
+              }
+            },
+            {
+              "name": "chaine_froid",
+              "label": {
+                "Français (fr)": "Gestion de la chaîne du froid"
+              }
+            },
+            {
+              "name": "haccp_iso",
+              "label": {
+                "Français (fr)": "Normes HACCP et ISO"
+              }
+            },
+            {
+              "name": "tri_calibrage",
+              "label": {
+                "Français (fr)": "Tri, calibrage et conditionnement"
+              }
+            },
+            {
+              "name": "bonnes_pratiques",
+              "label": {
+                "Français (fr)": "Bonnes pratiques post-récolte"
+              }
+            },
+            {
+              "name": "energie_solaire",
+              "label": {
+                "Français (fr)": "Réfrigération solaire"
+              }
+            },
+            {
+              "name": "gestion_coop",
+              "label": {
+                "Français (fr)": "Gestion de coopérative"
+              }
+            },
+            {
+              "name": "commercialisation",
+              "label": {
+                "Français (fr)": "Commercialisation"
+              }
+            },
+            {
+              "name": "numerique",
+              "label": {
+                "Français (fr)": "Outils numériques"
+              }
+            },
+            {
+              "name": "protection_sociale",
+              "label": {
+                "Français (fr)": "Protection sociale"
+              }
+            },
+            {
+              "name": "autre",
+              "label": {
+                "Français (fr)": "Autre"
+              }
+            }
+          ]
+        },
+        {
+          "type": "select one",
+          "name": "frm_priorite2",
+          "label": {
+            "Français (fr)": "Thème prioritaire n° 2"
+          },
+          "bind": {
+            "required": "yes",
+            "relevant": "count-selected(${frm_themes}) >= 2"
+          },
+          "choice_filter": "selected(${frm_themes}, name) and name != ${frm_priorite1}",
+          "control": {
+            "appearance": "minimal"
+          },
+          "parameters": {},
+          "itemset": "themes_formation",
+          "list_name": "themes_formation",
+          "choices": [
+            {
+              "name": "conservation_froid",
+              "label": {
+                "Français (fr)": "Conservation au froid"
+              }
+            },
+            {
+              "name": "chaine_froid",
+              "label": {
+                "Français (fr)": "Gestion de la chaîne du froid"
+              }
+            },
+            {
+              "name": "haccp_iso",
+              "label": {
+                "Français (fr)": "Normes HACCP et ISO"
+              }
+            },
+            {
+              "name": "tri_calibrage",
+              "label": {
+                "Français (fr)": "Tri, calibrage et conditionnement"
+              }
+            },
+            {
+              "name": "bonnes_pratiques",
+              "label": {
+                "Français (fr)": "Bonnes pratiques post-récolte"
+              }
+            },
+            {
+              "name": "energie_solaire",
+              "label": {
+                "Français (fr)": "Réfrigération solaire"
+              }
+            },
+            {
+              "name": "gestion_coop",
+              "label": {
+                "Français (fr)": "Gestion de coopérative"
+              }
+            },
+            {
+              "name": "commercialisation",
+              "label": {
+                "Français (fr)": "Commercialisation"
+              }
+            },
+            {
+              "name": "numerique",
+              "label": {
+                "Français (fr)": "Outils numériques"
+              }
+            },
+            {
+              "name": "protection_sociale",
+              "label": {
+                "Français (fr)": "Protection sociale"
+              }
+            },
+            {
+              "name": "autre",
+              "label": {
+                "Français (fr)": "Autre"
+              }
+            }
+          ]
+        },
+        {
+          "type": "select one",
+          "name": "frm_priorite3",
+          "label": {
+            "Français (fr)": "Thème prioritaire n° 3"
+          },
+          "bind": {
+            "required": "yes",
+            "relevant": "count-selected(${frm_themes}) >= 3"
+          },
+          "choice_filter": "selected(${frm_themes}, name) and name != ${frm_priorite1} and name != ${frm_priorite2}",
+          "control": {
+            "appearance": "minimal"
+          },
+          "parameters": {},
+          "itemset": "themes_formation",
+          "list_name": "themes_formation",
+          "choices": [
+            {
+              "name": "conservation_froid",
+              "label": {
+                "Français (fr)": "Conservation au froid"
+              }
+            },
+            {
+              "name": "chaine_froid",
+              "label": {
+                "Français (fr)": "Gestion de la chaîne du froid"
+              }
+            },
+            {
+              "name": "haccp_iso",
+              "label": {
+                "Français (fr)": "Normes HACCP et ISO"
+              }
+            },
+            {
+              "name": "tri_calibrage",
+              "label": {
+                "Français (fr)": "Tri, calibrage et conditionnement"
+              }
+            },
+            {
+              "name": "bonnes_pratiques",
+              "label": {
+                "Français (fr)": "Bonnes pratiques post-récolte"
+              }
+            },
+            {
+              "name": "energie_solaire",
+              "label": {
+                "Français (fr)": "Réfrigération solaire"
+              }
+            },
+            {
+              "name": "gestion_coop",
+              "label": {
+                "Français (fr)": "Gestion de coopérative"
+              }
+            },
+            {
+              "name": "commercialisation",
+              "label": {
+                "Français (fr)": "Commercialisation"
+              }
+            },
+            {
+              "name": "numerique",
+              "label": {
+                "Français (fr)": "Outils numériques"
+              }
+            },
+            {
+              "name": "protection_sociale",
+              "label": {
+                "Français (fr)": "Protection sociale"
+              }
+            },
+            {
+              "name": "autre",
+              "label": {
+                "Français (fr)": "Autre"
+              }
+            }
+          ]
+        },
+        {
+          "type": "select all that apply",
+          "name": "frm_profils",
+          "label": {
+            "Français (fr)": "Profils des bénéficiaires potentiels"
+          },
+          "bind": {
+            "required": "yes"
+          },
+          "parameters": {},
+          "itemset": "profils",
+          "list_name": "profils",
+          "choices": [
+            {
+              "name": "agriculteurs",
+              "label": {
+                "Français (fr)": "Agriculteurs"
+              }
+            },
+            {
+              "name": "agricultrices",
+              "label": {
+                "Français (fr)": "Agricultrices"
+              }
+            },
+            {
+              "name": "jeunes",
+              "label": {
+                "Français (fr)": "Jeunes"
+              }
+            },
+            {
+              "name": "techniciens",
+              "label": {
+                "Français (fr)": "Techniciens"
+              }
+            },
+            {
+              "name": "gestionnaires",
+              "label": {
+                "Français (fr)": "Gestionnaires de coopérative"
+              }
+            },
+            {
+              "name": "transporteurs",
+              "label": {
+                "Français (fr)": "Transporteurs"
+              }
+            },
+            {
+              "name": "commercants",
+              "label": {
+                "Français (fr)": "Commerçants"
+              }
+            }
+          ]
+        },
+        {
+          "type": "integer",
+          "name": "frm_effectif",
+          "label": {
+            "Français (fr)": "Nombre estimé de bénéficiaires"
+          },
+          "bind": {
+            "required": "yes",
+            "constraint": ". > 0 and . <= 10000",
+            "jr:constraintMsg": {
+              "Français (fr)": "Entre 1 et 10000."
+            }
+          }
+        },
+        {
+          "type": "integer",
+          "name": "frm_effectif_femmes",
+          "label": {
+            "Français (fr)": "Dont femmes"
+          },
+          "bind": {
+            "required": "yes",
+            "constraint": ". >= 0 and . <= ${frm_effectif}",
+            "jr:constraintMsg": {
+              "Français (fr)": "Ne peut pas dépasser l'effectif total."
+            }
+          }
+        },
+        {
+          "type": "calculate",
+          "name": "frm_pct_femmes",
+          "bind": {
+            "calculate": "round(${frm_effectif_femmes} div ${frm_effectif} * 100, 0)"
+          }
+        },
+        {
+          "type": "note",
+          "name": "frm_note",
+          "label": {
+            "Français (fr)": "Effectif estimé : **${frm_effectif}** personnes, dont **${frm_pct_femmes} %** de femmes."
+          }
+        },
+        {
+          "type": "select one",
+          "name": "frm_format",
+          "label": {
+            "Français (fr)": "Format de formation préféré"
+          },
+          "bind": {
+            "required": "yes"
+          },
+          "control": {
+            "appearance": "minimal"
+          },
+          "parameters": {},
+          "itemset": "formats",
+          "list_name": "formats",
+          "choices": [
+            {
+              "name": "village",
+              "label": {
+                "Français (fr)": "Sur place, au village"
+              }
+            },
+            {
+              "name": "regional",
+              "label": {
+                "Français (fr)": "Atelier régional"
+              }
+            },
+            {
+              "name": "en_ligne",
+              "label": {
+                "Français (fr)": "En ligne"
+              }
+            },
+            {
+              "name": "mixte",
+              "label": {
+                "Français (fr)": "Mixte"
+              }
+            }
+          ]
+        },
+        {
+          "type": "select all that apply",
+          "name": "frm_langues",
+          "label": {
+            "Français (fr)": "Langues d'animation souhaitées"
+          },
+          "bind": {
+            "required": "yes"
+          },
+          "parameters": {},
+          "itemset": "langues",
+          "list_name": "langues",
+          "choices": [
+            {
+              "name": "francais",
+              "label": {
+                "Français (fr)": "Français"
+              }
+            },
+            {
+              "name": "wolof",
+              "label": {
+                "Français (fr)": "Wolof"
+              }
+            },
+            {
+              "name": "pulaar",
+              "label": {
+                "Français (fr)": "Pulaar"
+              }
+            },
+            {
+              "name": "autre",
+              "label": {
+                "Français (fr)": "Autre"
+              }
+            }
+          ]
+        },
+        {
+          "type": "select all that apply",
+          "name": "frm_mois_libres",
+          "label": {
+            "Français (fr)": "Mois où les bénéficiaires sont les plus disponibles"
+          },
+          "bind": {
+            "required": "yes"
+          },
+          "control": {
+            "appearance": "columns-4"
+          },
+          "parameters": {},
+          "itemset": "mois",
+          "list_name": "mois",
+          "choices": [
+            {
+              "name": "m01",
+              "label": {
+                "Français (fr)": "Janvier"
+              }
+            },
+            {
+              "name": "m02",
+              "label": {
+                "Français (fr)": "Février"
+              }
+            },
+            {
+              "name": "m03",
+              "label": {
+                "Français (fr)": "Mars"
+              }
+            },
+            {
+              "name": "m04",
+              "label": {
+                "Français (fr)": "Avril"
+              }
+            },
+            {
+              "name": "m05",
+              "label": {
+                "Français (fr)": "Mai"
+              }
+            },
+            {
+              "name": "m06",
+              "label": {
+                "Français (fr)": "Juin"
+              }
+            },
+            {
+              "name": "m07",
+              "label": {
+                "Français (fr)": "Juillet"
+              }
+            },
+            {
+              "name": "m08",
+              "label": {
+                "Français (fr)": "Août"
+              }
+            },
+            {
+              "name": "m09",
+              "label": {
+                "Français (fr)": "Septembre"
+              }
+            },
+            {
+              "name": "m10",
+              "label": {
+                "Français (fr)": "Octobre"
+              }
+            },
+            {
+              "name": "m11",
+              "label": {
+                "Français (fr)": "Novembre"
+              }
+            },
+            {
+              "name": "m12",
+              "label": {
+                "Français (fr)": "Décembre"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "g_ind",
+      "label": {
+        "Français (fr)": "8. Mesures d'indicateurs (facultatif)"
+      },
+      "bind": {
+        "relevant": "${consent}='oui'"
+      },
+      "children": [
+        {
+          "type": "integer",
+          "name": "ind_nb",
+          "label": {
+            "Français (fr)": "Nombre de mesures d'indicateurs à enregistrer"
+          },
+          "bind": {
+            "constraint": ". >= 0 and . <= 20",
+            "jr:constraintMsg": {
+              "Français (fr)": "Entre 0 et 20."
+            }
+          },
+          "default": "0"
+        },
+        {
+          "type": "repeat",
+          "name": "rep_ind",
+          "label": {
+            "Français (fr)": "Mesure d'un indicateur"
+          },
+          "control": {
+            "jr:count": "${ind_nb}"
+          },
+          "children": [
+            {
+              "type": "select one",
+              "name": "ind_code",
+              "label": {
+                "Français (fr)": "Indicateur mesuré"
+              },
+              "hint": {
+                "Français (fr)": "Liste d'exemple : à remplacer par les indicateurs contractuels du projet."
+              },
+              "bind": {
+                "required": "yes"
+              },
+              "control": {
+                "appearance": "minimal"
+              },
+              "parameters": {},
+              "itemset": "indicateurs",
+              "list_name": "indicateurs",
+              "choices": [
+                {
+                  "name": "producteurs_formes",
+                  "label": {
+                    "Français (fr)": "Producteurs formés [exemple]"
+                  }
+                },
+                {
+                  "name": "femmes_formees",
+                  "label": {
+                    "Français (fr)": "Part de femmes formées [exemple]"
+                  }
+                },
+                {
+                  "name": "volume_stocke_froid",
+                  "label": {
+                    "Français (fr)": "Volume stocké au froid [exemple]"
+                  }
+                },
+                {
+                  "name": "reduction_pertes",
+                  "label": {
+                    "Français (fr)": "Réduction des pertes [exemple]"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "decimal",
+              "name": "ind_valeur",
+              "label": {
+                "Français (fr)": "Valeur réalisée"
+              },
+              "bind": {
+                "required": "yes",
+                "constraint": ". >= 0",
+                "jr:constraintMsg": {
+                  "Français (fr)": "La valeur doit être positive."
+                }
+              }
+            },
+            {
+              "type": "calculate",
+              "name": "ind_unite",
+              "bind": {
+                "calculate": "if(${ind_code}='producteurs_formes', 'personnes', if(${ind_code}='femmes_formees', '%', if(${ind_code}='volume_stocke_froid', 'tonnes', '%')))"
+              }
+            },
+            {
+              "type": "select one",
+              "name": "ind_genre",
+              "label": {
+                "Français (fr)": "Désagrégation par genre"
+              },
+              "bind": {
+                "required": "yes"
+              },
+              "control": {
+                "appearance": "horizontal-compact"
+              },
+              "parameters": {},
+              "itemset": "genres",
+              "list_name": "genres",
+              "choices": [
+                {
+                  "name": "femmes",
+                  "label": {
+                    "Français (fr)": "Femmes"
+                  }
+                },
+                {
+                  "name": "hommes",
+                  "label": {
+                    "Français (fr)": "Hommes"
+                  }
+                },
+                {
+                  "name": "jeunes",
+                  "label": {
+                    "Français (fr)": "Jeunes"
+                  }
+                },
+                {
+                  "name": "tous",
+                  "label": {
+                    "Français (fr)": "Tous publics"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "select one",
+              "name": "ind_filiere",
+              "label": {
+                "Français (fr)": "Filière concernée"
+              },
+              "control": {
+                "appearance": "minimal"
+              },
+              "parameters": {},
+              "itemset": "cultures",
+              "list_name": "cultures",
+              "choices": [
+                {
+                  "name": "oignon",
+                  "label": {
+                    "Français (fr)": "Oignon"
+                  }
+                },
+                {
+                  "name": "tomate",
+                  "label": {
+                    "Français (fr)": "Tomate"
+                  }
+                },
+                {
+                  "name": "pomme_de_terre",
+                  "label": {
+                    "Français (fr)": "Pomme de terre"
+                  }
+                },
+                {
+                  "name": "autre",
+                  "label": {
+                    "Français (fr)": "Autre culture"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "date",
+              "name": "ind_date",
+              "label": {
+                "Français (fr)": "Date de la mesure"
+              },
+              "bind": {
+                "required": "yes",
+                "constraint": ". <= today()",
+                "jr:constraintMsg": {
+                  "Français (fr)": "La date ne peut pas être dans le futur."
+                }
+              },
+              "default": "today()",
+              "_dynamic_default": true,
+              "actions": [
+                {
+                  "name": "setvalue",
+                  "event": "odk-instance-first-load"
+                },
+                {
+                  "name": "setvalue",
+                  "event": "odk-new-repeat"
+                }
+              ]
+            },
+            {
+              "type": "select one",
+              "name": "ind_source",
+              "label": {
+                "Français (fr)": "Source de la donnée"
+              },
+              "bind": {
+                "required": "yes"
+              },
+              "control": {
+                "appearance": "minimal"
+              },
+              "parameters": {},
+              "itemset": "sources_ind",
+              "list_name": "sources_ind",
+              "choices": [
+                {
+                  "name": "enquete",
+                  "label": {
+                    "Français (fr)": "Enquête terrain"
+                  }
+                },
+                {
+                  "name": "registre",
+                  "label": {
+                    "Français (fr)": "Registre ou liste de présence"
+                  }
+                },
+                {
+                  "name": "rapport",
+                  "label": {
+                    "Français (fr)": "Rapport d'activité"
+                  }
+                },
+                {
+                  "name": "autre",
+                  "label": {
+                    "Français (fr)": "Autre"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "name": "ind_commentaire",
+              "label": {
+                "Français (fr)": "Commentaire"
+              },
+              "control": {
+                "appearance": "multiline"
+              }
+            },
+            {
+              "type": "note",
+              "name": "ind_note",
+              "label": {
+                "Français (fr)": "Mesure enregistrée : **${ind_valeur} ${ind_unite}**."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "g_cloture",
+      "label": {
+        "Français (fr)": "9. Contrôle et clôture"
+      },
+      "bind": {
+        "relevant": "${consent}='oui'"
+      },
+      "children": [
+        {
+          "type": "calculate",
+          "name": "fiche_uuid",
+          "bind": {
+            "calculate": "uuid()"
+          }
+        },
+        {
+          "type": "calculate",
+          "name": "cle_unicite",
+          "bind": {
+            "calculate": "concat(${site}, '_', ${campagne})"
+          }
+        },
+        {
+          "type": "calculate",
+          "name": "statut_import",
+          "bind": {
+            "calculate": "'a_valider'"
+          }
+        },
+        {
+          "type": "calculate",
+          "name": "source_collecte",
+          "bind": {
+            "calculate": "${type_collecte}"
+          }
+        },
+        {
+          "type": "calculate",
+          "name": "duree_minutes",
+          "bind": {
+            "calculate": "round((decimal-date-time(now()) - decimal-date-time(${start})) * 1440, 0)"
+          }
+        },
+        {
+          "type": "note",
+          "name": "recap",
+          "label": {
+            "Français (fr)": "**Récapitulatif avant envoi**\nSite : ${site_nom}, campagne ${campagne}.\nCultures suivies : ${n_cultures}. Production estimée : ${prod_vol_total} t.\nPerte moyenne pondérée : ${pt_taux_site} %.\nOrganisations : ${org_nb} (${org_tot_membres} membres).\nDurée de saisie : ${duree_minutes} min."
+          }
+        },
+        {
+          "type": "note",
+          "name": "alerte_vite",
+          "label": {
+            "Français (fr)": "⚠ Ce formulaire a été rempli en moins de 5 minutes. Relisez les réponses avant l'envoi."
+          },
+          "bind": {
+            "relevant": "${duree_minutes} < 5"
+          }
+        },
+        {
+          "type": "text",
+          "name": "commentaire",
+          "label": {
+            "Français (fr)": "Observations de l'enquêteur (facultatif)"
+          },
+          "control": {
+            "appearance": "multiline"
+          }
+        },
+        {
+          "type": "photo",
+          "name": "signature",
+          "label": {
+            "Français (fr)": "Signature du responsable de zone (remontées uniquement)"
+          },
+          "bind": {
+            "relevant": "${type_collecte}='remontee'",
+            "orx:max-pixels": "600"
+          },
+          "control": {
+            "appearance": "signature"
+          },
+          "parameters": "max-pixels=600"
+        },
+        {
+          "type": "select one",
+          "name": "certification",
+          "label": {
+            "Français (fr)": "Confirmation"
+          },
+          "bind": {
+            "required": "yes",
+            "jr:requiredMsg": {
+              "Français (fr)": "Cochez la confirmation pour pouvoir envoyer."
+            },
+            "constraint": ". = 'oui'",
+            "jr:constraintMsg": {
+              "Français (fr)": "La confirmation est nécessaire pour envoyer."
+            }
+          },
+          "parameters": {},
+          "itemset": "certifie",
+          "list_name": "certifie",
+          "choices": [
+            {
+              "name": "oui",
+              "label": {
+                "Français (fr)": "Je certifie que ces informations correspondent à ce qui a été observé ou transmis"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "meta",
+      "type": "group",
+      "control": {
+        "bodyless": true
+      },
+      "children": [
+        {
+          "type": "audit",
+          "name": "audit",
+          "parameters": "track-changes=true",
+          "bind": {
+            "odk:track-changes": "true"
+          }
+        },
+        {
+          "name": "instanceID",
+          "bind": {
+            "readonly": "true()",
+            "jr:preload": "uid"
+          },
+          "type": "calculate"
+        },
+        {
+          "name": "instanceName",
+          "bind": {
+            "calculate": "concat(${site_nom}, ' - ', ${campagne}, ' - ', ${date_visite})"
+          },
+          "type": "calculate"
+        }
+      ]
+    }
+  ],
+  "style": "pages",
+  "instance_name": "concat(${site_nom}, ' - ', ${campagne}, ' - ', ${date_visite})",
+  "choices": {
+    "oui_non": [
+      {
+        "name": "oui",
+        "label": {
+          "Français (fr)": "Oui"
+        }
+      },
+      {
+        "name": "non",
+        "label": {
+          "Français (fr)": "Non"
+        }
+      }
+    ],
+    "sites": [
+      {
+        "name": "podor_fanaye",
+        "label": {
+          "Français (fr)": "Podor-Fanaye"
+        }
+      },
+      {
+        "name": "thies_ngomene",
+        "label": {
+          "Français (fr)": "Thiès-Ngomène"
+        }
+      },
+      {
+        "name": "louga_potou",
+        "label": {
+          "Français (fr)": "Louga-Potou"
+        }
+      },
+      {
+        "name": "thieppe",
+        "label": {
+          "Français (fr)": "Thieppe"
+        }
+      }
+    ],
+    "campagnes": [
+      {
+        "name": "camp_2025_2026",
+        "label": {
+          "Français (fr)": "Campagne 2025-2026"
+        }
+      },
+      {
+        "name": "camp_2026_2027",
+        "label": {
+          "Français (fr)": "Campagne 2026-2027"
+        }
+      }
+    ],
+    "types_collecte": [
+      {
+        "name": "terrain",
+        "label": {
+          "Français (fr)": "Collecte directe sur le terrain"
+        }
+      },
+      {
+        "name": "remontee",
+        "label": {
+          "Français (fr)": "Remontée d'un responsable de zone"
+        }
+      }
+    ],
+    "roles": [
+      {
+        "name": "chef_site",
+        "label": {
+          "Français (fr)": "Chef de site"
+        }
+      },
+      {
+        "name": "president_org",
+        "label": {
+          "Français (fr)": "Président ou responsable d'organisation"
+        }
+      },
+      {
+        "name": "coordinateur",
+        "label": {
+          "Français (fr)": "Coordinateur régional"
+        }
+      },
+      {
+        "name": "technicien",
+        "label": {
+          "Français (fr)": "Technicien agricole"
+        }
+      },
+      {
+        "name": "producteur",
+        "label": {
+          "Français (fr)": "Producteur"
+        }
+      },
+      {
+        "name": "autre",
+        "label": {
+          "Français (fr)": "Autre"
+        }
+      }
+    ],
+    "acces_route": [
+      {
+        "name": "route_goudronnee",
+        "label": {
+          "Français (fr)": "Route goudronnée"
+        }
+      },
+      {
+        "name": "piste_toutes_saisons",
+        "label": {
+          "Français (fr)": "Piste praticable toute l'année"
+        }
+      },
+      {
+        "name": "piste_saison_seche",
+        "label": {
+          "Français (fr)": "Piste praticable en saison sèche seulement"
+        }
+      },
+      {
+        "name": "aucune",
+        "label": {
+          "Français (fr)": "Pas d'accès en véhicule"
+        }
+      }
+    ],
+    "foncier": [
+      {
+        "name": "titre_foncier",
+        "label": {
+          "Français (fr)": "Titre foncier"
+        }
+      },
+      {
+        "name": "bail",
+        "label": {
+          "Français (fr)": "Bail"
+        }
+      },
+      {
+        "name": "deliberation",
+        "label": {
+          "Français (fr)": "Délibération communale"
+        }
+      },
+      {
+        "name": "droit_usage",
+        "label": {
+          "Français (fr)": "Droit d'usage coutumier"
+        }
+      },
+      {
+        "name": "autre",
+        "label": {
+          "Français (fr)": "Autre"
+        }
+      }
+    ],
+    "eau_sources": [
+      {
+        "name": "forage",
+        "label": {
+          "Français (fr)": "Forage"
+        }
+      },
+      {
+        "name": "canal",
+        "label": {
+          "Français (fr)": "Canal d'irrigation"
+        }
+      },
+      {
+        "name": "fleuve",
+        "label": {
+          "Français (fr)": "Fleuve ou cours d'eau"
+        }
+      },
+      {
+        "name": "reseau",
+        "label": {
+          "Français (fr)": "Réseau public"
+        }
+      },
+      {
+        "name": "puits",
+        "label": {
+          "Français (fr)": "Puits"
+        }
+      },
+      {
+        "name": "aucune",
+        "label": {
+          "Français (fr)": "Aucune"
+        }
+      }
+    ],
+    "elec_sources": [
+      {
+        "name": "reseau",
+        "label": {
+          "Français (fr)": "Réseau"
+        }
+      },
+      {
+        "name": "groupe",
+        "label": {
+          "Français (fr)": "Groupe électrogène"
+        }
+      },
+      {
+        "name": "solaire",
+        "label": {
+          "Français (fr)": "Solaire"
+        }
+      },
+      {
+        "name": "aucune",
+        "label": {
+          "Français (fr)": "Aucune"
+        }
+      }
+    ],
+    "fiabilite": [
+      {
+        "name": "bonne",
+        "label": {
+          "Français (fr)": "Bonne"
+        }
+      },
+      {
+        "name": "moyenne",
+        "label": {
+          "Français (fr)": "Moyenne"
+        }
+      },
+      {
+        "name": "faible",
+        "label": {
+          "Français (fr)": "Faible"
+        }
+      }
+    ],
+    "infrastructures": [
+      {
+        "name": "hangar",
+        "label": {
+          "Français (fr)": "Hangar de stockage"
+        }
+      },
+      {
+        "name": "chambre_froide",
+        "label": {
+          "Français (fr)": "Chambre froide"
+        }
+      },
+      {
+        "name": "quai",
+        "label": {
+          "Français (fr)": "Quai de chargement"
+        }
+      },
+      {
+        "name": "aire_sechage",
+        "label": {
+          "Français (fr)": "Aire de séchage"
+        }
+      },
+      {
+        "name": "atelier_tri",
+        "label": {
+          "Français (fr)": "Atelier de tri et calibrage"
+        }
+      },
+      {
+        "name": "point_eau",
+        "label": {
+          "Français (fr)": "Point d'eau"
+        }
+      },
+      {
+        "name": "bureau",
+        "label": {
+          "Français (fr)": "Bureau ou local de gestion"
+        }
+      },
+      {
+        "name": "aucune",
+        "label": {
+          "Français (fr)": "Aucune"
+        }
+      }
+    ],
+    "etat_infra": [
+      {
+        "name": "bon",
+        "label": {
+          "Français (fr)": "Bon état"
+        }
+      },
+      {
+        "name": "a_rehabiliter",
+        "label": {
+          "Français (fr)": "À réhabiliter"
+        }
+      },
+      {
+        "name": "hors_service",
+        "label": {
+          "Français (fr)": "Hors service"
+        }
+      }
+    ],
+    "cultures": [
+      {
+        "name": "oignon",
+        "label": {
+          "Français (fr)": "Oignon"
+        }
+      },
+      {
+        "name": "tomate",
+        "label": {
+          "Français (fr)": "Tomate"
+        }
+      },
+      {
+        "name": "pomme_de_terre",
+        "label": {
+          "Français (fr)": "Pomme de terre"
+        }
+      },
+      {
+        "name": "autre",
+        "label": {
+          "Français (fr)": "Autre culture"
+        }
+      }
+    ],
+    "varietes": [
+      {
+        "name": "violet_galmi",
+        "label": {
+          "Français (fr)": "Violet de Galmi"
+        },
+        "culture": "oignon"
+      },
+      {
+        "name": "noflaye",
+        "label": {
+          "Français (fr)": "Noflaye"
+        },
+        "culture": "oignon"
+      },
+      {
+        "name": "mongal",
+        "label": {
+          "Français (fr)": "Mongal F1"
+        },
+        "culture": "tomate"
+      },
+      {
+        "name": "roma",
+        "label": {
+          "Français (fr)": "Roma VF"
+        },
+        "culture": "tomate"
+      },
+      {
+        "name": "spunta",
+        "label": {
+          "Français (fr)": "Spunta"
+        },
+        "culture": "pomme_de_terre"
+      },
+      {
+        "name": "diamant",
+        "label": {
+          "Français (fr)": "Diamant"
+        },
+        "culture": "pomme_de_terre"
+      },
+      {
+        "name": "autre",
+        "label": {
+          "Français (fr)": "Autre variété"
+        },
+        "culture": "toutes"
+      }
+    ],
+    "irrigation": [
+      {
+        "name": "goutte_a_goutte",
+        "label": {
+          "Français (fr)": "Goutte-à-goutte"
+        }
+      },
+      {
+        "name": "aspersion",
+        "label": {
+          "Français (fr)": "Aspersion"
+        }
+      },
+      {
+        "name": "gravitaire",
+        "label": {
+          "Français (fr)": "Gravitaire (canaux, rigoles)"
+        }
+      },
+      {
+        "name": "pluvial",
+        "label": {
+          "Français (fr)": "Pluvial, sans irrigation"
+        }
+      }
+    ],
+    "mois": [
+      {
+        "name": "m01",
+        "label": {
+          "Français (fr)": "Janvier"
+        }
+      },
+      {
+        "name": "m02",
+        "label": {
+          "Français (fr)": "Février"
+        }
+      },
+      {
+        "name": "m03",
+        "label": {
+          "Français (fr)": "Mars"
+        }
+      },
+      {
+        "name": "m04",
+        "label": {
+          "Français (fr)": "Avril"
+        }
+      },
+      {
+        "name": "m05",
+        "label": {
+          "Français (fr)": "Mai"
+        }
+      },
+      {
+        "name": "m06",
+        "label": {
+          "Français (fr)": "Juin"
+        }
+      },
+      {
+        "name": "m07",
+        "label": {
+          "Français (fr)": "Juillet"
+        }
+      },
+      {
+        "name": "m08",
+        "label": {
+          "Français (fr)": "Août"
+        }
+      },
+      {
+        "name": "m09",
+        "label": {
+          "Français (fr)": "Septembre"
+        }
+      },
+      {
+        "name": "m10",
+        "label": {
+          "Français (fr)": "Octobre"
+        }
+      },
+      {
+        "name": "m11",
+        "label": {
+          "Français (fr)": "Novembre"
+        }
+      },
+      {
+        "name": "m12",
+        "label": {
+          "Français (fr)": "Décembre"
+        }
+      }
+    ],
+    "org_types": [
+      {
+        "name": "cooperative",
+        "label": {
+          "Français (fr)": "Coopérative"
+        }
+      },
+      {
+        "name": "gie",
+        "label": {
+          "Français (fr)": "GIE"
+        }
+      },
+      {
+        "name": "union",
+        "label": {
+          "Français (fr)": "Union"
+        }
+      },
+      {
+        "name": "autre",
+        "label": {
+          "Français (fr)": "Autre"
+        }
+      }
+    ],
+    "org_activites": [
+      {
+        "name": "production",
+        "label": {
+          "Français (fr)": "Production"
+        }
+      },
+      {
+        "name": "stockage",
+        "label": {
+          "Français (fr)": "Stockage"
+        }
+      },
+      {
+        "name": "commercialisation",
+        "label": {
+          "Français (fr)": "Commercialisation"
+        }
+      },
+      {
+        "name": "transformation",
+        "label": {
+          "Français (fr)": "Transformation"
+        }
+      },
+      {
+        "name": "intrants",
+        "label": {
+          "Français (fr)": "Achat groupé d'intrants"
+        }
+      }
+    ],
+    "niveau_pratique": [
+      {
+        "name": "maitrise",
+        "label": {
+          "Français (fr)": "Maîtrisé"
+        }
+      },
+      {
+        "name": "partiel",
+        "label": {
+          "Français (fr)": "Partiellement maîtrisé"
+        }
+      },
+      {
+        "name": "absent",
+        "label": {
+          "Français (fr)": "Absent"
+        }
+      }
+    ],
+    "causes": [
+      {
+        "name": "maladies_ravageurs",
+        "label": {
+          "Français (fr)": "Maladies et ravageurs"
+        }
+      },
+      {
+        "name": "chaleur",
+        "label": {
+          "Français (fr)": "Chaleur et déshydratation"
+        }
+      },
+      {
+        "name": "manutention",
+        "label": {
+          "Français (fr)": "Manutention et blessures"
+        }
+      },
+      {
+        "name": "transport",
+        "label": {
+          "Français (fr)": "Conditions de transport"
+        }
+      },
+      {
+        "name": "invendus",
+        "label": {
+          "Français (fr)": "Invendus"
+        }
+      },
+      {
+        "name": "stockage_inadapte",
+        "label": {
+          "Français (fr)": "Stockage inadapté"
+        }
+      },
+      {
+        "name": "autre",
+        "label": {
+          "Français (fr)": "Autre"
+        }
+      }
+    ],
+    "emballages": [
+      {
+        "name": "cageot",
+        "label": {
+          "Français (fr)": "Cageot plastique"
+        }
+      },
+      {
+        "name": "sac_jute",
+        "label": {
+          "Français (fr)": "Sac de jute"
+        }
+      },
+      {
+        "name": "sac_plastique",
+        "label": {
+          "Français (fr)": "Sac plastique"
+        }
+      },
+      {
+        "name": "carton",
+        "label": {
+          "Français (fr)": "Carton"
+        }
+      },
+      {
+        "name": "vrac",
+        "label": {
+          "Français (fr)": "Vrac"
+        }
+      }
+    ],
+    "stockage_types": [
+      {
+        "name": "plein_air",
+        "label": {
+          "Français (fr)": "Plein air"
+        }
+      },
+      {
+        "name": "hangar",
+        "label": {
+          "Français (fr)": "Hangar"
+        }
+      },
+      {
+        "name": "chambre_froide",
+        "label": {
+          "Français (fr)": "Chambre froide"
+        }
+      },
+      {
+        "name": "autre",
+        "label": {
+          "Français (fr)": "Autre"
+        }
+      }
+    ],
+    "circuits": [
+      {
+        "name": "bord_champ",
+        "label": {
+          "Français (fr)": "Vente bord champ"
+        }
+      },
+      {
+        "name": "grossiste",
+        "label": {
+          "Français (fr)": "Grossiste"
+        }
+      },
+      {
+        "name": "marche_local",
+        "label": {
+          "Français (fr)": "Marché local"
+        }
+      },
+      {
+        "name": "marche_regional",
+        "label": {
+          "Français (fr)": "Marché régional"
+        }
+      },
+      {
+        "name": "transformateur",
+        "label": {
+          "Français (fr)": "Transformateur"
+        }
+      },
+      {
+        "name": "export",
+        "label": {
+          "Français (fr)": "Export"
+        }
+      },
+      {
+        "name": "restauration",
+        "label": {
+          "Français (fr)": "Restauration collective"
+        }
+      }
+    ],
+    "marches": [
+      {
+        "name": "dakar",
+        "label": {
+          "Français (fr)": "Dakar"
+        }
+      },
+      {
+        "name": "thies",
+        "label": {
+          "Français (fr)": "Thiès"
+        }
+      },
+      {
+        "name": "saint_louis",
+        "label": {
+          "Français (fr)": "Saint-Louis"
+        }
+      },
+      {
+        "name": "louga",
+        "label": {
+          "Français (fr)": "Louga"
+        }
+      },
+      {
+        "name": "touba",
+        "label": {
+          "Français (fr)": "Touba"
+        }
+      },
+      {
+        "name": "kaolack",
+        "label": {
+          "Français (fr)": "Kaolack"
+        }
+      },
+      {
+        "name": "autre_senegal",
+        "label": {
+          "Français (fr)": "Autre localité du Sénégal"
+        }
+      },
+      {
+        "name": "export",
+        "label": {
+          "Français (fr)": "Export"
+        }
+      }
+    ],
+    "acteurs": [
+      {
+        "name": "grossiste",
+        "label": {
+          "Français (fr)": "Grossiste"
+        }
+      },
+      {
+        "name": "bana_bana",
+        "label": {
+          "Français (fr)": "Revendeur ambulant (bana-bana)"
+        }
+      },
+      {
+        "name": "detaillant",
+        "label": {
+          "Français (fr)": "Détaillant"
+        }
+      },
+      {
+        "name": "transformateur",
+        "label": {
+          "Français (fr)": "Transformateur"
+        }
+      },
+      {
+        "name": "exportateur",
+        "label": {
+          "Français (fr)": "Exportateur"
+        }
+      },
+      {
+        "name": "cooperative",
+        "label": {
+          "Français (fr)": "Coopérative ou union"
+        }
+      }
+    ],
+    "themes_formation": [
+      {
+        "name": "conservation_froid",
+        "label": {
+          "Français (fr)": "Conservation au froid"
+        }
+      },
+      {
+        "name": "chaine_froid",
+        "label": {
+          "Français (fr)": "Gestion de la chaîne du froid"
+        }
+      },
+      {
+        "name": "haccp_iso",
+        "label": {
+          "Français (fr)": "Normes HACCP et ISO"
+        }
+      },
+      {
+        "name": "tri_calibrage",
+        "label": {
+          "Français (fr)": "Tri, calibrage et conditionnement"
+        }
+      },
+      {
+        "name": "bonnes_pratiques",
+        "label": {
+          "Français (fr)": "Bonnes pratiques post-récolte"
+        }
+      },
+      {
+        "name": "energie_solaire",
+        "label": {
+          "Français (fr)": "Réfrigération solaire"
+        }
+      },
+      {
+        "name": "gestion_coop",
+        "label": {
+          "Français (fr)": "Gestion de coopérative"
+        }
+      },
+      {
+        "name": "commercialisation",
+        "label": {
+          "Français (fr)": "Commercialisation"
+        }
+      },
+      {
+        "name": "numerique",
+        "label": {
+          "Français (fr)": "Outils numériques"
+        }
+      },
+      {
+        "name": "protection_sociale",
+        "label": {
+          "Français (fr)": "Protection sociale"
+        }
+      },
+      {
+        "name": "autre",
+        "label": {
+          "Français (fr)": "Autre"
+        }
+      }
+    ],
+    "profils": [
+      {
+        "name": "agriculteurs",
+        "label": {
+          "Français (fr)": "Agriculteurs"
+        }
+      },
+      {
+        "name": "agricultrices",
+        "label": {
+          "Français (fr)": "Agricultrices"
+        }
+      },
+      {
+        "name": "jeunes",
+        "label": {
+          "Français (fr)": "Jeunes"
+        }
+      },
+      {
+        "name": "techniciens",
+        "label": {
+          "Français (fr)": "Techniciens"
+        }
+      },
+      {
+        "name": "gestionnaires",
+        "label": {
+          "Français (fr)": "Gestionnaires de coopérative"
+        }
+      },
+      {
+        "name": "transporteurs",
+        "label": {
+          "Français (fr)": "Transporteurs"
+        }
+      },
+      {
+        "name": "commercants",
+        "label": {
+          "Français (fr)": "Commerçants"
+        }
+      }
+    ],
+    "formats": [
+      {
+        "name": "village",
+        "label": {
+          "Français (fr)": "Sur place, au village"
+        }
+      },
+      {
+        "name": "regional",
+        "label": {
+          "Français (fr)": "Atelier régional"
+        }
+      },
+      {
+        "name": "en_ligne",
+        "label": {
+          "Français (fr)": "En ligne"
+        }
+      },
+      {
+        "name": "mixte",
+        "label": {
+          "Français (fr)": "Mixte"
+        }
+      }
+    ],
+    "langues": [
+      {
+        "name": "francais",
+        "label": {
+          "Français (fr)": "Français"
+        }
+      },
+      {
+        "name": "wolof",
+        "label": {
+          "Français (fr)": "Wolof"
+        }
+      },
+      {
+        "name": "pulaar",
+        "label": {
+          "Français (fr)": "Pulaar"
+        }
+      },
+      {
+        "name": "autre",
+        "label": {
+          "Français (fr)": "Autre"
+        }
+      }
+    ],
+    "indicateurs": [
+      {
+        "name": "producteurs_formes",
+        "label": {
+          "Français (fr)": "Producteurs formés [exemple]"
+        }
+      },
+      {
+        "name": "femmes_formees",
+        "label": {
+          "Français (fr)": "Part de femmes formées [exemple]"
+        }
+      },
+      {
+        "name": "volume_stocke_froid",
+        "label": {
+          "Français (fr)": "Volume stocké au froid [exemple]"
+        }
+      },
+      {
+        "name": "reduction_pertes",
+        "label": {
+          "Français (fr)": "Réduction des pertes [exemple]"
+        }
+      }
+    ],
+    "genres": [
+      {
+        "name": "femmes",
+        "label": {
+          "Français (fr)": "Femmes"
+        }
+      },
+      {
+        "name": "hommes",
+        "label": {
+          "Français (fr)": "Hommes"
+        }
+      },
+      {
+        "name": "jeunes",
+        "label": {
+          "Français (fr)": "Jeunes"
+        }
+      },
+      {
+        "name": "tous",
+        "label": {
+          "Français (fr)": "Tous publics"
+        }
+      }
+    ],
+    "sources_ind": [
+      {
+        "name": "enquete",
+        "label": {
+          "Français (fr)": "Enquête terrain"
+        }
+      },
+      {
+        "name": "registre",
+        "label": {
+          "Français (fr)": "Registre ou liste de présence"
+        }
+      },
+      {
+        "name": "rapport",
+        "label": {
+          "Français (fr)": "Rapport d'activité"
+        }
+      },
+      {
+        "name": "autre",
+        "label": {
+          "Français (fr)": "Autre"
+        }
+      }
+    ],
+    "certifie": [
+      {
+        "name": "oui",
+        "label": {
+          "Français (fr)": "Je certifie que ces informations correspondent à ce qui a été observé ou transmis"
+        }
+      }
+    ]
+  }
+}

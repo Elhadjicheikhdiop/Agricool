@@ -1,0 +1,600 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default-Deny Catch-All)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Phase 3: Reusable Hardened Global Helpers
+    // -------------------------------------------------------------------------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrapAdmin() {
+      return isVerifiedUser()
+        && request.auth.token.email == 'khariskhan054@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrapAdmin()
+        || (isVerifiedUser()
+          && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isOwner(ownerId) {
+      return isVerifiedUser() && request.auth.uid == ownerId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidOptionalId(id) {
+      return id is string
+        && (id.size() == 0 || (id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$')));
+    }
+
+    function isValidCollectionKey(key) {
+      return key is string && key in [
+        'sites',
+        'productions',
+        'organisations',
+        'pertes',
+        'prix',
+        'formations',
+        'alertes',
+        'journal',
+        'dictionnaire',
+        'kobo_forms',
+        'kobo_submissions',
+        'kobo_answers'
+      ];
+    }
+
+    // -------------------------------------------------------------------------
+    // Validation Blueprint: Canonical AgriStock Document
+    // -------------------------------------------------------------------------
+    function isValidAgriStockDocument(data, docId, expectedCollection) {
+      return data.keys().hasAll([
+          'id',
+          'ownerId',
+          'collectionKey',
+          'code',
+          'siteId',
+          'label',
+          'status',
+          'data',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'ownerId',
+          'collectionKey',
+          'code',
+          'siteId',
+          'label',
+          'status',
+          'data',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.id == docId
+        && isValidId(data.ownerId)
+        && isValidCollectionKey(data.collectionKey)
+        && data.collectionKey == expectedCollection
+        && data.code is string && data.code.size() <= 120
+        && isValidOptionalId(data.siteId)
+        && data.label is string && data.label.size() <= 200
+        && data.status is string && data.status.size() <= 60
+        && data.data is map && data.data.keys().size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isSharedRoleOwner(ownerId) {
+      return ownerId == 'agristock_shared';
+    }
+
+    function canCreateAgriStockDoc(docId, expectedCollection) {
+      return isValidId(docId)
+        && isValidAgriStockDocument(incoming(), docId, expectedCollection)
+        && (
+          (isVerifiedUser() && incoming().ownerId == request.auth.uid)
+          || isSharedRoleOwner(incoming().ownerId)
+        )
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+    }
+
+    function canUpdateAgriStockDoc(docId, expectedCollection) {
+      return isValidId(docId)
+        && isValidAgriStockDocument(incoming(), docId, expectedCollection)
+        && (
+          isOwner(existing().ownerId)
+          || isAdmin()
+          || (isSharedRoleOwner(existing().ownerId) && isSharedRoleOwner(incoming().ownerId))
+        )
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().collectionKey == existing().collectionKey
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Sync / Upsert business record fields
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'code',
+            'siteId',
+            'label',
+            'status',
+            'data',
+            'createdAt',
+            'updatedAt'
+          ]) ||
+          // Action: Status transition only
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'status',
+            'updatedAt'
+          ])
+        );
+    }
+
+    function canReadAgriStockDoc(docId) {
+      return isValidId(docId)
+        && (
+          isSharedRoleOwner(existing().ownerId)
+          || (isVerifiedUser() && (isOwner(existing().ownerId) || isAdmin()))
+        );
+    }
+
+    function canListAgriStockDocs() {
+      // Cost-Optimization Clause: no get()/exists() in list rules
+      return resource.data.ownerId == 'agristock_shared'
+        || (isVerifiedUser() && (resource.data.ownerId == request.auth.uid || isBootstrapAdmin()));
+    }
+
+    function canDeleteAgriStockDoc(docId) {
+      return isValidId(docId)
+        && (
+          isSharedRoleOwner(existing().ownerId)
+          || (isVerifiedUser() && (isOwner(existing().ownerId) || isAdmin()))
+        );
+    }
+
+    // -------------------------------------------------------------------------
+    // Validation Blueprint: Workspace Routing Configuration
+    // -------------------------------------------------------------------------
+    function isValidWorkspaceConfig(data, workspaceId) {
+      return data.keys().hasAll([
+          'id',
+          'ownerId',
+          'name',
+          'environment',
+          'routingMode',
+          'autoSync',
+          'routes',
+          'dataSettings',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'ownerId',
+          'name',
+          'environment',
+          'routingMode',
+          'autoSync',
+          'routes',
+          'dataSettings',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.id == workspaceId
+        && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.environment is string && data.environment in ['production', 'staging', 'archive']
+        && data.routingMode is string && data.routingMode in ['canonical', 'namespaced']
+        && data.autoSync is bool
+        && data.routes is map && data.routes.keys().size() <= 20
+        && data.dataSettings is map && data.dataSettings.keys().size() <= 20
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // Validation Blueprint: Workspace Routed Sub-Collection Record
+    // -------------------------------------------------------------------------
+    function isValidWorkspaceRoutedRecord(data, workspaceId, recordId) {
+      return data.keys().hasAll([
+          'id',
+          'workspaceId',
+          'ownerId',
+          'collectionKey',
+          'code',
+          'siteId',
+          'label',
+          'status',
+          'data',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'workspaceId',
+          'ownerId',
+          'collectionKey',
+          'code',
+          'siteId',
+          'label',
+          'status',
+          'data',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.id == recordId
+        && isValidId(data.workspaceId)
+        && data.workspaceId == workspaceId
+        && isValidId(data.ownerId)
+        && isValidCollectionKey(data.collectionKey)
+        && data.code is string && data.code.size() <= 120
+        && isValidOptionalId(data.siteId)
+        && data.label is string && data.label.size() <= 200
+        && data.status is string && data.status.size() <= 60
+        && data.data is map && data.data.keys().size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function workspaceOwnedByRequester(workspaceId) {
+      return exists(/databases/$(database)/documents/workspaces/$(workspaceId))
+        && get(/databases/$(database)/documents/workspaces/$(workspaceId)).data.ownerId == request.auth.uid;
+    }
+
+    // -------------------------------------------------------------------------
+    // Explicit Match Blocks for All 12 Canonical AgriStock Collections
+    // -------------------------------------------------------------------------
+    match /sites/{siteId} {
+      allow get: if canReadAgriStockDoc(siteId);
+      allow list: if canListAgriStockDocs();
+      allow create: if canCreateAgriStockDoc(siteId, 'sites');
+      allow update: if canUpdateAgriStockDoc(siteId, 'sites');
+      allow delete: if canDeleteAgriStockDoc(siteId);
+    }
+
+    match /productions/{productionId} {
+      allow get: if canReadAgriStockDoc(productionId);
+      allow list: if canListAgriStockDocs();
+      allow create: if canCreateAgriStockDoc(productionId, 'productions');
+      allow update: if canUpdateAgriStockDoc(productionId, 'productions');
+      allow delete: if canDeleteAgriStockDoc(productionId);
+    }
+
+    match /organisations/{organisationId} {
+      allow get: if canReadAgriStockDoc(organisationId);
+      allow list: if canListAgriStockDocs();
+      allow create: if canCreateAgriStockDoc(organisationId, 'organisations');
+      allow update: if canUpdateAgriStockDoc(organisationId, 'organisations');
+      allow delete: if canDeleteAgriStockDoc(organisationId);
+    }
+
+    match /pertes/{perteId} {
+      allow get: if canReadAgriStockDoc(perteId);
+      allow list: if canListAgriStockDocs();
+      allow create: if canCreateAgriStockDoc(perteId, 'pertes');
+      allow update: if canUpdateAgriStockDoc(perteId, 'pertes');
+      allow delete: if canDeleteAgriStockDoc(perteId);
+    }
+
+    match /prix/{prixId} {
+      allow get: if canReadAgriStockDoc(prixId);
+      allow list: if canListAgriStockDocs();
+      allow create: if canCreateAgriStockDoc(prixId, 'prix');
+      allow update: if canUpdateAgriStockDoc(prixId, 'prix');
+      allow delete: if canDeleteAgriStockDoc(prixId);
+    }
+
+    match /formations/{formationId} {
+      allow get: if canReadAgriStockDoc(formationId);
+      allow list: if canListAgriStockDocs();
+      allow create: if canCreateAgriStockDoc(formationId, 'formations');
+      allow update: if canUpdateAgriStockDoc(formationId, 'formations');
+      allow delete: if canDeleteAgriStockDoc(formationId);
+    }
+
+    match /alertes/{alerteId} {
+      allow get: if canReadAgriStockDoc(alerteId);
+      allow list: if canListAgriStockDocs();
+      allow create: if canCreateAgriStockDoc(alerteId, 'alertes');
+      allow update: if canUpdateAgriStockDoc(alerteId, 'alertes');
+      allow delete: if canDeleteAgriStockDoc(alerteId);
+    }
+
+    match /journal/{journalId} {
+      allow get: if canReadAgriStockDoc(journalId);
+      allow list: if canListAgriStockDocs();
+      allow create: if canCreateAgriStockDoc(journalId, 'journal');
+      allow update: if canUpdateAgriStockDoc(journalId, 'journal');
+      allow delete: if canDeleteAgriStockDoc(journalId);
+    }
+
+    match /dictionnaire/{dictionnaireId} {
+      allow get: if canReadAgriStockDoc(dictionnaireId);
+      allow list: if canListAgriStockDocs();
+      allow create: if canCreateAgriStockDoc(dictionnaireId, 'dictionnaire');
+      allow update: if canUpdateAgriStockDoc(dictionnaireId, 'dictionnaire');
+      allow delete: if canDeleteAgriStockDoc(dictionnaireId);
+    }
+
+    match /kobo_forms/{formId} {
+      allow get: if canReadAgriStockDoc(formId);
+      allow list: if canListAgriStockDocs();
+      allow create: if canCreateAgriStockDoc(formId, 'kobo_forms');
+      allow update: if canUpdateAgriStockDoc(formId, 'kobo_forms');
+      allow delete: if canDeleteAgriStockDoc(formId);
+    }
+
+    match /kobo_submissions/{submissionId} {
+      allow get: if canReadAgriStockDoc(submissionId);
+      allow list: if canListAgriStockDocs();
+      allow create: if canCreateAgriStockDoc(submissionId, 'kobo_submissions');
+      allow update: if canUpdateAgriStockDoc(submissionId, 'kobo_submissions');
+      allow delete: if canDeleteAgriStockDoc(submissionId);
+    }
+
+    match /kobo_answers/{answerId} {
+      allow get: if canReadAgriStockDoc(answerId);
+      allow list: if canListAgriStockDocs();
+      allow create: if canCreateAgriStockDoc(answerId, 'kobo_answers');
+      allow update: if canUpdateAgriStockDoc(answerId, 'kobo_answers');
+      allow delete: if canDeleteAgriStockDoc(answerId);
+    }
+
+    // -------------------------------------------------------------------------
+    // Workspaces & Master-Gated Routed Sub-Collections
+    // -------------------------------------------------------------------------
+    match /workspaces/{workspaceId} {
+      allow get: if isVerifiedUser()
+        && isValidId(workspaceId)
+        && (isOwner(existing().ownerId) || isAdmin());
+      allow list: if isVerifiedUser()
+        && (resource.data.ownerId == request.auth.uid || isBootstrapAdmin());
+      allow create: if isVerifiedUser()
+        && isValidId(workspaceId)
+        && isValidWorkspaceConfig(incoming(), workspaceId)
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(workspaceId)
+        && isValidWorkspaceConfig(incoming(), workspaceId)
+        && (isOwner(existing().ownerId) || isAdmin())
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Update routing & settings
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name',
+            'environment',
+            'routingMode',
+            'autoSync',
+            'routes',
+            'dataSettings',
+            'updatedAt'
+          ]) ||
+          // Action: Toggle auto-sync only
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'autoSync',
+            'updatedAt'
+          ])
+        );
+      allow delete: if isVerifiedUser()
+        && isValidId(workspaceId)
+        && (isOwner(existing().ownerId) || isAdmin());
+
+      // Master Gate Sub-Collection for Namespaced / Environment Routing
+      match /records/{recordId} {
+        allow get: if isVerifiedUser()
+          && isValidId(workspaceId)
+          && isValidId(recordId)
+          && (isOwner(existing().ownerId) || isAdmin())
+          && (workspaceOwnedByRequester(workspaceId) || isAdmin());
+        allow list: if isVerifiedUser()
+          && (resource.data.ownerId == request.auth.uid || isBootstrapAdmin());
+        allow create: if isVerifiedUser()
+          && isValidId(workspaceId)
+          && isValidId(recordId)
+          && isValidWorkspaceRoutedRecord(incoming(), workspaceId, recordId)
+          && incoming().ownerId == request.auth.uid
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && workspaceOwnedByRequester(workspaceId);
+        allow update: if isVerifiedUser()
+          && isValidId(workspaceId)
+          && isValidId(recordId)
+          && isValidWorkspaceRoutedRecord(incoming(), workspaceId, recordId)
+          && (isOwner(existing().ownerId) || isAdmin())
+          && incoming().id == existing().id
+          && incoming().workspaceId == existing().workspaceId
+          && incoming().ownerId == existing().ownerId
+          && incoming().collectionKey == existing().collectionKey
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (workspaceOwnedByRequester(workspaceId) || isAdmin())
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'code',
+              'siteId',
+              'label',
+              'status',
+              'data',
+              'updatedAt'
+            ]) ||
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'status',
+              'updatedAt'
+            ])
+          );
+        allow delete: if isVerifiedUser()
+          && isValidId(workspaceId)
+          && isValidId(recordId)
+          && (isOwner(existing().ownerId) || isAdmin())
+          && (workspaceOwnedByRequester(workspaceId) || isAdmin());
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // Shared AgriStock Background Sync (Role-Based Session Sync Across Devices)
+    // -------------------------------------------------------------------------
+    function isValidSharedWorkspaceState(data, workspaceDocId) {
+      return workspaceDocId == 'agristock_main_v1'
+        && data.keys().hasAll(['id', 'updatedAtMs', 'payloadJson', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'updatedAtMs', 'payloadJson', 'updatedAt'])
+        && data.id == 'agristock_main_v1'
+        && (data.updatedAtMs is int || data.updatedAtMs is number)
+        && data.updatedAtMs > 0
+        && data.payloadJson is string
+        && data.payloadJson.size() >= 2
+        && data.payloadJson.size() <= 950000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSharedFormDoc(data, formDocId) {
+      return isValidId(formDocId)
+        && data.keys().hasAll(['id', 'updatedAtMs', 'formJson', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'updatedAtMs', 'formJson', 'updatedAt'])
+        && data.id == formDocId
+        && (data.updatedAtMs is int || data.updatedAtMs is number)
+        && data.updatedAtMs > 0
+        && data.formJson is string
+        && data.formJson.size() >= 2
+        && data.formJson.size() <= 950000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSharedTableKey(key) {
+      return key is string && key in [
+        'sites',
+        'productions',
+        'organisations',
+        'pertes',
+        'prix',
+        'formations',
+        'alertes',
+        'journal',
+        'dictionnaire',
+        'collection_batches',
+        'data_settings',
+        'record_notes',
+        'record_attachments',
+        'saved_views',
+        'kobo_forms',
+        'kobo_submissions',
+        'kobo_answers'
+      ];
+    }
+
+    function isValidSharedTableDoc(data, tableDocId) {
+      return isValidId(tableDocId)
+        && data.keys().hasAll(['id', 'tableKey', 'rowCount', 'updatedAtMs', 'rowsJson', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'tableKey', 'rowCount', 'updatedAtMs', 'rowsJson', 'updatedAt'])
+        && data.id == tableDocId
+        && isValidSharedTableKey(data.tableKey)
+        && (data.rowCount is int || data.rowCount is number)
+        && data.rowCount >= 0
+        && (data.updatedAtMs is int || data.updatedAtMs is number)
+        && data.updatedAtMs > 0
+        && data.rowsJson is string
+        && data.rowsJson.size() >= 2
+        && data.rowsJson.size() <= 950000
+        && data.updatedAt is timestamp;
+    }
+
+    match /shared_workspaces/{workspaceDocId} {
+      allow get: if workspaceDocId == 'agristock_main_v1';
+      allow list: if false;
+      allow create: if isValidSharedWorkspaceState(incoming(), workspaceDocId)
+        && incoming().updatedAt == request.time;
+      allow update: if isValidSharedWorkspaceState(incoming(), workspaceDocId)
+        && incoming().id == existing().id
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'updatedAtMs',
+          'payloadJson',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+
+      match /forms/{formDocId} {
+        allow get: if workspaceDocId == 'agristock_main_v1' && isValidId(formDocId);
+        allow list: if workspaceDocId == 'agristock_main_v1';
+        allow create: if workspaceDocId == 'agristock_main_v1'
+          && isValidSharedFormDoc(incoming(), formDocId)
+          && incoming().updatedAt == request.time;
+        allow update: if workspaceDocId == 'agristock_main_v1'
+          && isValidSharedFormDoc(incoming(), formDocId)
+          && incoming().id == existing().id
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'updatedAtMs',
+            'formJson',
+            'updatedAt'
+          ]);
+        allow delete: if workspaceDocId == 'agristock_main_v1' && isValidId(formDocId);
+      }
+
+      match /tables/{tableDocId} {
+        allow get: if workspaceDocId == 'agristock_main_v1' && isValidId(tableDocId);
+        allow list: if workspaceDocId == 'agristock_main_v1';
+        allow create: if workspaceDocId == 'agristock_main_v1'
+          && isValidSharedTableDoc(incoming(), tableDocId)
+          && incoming().updatedAt == request.time;
+        allow update: if workspaceDocId == 'agristock_main_v1'
+          && isValidSharedTableDoc(incoming(), tableDocId)
+          && incoming().id == existing().id
+          && incoming().tableKey == existing().tableKey
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'rowCount',
+            'updatedAtMs',
+            'rowsJson',
+            'updatedAt'
+          ]);
+        allow delete: if workspaceDocId == 'agristock_main_v1' && isValidId(tableDocId);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // Admins Registry (Strictly Read-Self Only, Zero Client Writes)
+    // -------------------------------------------------------------------------
+    match /admins/{adminId} {
+      allow get: if isVerifiedUser()
+        && isValidId(adminId)
+        && request.auth.uid == adminId;
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+  }
+}
